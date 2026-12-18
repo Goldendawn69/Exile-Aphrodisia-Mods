@@ -1,0 +1,33 @@
+<!doctype html>
+<html lang="en-NZ">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Modding wiki · The Exile of Aphrodisia</title>
+<link rel="stylesheet" href="wiki.css">
+<header>
+  <svg width="48" height="48" viewBox="-25 -25 50 50" fill="none" stroke="currentColor" aria-hidden="true">
+    <circle r="18"/><circle r="15" stroke-dasharray="1 3"/>
+    <path d="M0 -24 5 -5 24 0 5 5 0 24 -5 5 -24 0 -5 -5Z"/>
+    <path fill="currentColor" d="M0 -24 5 -5 0 0ZM24 0 5 5 0 0ZM0 24 -5 5 0 0ZM-24 0 -5 -5 0 0Z"/>
+  </svg>
+  <div><strong>The Exile of Aphrodisia</strong><small>MODDING WIKI &nbsp; / &nbsp; 2023 EDITION</small></div>
+  <span id="version"></span>
+</header>
+<div id="load" role="status">Loading reference…</div>
+<div id="app" hidden>
+  <aside>
+    <input type="search" id="search" placeholder="Search the wiki…" aria-label="Search the wiki">
+    <nav aria-label="Sections"></nav>
+    <div id="count" aria-live="polite"></div>
+    <div id="results"></div>
+  </aside>
+  <main tabindex="-1"></main>
+</div>
+<template id="local">
+  <h1>Open the wiki data</h1>
+  <p>Select <code>data/reference.json</code> from your Wiki folder. Your browser reads it locally.</p>
+  <input type="file" accept=".json" aria-label="Choose wiki JSON">
+  <p id="error"></p>
+</template>
+<script src="wiki.js"></script>
+</html>
