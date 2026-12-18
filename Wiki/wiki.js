@@ -1,0 +1,147 @@
+'use strict';
+const $ = selector => document.querySelector(selector);
+const main = $('main');
+const search = $('#search');
+const repo = 'https://github.com/Goldendawn69/Exile-Aphrodisia-Mods/blob/';
+let data, group, active;
+
+function add(parent, tag, text, style) {
+  const el = document.createElement(tag);
+  el.textContent = text;
+  if (style) el.className = style;
+  parent.append(el);
+  return el;
+}
+
+function code(text) {
+  const copy = add(main, 'button', 'Copy', 'copy');
+  const block = add(main, 'pre', text);
+  copy.onclick = async () => {
+    try {
+      await navigator.clipboard.writeText(text);
+      copy.textContent = 'Copied';
+    } catch {
+      window.getSelection().selectAllChildren(block);
+      copy.textContent = 'Selected';
+    }
+    setTimeout(() => copy.textContent = 'Copy', 2000);
+  };
+}
+
+function list() {
+  const query = search.value.trim().toLowerCase();
+  const matches = data.entries.filter(e => query
+    ? JSON.stringify(e).toLowerCase().includes(query)
+    : e.group === group);
+  if (query) {
+    const rank = e => e.title.toLowerCase() === query ? 0 : e.title.toLowerCase().includes(query) ? 1 : 2;
+    matches.sort((a, b) => rank(a) - rank(b));
+  }
+  for (const button of document.querySelectorAll('nav button')) {
+    button.setAttribute('aria-pressed', !query && button.textContent === group);
+  }
+  $('#count').textContent = matches.length + (query ? ' matches across all sections' : ' entries');
+  const results = $('#results');
+  results.replaceChildren();
+  if (!matches.length) add(results, 'p', 'No matches. Try a shorter word or an ID.');
+  for (const e of matches) {
+    const link = add(results, 'a', e.title);
+    link.href = '#' + e.id;
+    if (e === active) link.setAttribute('aria-current', 'page');
+    link.onclick = () => { if (e === active) focusArticle(); };
+  }
+}
+
+function focusArticle() {
+  main.focus({preventScroll:true});
+  if (matchMedia('(max-width:800px)').matches) main.scrollIntoView();
+  else window.scrollTo(0,0);
+}
+
+function show(move = false) {
+  active = data.entries.find(e => e.id === location.hash.slice(1)) || data.entries[0];
+  group = active.group;
+  list();
+  const selected = $('#results [aria-current]');
+  if (selected) selected.scrollIntoView({block:'nearest'});
+  const e = active;
+  main.replaceChildren();
+  document.title = e.title + ' · Aphrodisia modding wiki';
+  add(main, 'div', e.group + (e.status ? ' / ' + e.status : ''), 'label');
+  add(main, 'h1', e.title);
+  add(main, 'p', e.summary, 'lead');
+  if (e.warning) add(main, 'p', e.warning, 'warning');
+  for (const [index, step] of (e.steps || []).entries()) {
+    const heading = add(main, 'h2', step[0]);
+    heading.prepend(Object.assign(document.createElement('b'), {textContent:'0'+(index+1)}));
+    add(main, 'p', step[1]);
+    if (step[2]) code(step[2]);
+  }
+  if (e.fields) {
+    add(main, 'h2', 'Fields in the first sample record');
+    add(main, 'p', e.fields.join(' · '));
+    add(main, 'p', 'Preserve capitalisation. This list shows one record and does not establish which fields are required.', 'note');
+    if (e.folders.length) add(main, 'p', 'Text folder — ' + e.folders.join(', '));
+  }
+  if (e.example) {
+    const key = {Effects:'effects', Requirements:'requirements'}[group];
+    add(main, 'h2', key ? 'Inside the ' + key + ' array' : 'Example JSON');
+    if (key) add(main,'p', e.status === 'Sample'
+      ? 'Based on sampleMod. Adapt IDs and targets to your event.'
+      : 'Inferred from the game parser. Replace any angle-bracket placeholders before testing.', 'note');
+    code(JSON.stringify(e.example,null,2));
+  }
+  const foot = add(main,'footer','');
+  for (const id of e.links || []) {
+    const related = data.entries.find(item => item.id === id);
+    add(foot,'a','→ ' + related.title).href = '#' + id;
+  }
+  if (e.source) add(foot,'a',e.source).href = repo + data.sampleCommit + '/' + e.source;
+  add(foot,'p','Steam ' + data.version + ' · Based on sample files and static inspection of GameAssembly.dll. No in-game tests recorded.');
+  if (move) focusArticle();
+}
+
+function start(reference) {
+  data = reference;
+  $('#version').textContent = 'Steam ' + data.version;
+  for (const name of new Set(data.entries.map(e => e.group))) {
+    add($('nav'),'button',name).onclick = () => {
+      search.value = '';
+      const first = data.entries.find(e => e.group === name);
+      if (active === first) show();
+      else location.hash = first.id;
+    };
+  }
+  search.oninput = list;
+  search.onkeydown = event => {
+    if (event.key === 'Enter') $('#results a')?.click();
+  };
+  window.onhashchange = () => show(true);
+  $('#load').hidden = true;
+  $('#app').hidden = false;
+  show();
+}
+
+async function load() {
+  try {
+    if (location.protocol === 'file:') throw Error('local');
+    const response = await fetch('data/reference.json');
+    if (!response.ok) throw Error(response.status);
+    start(await response.json());
+  } catch {
+    $('#load').replaceChildren($('#local').content.cloneNode(true));
+    if (location.protocol !== 'file:') $('#error').textContent = 'Automatic loading failed. Check data/reference.json on the server.';
+    $('input[type=file]').onchange = async event => {
+      const file = event.target.files[0];
+      if (!file) return;
+      try {
+        const ref = JSON.parse(await file.text());
+        if (!ref.entries?.length) throw Error();
+        start(ref);
+      } catch {
+        $('#error').textContent = 'Could not read that file. Choose data/reference.json.';
+      }
+    };
+  }
+}
+load();
