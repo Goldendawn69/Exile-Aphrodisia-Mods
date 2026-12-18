@@ -1,0 +1,128 @@
+[
+  {
+    "Id": "moddedCursedArtifact",
+    "Name": "Modded Cursed Artifact",
+    "LongDescription": "Some text that describes the origin of this artifact.",
+    "Description": "A description of the artifact's current visual look.",
+    "Value": 300,
+    "Graphic": "musicBoxOfDeprivedDelights_inverted",
+    "PowerStages": [
+      {
+        "Id": "stage1",
+        "CursedArtifactEvents": [
+          {
+            "Id": "moddedCursedArtifact_stage1_event1",
+            "PowerGain": 1,
+            "Title": "Stage One Event One",
+            "requirements": [
+              {
+                "partyHas": {
+                  "is": ">=",
+                  "amount": 2
+                }
+              },
+              { "daytime": true }
+            ],
+            "pickMembers": [
+              {
+                "position": 0
+              }
+            ],
+            "effects": [
+
+            ]
+          }
+        ]
+
+      },
+      {
+        "Id": "stage2",
+        "StartsAtPowerLevel": 5,
+        "CursedArtifactEvents": [
+          {
+            "Id": "moddedCursedArtifact_stage2_event1",
+            "PowerGain": 2,
+            "Title": "Stage Two Event One",
+            "requirements": [
+              {
+                "partyHas": {
+                  "is": ">=",
+                  "amount": 2
+                }
+              },
+              { "daytime": true }
+            ],
+            "pickMembers": [
+              {
+                "position": 0
+              }
+            ],
+            "effects": [
+
+            ]
+          }
+        ]
+      },
+
+      {
+        "Id": "stage3",
+        "StartsAtPowerLevel": 10,
+        "CursedArtifactEvents": [
+
+          {
+            "Id": "moddedCursedArtifact_stage3_event1",
+            "PowerGain": 3,
+            "Title": "Stage Three Event One",
+            "requirements": [
+              {
+                "partyHas": {
+                  "is": ">=",
+                  "amount": 2
+                }
+              },
+              { "daytime": true }
+            ],
+            "pickMembers": [
+              {
+                "position": 0
+              }
+            ],
+            "effects": [
+
+            ]
+          }
+        ]
+      },
+      {
+        "Id": "stage4",
+        "StartsAtPowerLevel": 20,
+        "CursedArtifactEvents": [
+          {
+            "Id": "moddedCursedArtifact_stage4_event1",
+            "PowerGain": 10,
+            "Title": "Stage Four Event One",
+            "requirements": [
+              {
+                "partyHas": {
+                  "is": ">=",
+                  "amount": 2
+                }
+              },
+              { "daytime": true }
+            ],
+            "pickMembers": [
+              {
+                "position": 0
+              }
+            ],
+            "effects": [
+
+            ]
+          }
+        ]
+      }
+    ]
+
+  }
+
+]

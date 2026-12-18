@@ -1,0 +1,49 @@
+[
+  {
+    "startingForm": "default_male",
+    "sequenceForms": [
+      {
+        "form": "male_elf_to_modBot_1",
+        "requirements": [
+          {
+            "daytime": true
+          }
+        ],
+        "pickMembers": [],
+        "effects": [
+          
+        ]
+      },
+      {
+        "form": "male_elf_to_modBot_2",
+        "requirements": [
+          {
+            "daytime": true
+          },
+          
+        ],
+        "pickMembers": [],
+        "effects": [
+         
+        ]
+      },
+      {
+        "form": "modBot",
+        "requirements": [
+          {
+            "daytime": true
+          },
+         
+        ],
+        "pickMembers": [
+         
+        ],
+        "effects": [
+         
+        ]
+      }
+    ],
+    "id": "defaultMaleElfToModBot"
+  }
+  
+]

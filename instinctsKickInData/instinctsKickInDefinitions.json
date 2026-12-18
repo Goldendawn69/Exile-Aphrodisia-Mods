@@ -1,0 +1,27 @@
+[
+   {
+      "events": [
+         {
+            "title": "Mod Bot Instincts",
+            "filename": "modBotInstincts",
+            "requirements": [
+               
+            ],
+            "pickMembers": [
+               
+            ],
+            "effects": [
+               {
+                  "changeLust": {
+                     "fullParty":true,
+                     "quantity": 5
+                  }
+               }
+            
+            ]
+         }
+      ],
+      "id": "modBot"
+   },
+   
+]

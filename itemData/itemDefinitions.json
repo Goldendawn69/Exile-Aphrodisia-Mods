@@ -1,0 +1,15 @@
+[
+  {
+    "Name": "Modded Potion of Anti Affliction",
+    "NamePlural": "Modded Potions of Anti Affliction",
+     "Type": "potion",
+    "PotionLevel": 0,
+    "Description": "A potion modded into the game that's stronger than even major potions.",
+    "Value": 200,
+    "Purchaseable": true,
+    "TreatmentPower": 1.0,
+    "TreasureMagnetCanFindInTerrains": [ "normal", "jungle", "desert", "snow" ],
+    "Id": "moddedPotionOfAntiAffliction",
+	"Graphic":"moddedPotionOfAntiAffliction"
+  }
+]

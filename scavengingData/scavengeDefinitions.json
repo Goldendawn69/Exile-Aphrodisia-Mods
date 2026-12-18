@@ -1,0 +1,20 @@
+[
+{
+    "file": "moddedScavenge.txt",
+    "title": "Modded Scavenging Event",
+    "yieldDrop": 0.15,
+    "requirements": [
+     
+      {
+        "terrain": "normal"
+      }
+    ],
+    "pickMembers": [
+     
+    ],
+    "effects": [
+      { giveItem: { name: "moddedPotionOfAntiAffliction", quantity: 1 }}
+    ],
+    "id": "moddedScavenge"
+  }
+]

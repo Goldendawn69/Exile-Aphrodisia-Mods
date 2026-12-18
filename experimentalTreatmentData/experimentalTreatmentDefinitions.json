@@ -1,0 +1,37 @@
+[
+  {
+    "id": "moddedTreatment",
+    "title": "Super Amazing Modded Treatment!",
+    "requirements": [
+      {
+        "partyHas": {
+          "is": ">=",
+          "amount": 2
+        }
+      }
+    ],
+    "pickMembers": [
+      {
+        "position": 0
+      }
+    ],
+    "effects": [
+      {
+        "changeHealth": {
+          "fullParty": true,
+          "minQuantity": 50,
+          "maxQuantity": 70
+        }
+      },
+      {
+        "addMoney": {
+          "quantity": -15,
+          "MultiplyByPartySize": true
+        }
+      }
+    ]
+
+  }
+
+ 
+]

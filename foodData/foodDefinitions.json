@@ -1,0 +1,15 @@
+[
+  {
+    "Name": "Modded Ambrosia of the Gods",
+    "Description": "Modded food, a sweet nectar that is just so uber awesome!!!",
+    "HoursUntilSpoilage": 99999,
+    "FoodGroup": "other",
+    "Value": 4,
+    "Purchaseable": true,
+    "HealthGain": 50,
+    "MoraleGain": 50,
+    "LustGain": -50,
+    "Id": "moddedAmbrosiaOfTheGods"
+  },
+  
+]

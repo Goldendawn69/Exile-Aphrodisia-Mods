@@ -1,0 +1,49 @@
+[{
+   "name": "Modded Affliction Title",
+   "stages": [
+      {
+         "name": "modded_affliction_01"
+      },
+      {
+         "name": "modded_affliction_02",
+         "requirements": [],
+         "pickMembers": [],
+         "effects": []
+      },
+      {
+         "name": "modded_affliction_03",
+         "requirements": [],
+         "pickMembers": [],
+         "effects": []
+      },
+      {
+         "name": "modded_affliction_04",
+         "requirements": [],
+         "pickMembers": [],
+         "effects": []
+      },
+    {
+      "name": "modded_affliction_05",
+      "Graphic": "awoo_alt",
+      "requirements": [],
+      "pickMembers": [],
+      "effects": [
+        {
+          "removePerson": {
+            "position": 0,
+            "fate": "moddedFate1"
+          }
+        },
+        {
+          "changeMorale": {
+            "fullParty": true,
+            "quantity": -10
+          }
+        }
+      ]
+    }
+   ],
+   "worsenRate": 2,
+   "recoveryRate": 0.025,
+   "id": "modded_affliction"
+}]

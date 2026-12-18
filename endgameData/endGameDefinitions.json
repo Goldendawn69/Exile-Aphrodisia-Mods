@@ -1,0 +1,60 @@
+[
+   
+   {
+      "name": "Mod Bot Wins!",
+      "winOrLose": "win",
+      "requirements": [
+         {
+            "playerForm": "modBot"
+         }
+      ],
+      "priorityForForm": "modBot",
+      "id": "modBot_win"
+   },
+   {
+      "name": "Mod Bot Has No More Rift Charges",
+      "winOrLose": "lose",
+      "requirements": [
+         {
+            "playerForm": "modBot"
+         },
+         {
+            "riftCharges": {
+               "is": "<=",
+               "amount": 0
+            }
+         },
+         {
+            "partySize": {
+               "is": ">=",
+               "amount": 2
+            }
+         }
+      ],
+      "priorityForForm": "modBot",
+      "id": "modBot_noRiftCharges"
+   },
+   {
+      "name": "Mod Bot Has No More Party Members",
+      "winOrLose": "lose",
+      "requirements": [
+         {
+            "playerForm": "modBot"
+         },
+         {
+            "riftCharges": {
+               "is": ">",
+               "amount": 0
+            }
+         },
+         {
+            "partySize": {
+               "is": "=",
+               "amount": 0
+            }
+         }
+      ],
+      "priorityForForm": "modBot",
+       "id": "modBot_noPartyMembers"
+   }
+]

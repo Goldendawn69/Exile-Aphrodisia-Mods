@@ -1,0 +1,350 @@
+[
+  {
+    "start": true,
+    "generation": 6,
+    "parentEncounter": "moddedEncounter",
+    "requirements": [
+      {
+        "daytime": true
+      },
+      {
+        "terrain": "normal"
+      },
+      {
+        "themeTagsEnabled": [
+          "Transgender (Male to Female)"
+        ]
+      },
+      {
+        "partySize": {
+          "is": ">=",
+          "amount": 2
+        }
+      }
+    ],
+    "effects": [
+      {
+        "changeLust": {
+          "position": 0,
+          "minQuantity": 5,
+          "maxQuantity": 10
+        }
+      },
+      {
+        "changeLust": {
+          "fullParty": true,
+          "minQuantity": 2,
+          "maxQuantity": 5
+        }
+      }
+    ],
+    "pickMembers": [
+      {
+        "position": 0
+      }
+    ],
+    "title": "Modded Encounter",
+    "Graphic": "awoo_alt",
+    "tags": [
+      "Transgender (Male to Female)"
+    ],
+    "choices": [
+      {
+        "choiceText": "Continue",
+        "outcomes": [
+          {
+            "effects": [
+              {
+                "advanceEncounter": "moddedEncounter_1"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "choiceText": "Poof $P1$ into a wolfgirl",
+        "outcomes": [
+          {
+            "effects": [
+              {
+                "advanceEncounter": "moddedEncounter_instantRemoveP1"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "choiceText": "Start transforming yourself into a Mod Bot",
+        "requirements": [
+          { "playerForm": "default_male" }
+        ],
+        "outcomes": [
+          {
+            "effects": [
+              {
+                "advanceEncounter": "moddedEncounter_selfTF1"
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "id": "moddedEncounter"
+  },
+  {
+    "start": false,
+    "parentEncounter": "moddedEncounter",
+    "title": "Modded Encounter",
+    "effects": [
+      {
+        "addHistory": {
+          "position": 0,
+          "history": "Pleasured by and drank the milk of a horny wolf girl in the middle of the night"
+        }
+      }
+    ],
+    "choices": [
+      {
+        "choiceText": "Let the wolf girl spend the night with the $PARTY$ party",
+        "outcomes": [
+          {
+            "effects": [
+              {
+                "advanceEncounter": "moddedEncounter_let_stay"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "choiceText": "Kick the wolf girl out",
+        "outcomes": [
+          {
+            "effects": [
+              {
+                "advanceEncounter": "moddedEncounter_kick_out"
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "id": "moddedEncounter_1"
+  },
+  {
+    "start": false,
+    "parentEncounter": "moddedEncounter",
+    "title": "Modded Encounter",
+    "effects": [
+      {
+        "changeMorale": {
+          "fullParty": true,
+          "minQuantity": -12,
+          "maxQuantity": -4
+        }
+      },
+      {
+        "giveDivineInfluence": {
+          "name": "marazansDispleasure",
+          "minQuantity": 20,
+          "maxQuantity": 32
+        }
+      }
+    ],
+    "choices": [
+      {
+        "choiceText": "Return to sleep",
+        "outcomes": [
+          {
+            "weight": 1,
+            "effects": [
+              {
+                "endEncounter": true
+              }
+            ]
+          },
+          {
+            "weight": 1,
+            "modifyByDifficulty": true,
+            "effects": [
+              {
+                "advanceEncounter": "moddedEncounter_let_sneak"
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "id": "moddedEncounter_kick_out"
+  },
+  {
+    "start": false,
+    "parentEncounter": "moddedEncounter",
+    "title": "Modded Encounter",
+    "effects": [
+      {
+        "giveAffliction": {
+          "name": "newAwooo",
+          "position": 0
+        }
+      },
+      {
+        "changeLust": {
+          "position": 0,
+          "minQuantity": 5,
+          "maxQuantity": 10
+        }
+      }
+    ],
+    "pickMembers": [
+      {
+        "position": 0
+      }
+    ],
+    "choices": [
+      {
+        "choiceText": "Return to sleep",
+        "outcomes": [
+          {
+            "effects": [
+              {
+                "endEncounter": true
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "id": "moddedEncounter_let_sneak"
+  },
+  {
+    "start": false,
+    "parentEncounter": "moddedEncounter",
+    "title": "Modded Encounter",
+    "effects": [
+      {
+        "changeLust": {
+          "fullParty": true,
+          "minQuantity": 4,
+          "maxQuantity": 8
+        }
+      },
+      {
+        "changeMorale": {
+          "fullParty": true,
+          "minQuantity": 8,
+          "maxQuantity": 12
+        }
+      },
+      {
+        "feedParty": {
+          "quantity": 1
+        }
+      }
+    ],
+    "choices": [
+      {
+        "choiceText": "Return to sleep",
+        "outcomes": [
+          {
+            "weight": 1,
+            "effects": [
+              {
+                "endEncounter": true
+              }
+            ]
+          },
+          {
+            "weight": 1,
+            "modifyByDifficulty": true,
+            "effects": [
+              {
+                "advanceEncounter": "moddedEncounter_let_stay_affliction"
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "id": "moddedEncounter_let_stay"
+  },
+  {
+    "start": false,
+    "parentEncounter": "moddedEncounter",
+    "title": "Modded Encounter",
+    "effects": [
+      {
+        "giveAffliction": {
+          "name": "newAwooo",
+          "position": 0
+        }
+      }
+    ],
+    "choices": [
+      {
+        "choiceText": "Return to sleep",
+        "outcomes": [
+          {
+            "effects": [
+              {
+                "endEncounter": true
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "id": "moddedEncounter_let_stay_affliction"
+  },
+  {
+    "start": false,
+    "parentEncounter": "moddedEncounter",
+    "title": "Modded Encounter (Wolfgirl Poof Tf)",
+    "effects": [
+      {
+        "removePerson": {
+          "fate": "moddedFate1",
+          "position": 0
+        }
+      }
+    ],
+    "choices": [
+      {
+        "choiceText": "Return to sleep",
+        "outcomes": [
+          {
+            "effects": [
+              {
+                "endEncounter": true
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "id": "moddedEncounter_instantRemoveP1"
+  },
+  {
+    "start": false,
+    "parentEncounter": "moddedEncounter",
+    "title": "Modded Encounter (Start Player TF)",
+    "effects": [
+      { "startPlayerTf": { "sequence": "defaultMaleElfToModBot" } }
+    ],
+    "choices": [
+      {
+        "choiceText": "Return to sleep",
+        "outcomes": [
+          {
+            "effects": [
+              {
+                "endEncounter": true
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "id": "moddedEncounter_selfTF1"
+  }
+]

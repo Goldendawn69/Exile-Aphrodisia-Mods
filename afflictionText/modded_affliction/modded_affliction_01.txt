@@ -1,0 +1,1 @@
+This text is never actually displayed since the affliction is at stage 1 as soon as party member gain it, so you don't actually have to fill anything out here.
