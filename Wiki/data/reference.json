@@ -18,12 +18,17 @@
           "Restart the game and open Mods on the title screen. Look for sampleMod and run Validate. A clean report is a starting point. It cannot prove every story branch works."
         ],
         [
-          "Check the opening conditions",
+          "When can this encounter occur?",
           "The sample starts in daylight on normal terrain with at least two party members and the Transgender (Male to Female) theme enabled. Meeting these conditions does not guarantee an immediate random encounter."
         ],
         [
-          "Test a branch",
-          "Use a separate save. The Steam assembly contains a gameplay developer toggle and an encounter list in the cheat panel. If available in your build, try triggering Modded Encounter there. Check natural eligibility separately."
+          "Trigger the encounter for testing",
+          "Use a separate save. In gameplay settings, enable developer mode and apply the change. Open the cheat panel and look for the encounter list. Search by title for Modded Encounter. The list shows starting scenes only. Select the green entry to start immediately.",
+          "Green = requirements met, ready to start.\\nRed = requirements unmet, button disabled."
+        ],
+        [
+          "What if the entry is red?",
+          "The picker skips the random wait. The game still checks the conditions in step 3. If it is night, use the list’s daytime control. Check the terrain, theme and party size too. Follow the choices from the opening scene to test later branches. These steps come from the Steam 1.0.3.2 code. Menu wording may vary."
         ],
         [
           "Start your own folder",
