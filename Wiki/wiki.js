@@ -13,6 +13,21 @@ function add(parent, tag, text, style) {
   return el;
 }
 
+function linkSteam(parent, text = 'Steam ' + data.version) {
+  const label = 'Steam ' + data.version;
+  const parts = text.split(label);
+  parent.replaceChildren(parts[0]);
+  for (const part of parts.slice(1)) {
+    const link = add(parent, 'a', label);
+    link.href = 'https://store.steampowered.com/app/2068480/The_Exile_of_Aphrodisia_2023/';
+    link.target = '_blank';
+    link.rel = 'noopener noreferrer';
+    link.style.display = 'inline';
+    if (parent.id === 'version') link.style.color = 'inherit';
+    parent.append(part);
+  }
+}
+
 function code(text) {
   const copy = add(main, 'button', 'Copy', 'copy');
   const block = add(main, 'pre', text);
@@ -74,7 +89,7 @@ function show(move = false) {
   for (const [index, step] of (e.steps || []).entries()) {
     const heading = add(main, 'h2', step[0]);
     heading.prepend(Object.assign(document.createElement('b'), {textContent:'0'+(index+1)}));
-    add(main, 'p', step[1]);
+    linkSteam(add(main, 'p', ''), step[1]);
     if (step[2]) code(step[2]);
   }
   if (e.fields) {
@@ -97,13 +112,13 @@ function show(move = false) {
     add(foot,'a','→ ' + related.title).href = '#' + id;
   }
   if (e.source) add(foot,'a',e.source).href = repo + data.sampleCommit + '/' + e.source;
-  add(foot,'p','Steam ' + data.version + ' · Based on sample files and static inspection of GameAssembly.dll. No in-game tests recorded.');
+  linkSteam(add(foot,'p',''), 'Steam ' + data.version + ' · Based on sample files and static inspection of GameAssembly.dll. No in-game tests recorded.');
   if (move) focusArticle();
 }
 
 function start(reference) {
   data = reference;
-  $('#version').textContent = 'Steam ' + data.version;
+  linkSteam($('#version'));
   for (const name of new Set(data.entries.map(e => e.group))) {
     add($('nav'),'button',name).onclick = () => {
       search.value = '';
