@@ -3,14 +3,14 @@
   "sampleCommit": "ccebbdf949c16b358d7390720d7708c29fa3afe8",
   "entries": [
     {
-      "group": "Guides",
+      "group": "SampleMod",
       "id": "start",
-      "title": "Load your first mod",
-      "summary": "Use the supplied encounter to check discovery, validation and event conditions before writing a new story.",
+      "title": "Start with sampleMod",
+      "summary": "Install the original sample first. Then try a small edit in a working copy. The guides below follow the same files from the opening choice to the final result.",
       "steps": [
         [
           "Install the sample",
-          "Launch the game once. In Windows Explorer, paste the path below into the address bar. Copy only sampleMod into mods. Check that mods\\sampleMod\\encounterData is directly accessible. An extra repository folder breaks this layout.",
+          "Launch the game once. In Windows Explorer, paste the path below into the address bar. Copy only sampleMod into mods. Check that mods\\sampleMod\\encounterData is directly accessible. An extra repository folder breaks this layout. The sample includes about.txt with an empty author field.",
           "%USERPROFILE%\\AppData\\LocalLow\\Blue Fairy Media LLC\\The Exile of Aphrodisia (2023)\\mods"
         ],
         [
@@ -31,17 +31,1779 @@
           "The picker skips the random wait. The game still checks the conditions in step 3. If it is night, use the list’s daytime control. Check the terrain, theme and party size too. Follow the choices from the opening scene to test later branches. These steps come from the Steam 1.0.3.2 code. Menu wording may vary."
         ],
         [
-          "Start your own folder",
-          "Keep the sample unchanged. Work in a sibling folder and give your definitions unique IDs. Open the branching guide for a two-scene example."
+          "Make one change at a time",
+          "Back up sampleMod outside the mods folder. Keep only one active copy to avoid duplicate IDs. Start with the artwork or roll guide below. Restart, validate and run the same branch after each edit. Requirements and Effects cover the sample. Beyond sample lists additional keywords found in the game code."
         ]
       ],
       "links": [
-        "branch",
-        "partySize",
-        "themeTagsEnabled",
+        "images",
+        "rolls",
+        "routes",
+        "words",
+        "forms",
         "trouble"
       ],
-      "source": "sampleMod/encounterData/moddedEncounter.json"
+      "source": "sampleMod/encounterData/moddedEncounter.json",
+      "assets": [
+        "sampleMod/about.txt"
+      ]
+    },
+    {
+      "group": "SampleMod",
+      "id": "images",
+      "title": "Change images and thumbnails",
+      "summary": "Replace an existing PNG to change every use of that file. To give just one scene a new picture, use a new filename and change only that scene’s reference.",
+      "steps": [
+        [
+          "Swap the opening picture",
+          "In your working copy, replace encounterImages/awoo_alt.png. Keep the filename and PNG format. The opening record uses the key below. No JSON edit is needed for a shared replacement.",
+          "{\n  \"Graphic\": \"awoo_alt\"\n}"
+        ],
+        [
+          "Check what else uses it",
+          "Stage five in afflictionData/modded_affliction.json also uses Graphic = awoo_alt. The fate moddedFate1 uses image = awoo_alt. For a matching fate thumbnail, replace encounterImages/thumb/awoo_alt.png separately. A thumbnail is a separate file, so crop it square rather than squashing the portrait."
+        ],
+        [
+          "Change only the opening",
+          "Save a new picture as encounterImages/gdLantern.png. In encounterData/moddedEncounter.json find the object with id moddedEncounter. Replace its Graphic line with the line below, preserving the comma before tags. Leave the affliction, fate and original PNGs alone.",
+          "\"Graphic\": \"gdLantern\","
+        ],
+        [
+          "Change a transformation portrait",
+          "In playerFormData/playerFormDefinitions.json find id modBot. For a new final portrait put gdFinal.png in playerFormImages and edit only the lower-case graphic field below. Keep the id, species and sequence references. The first two stages have their own PNGs.",
+          "\"graphic\": \"gdFinal.png\","
+        ],
+        [
+          "Change an item or artefact",
+          "The potion uses Graphic = moddedPotionOfAntiAffliction with matching PNGs in itemImages and itemImages/thumb. The artefact uses Graphic = musicBoxOfDeprivedDelights_inverted in cursedArtifactImages. Preserve the spelling of each field."
+        ],
+        [
+          "Check the result",
+          "Restart after replacing an image. The game caches sprites. Trigger Modded Encounter and check the opening picture. If it is missing, check folder, case, hidden extensions and duplicate filenames across mods. The sizes below come from the sample PNG headers. They are examples, not enforced limits."
+        ]
+      ],
+      "links": [
+        "routes",
+        "afflictionData",
+        "fateData",
+        "playerFormData",
+        "itemData",
+        "cursedArtifactData"
+      ],
+      "source": "sampleMod/encounterData/moddedEncounter.json",
+      "assets": [
+        "sampleMod/cursedArtifactImages/musicBoxOfDeprivedDelights_inverted.png",
+        "sampleMod/encounterImages/awoo_alt.png",
+        "sampleMod/encounterImages/thumb/awoo_alt.png",
+        "sampleMod/itemImages/moddedPotionOfAntiAffliction.png",
+        "sampleMod/itemImages/thumb/moddedPotionOfAntiAffliction.png",
+        "sampleMod/playerFormImages/male_elf_to_modBot_1.png",
+        "sampleMod/playerFormImages/male_elf_to_modBot_2.png",
+        "sampleMod/playerFormImages/modBot.png"
+      ],
+      "imageSizes": {
+        "sampleMod/cursedArtifactImages/musicBoxOfDeprivedDelights_inverted.png": [
+          800,
+          800
+        ],
+        "sampleMod/encounterImages/awoo_alt.png": [
+          268,
+          600
+        ],
+        "sampleMod/encounterImages/thumb/awoo_alt.png": [
+          150,
+          150
+        ],
+        "sampleMod/itemImages/moddedPotionOfAntiAffliction.png": [
+          128,
+          128
+        ],
+        "sampleMod/itemImages/thumb/moddedPotionOfAntiAffliction.png": [
+          64,
+          64
+        ],
+        "sampleMod/playerFormImages/male_elf_to_modBot_1.png": [
+          237,
+          561
+        ],
+        "sampleMod/playerFormImages/male_elf_to_modBot_2.png": [
+          237,
+          561
+        ],
+        "sampleMod/playerFormImages/modBot.png": [
+          237,
+          561
+        ]
+      }
+    },
+    {
+      "group": "SampleMod",
+      "id": "rolls",
+      "title": "Manage rolls and odds",
+      "summary": "A choice is what the player clicks. An outcome is what the game selects afterwards. Change the outcomes on “Return to sleep” to control the chance of another scene.",
+      "steps": [
+        [
+          "Find the right choice",
+          "Follow Continue → Kick the wolf girl out → Return to sleep. Edit the record with id moddedEncounter_kick_out. Several records use the same button text. Use the ID to find the right one."
+        ],
+        [
+          "Read the two outcomes",
+          "The first ends the encounter. The second advances to moddedEncounter_let_sneak. Both have weight 1, but only the second uses modifyByDifficulty. Here is the original choice.",
+          "{\n  \"choiceText\": \"Return to sleep\",\n  \"outcomes\": [\n    {\n      \"weight\": 1,\n      \"effects\": [\n        {\n          \"endEncounter\": true\n        }\n      ]\n    },\n    {\n      \"weight\": 1,\n      \"modifyByDifficulty\": true,\n      \"effects\": [\n        {\n          \"advanceEncounter\": \"moddedEncounter_let_sneak\"\n        }\n      ]\n    }\n  ]\n}"
+        ],
+        [
+          "Set a fixed chance",
+          "For a 25% chance of the extra scene at every difficulty, set the ending weight to 3 and the follow-up weight to 1. Remove modifyByDifficulty or set it to false. The follow-up gets one part out of four."
+        ],
+        [
+          "Account for difficulty",
+          "With the original weights, Normal gives the follow-up 1 out of 2. Very Hard doubles its weight, giving 2 out of 3. This changes the chance of reaching the next scene. It does not change how often the opening encounter appears."
+        ],
+        [
+          "Force a route for testing",
+          "Temporarily keep only the outcome you want in the outcomes array. Restore both outcomes afterwards. The game treats weight 0 as 1. Removing the unwanted outcome avoids that trap."
+        ],
+        [
+          "Try the other roll",
+          "The moddedEncounter_let_stay record has the same pattern but points to moddedEncounter_let_stay_affliction. Preserve that destination. Scene effects such as feedParty occur before the choice, so changing weights does not move those effects into the roll."
+        ]
+      ],
+      "links": [
+        "routes",
+        "advanceEncounter",
+        "endEncounter",
+        "giveAffliction"
+      ],
+      "source": "sampleMod/encounterData/moddedEncounter.json",
+      "roll": {
+        "choices": {
+          "moddedEncounter_kick_out": {
+            "choiceText": "Return to sleep",
+            "outcomes": [
+              {
+                "weight": 1,
+                "effects": [
+                  {
+                    "endEncounter": true
+                  }
+                ]
+              },
+              {
+                "weight": 1,
+                "modifyByDifficulty": true,
+                "effects": [
+                  {
+                    "advanceEncounter": "moddedEncounter_let_sneak"
+                  }
+                ]
+              }
+            ]
+          },
+          "moddedEncounter_let_stay": {
+            "choiceText": "Return to sleep",
+            "outcomes": [
+              {
+                "weight": 1,
+                "effects": [
+                  {
+                    "endEncounter": true
+                  }
+                ]
+              },
+              {
+                "weight": 1,
+                "modifyByDifficulty": true,
+                "effects": [
+                  {
+                    "advanceEncounter": "moddedEncounter_let_stay_affliction"
+                  }
+                ]
+              }
+            ]
+          }
+        },
+        "difficulty": {
+          "Very Easy": 0.25,
+          "Easy": 0.5,
+          "Easier": 0.75,
+          "Normal": 1,
+          "Harder": 1.25,
+          "Hard": 1.5,
+          "Very Hard": 2,
+          "Insanely Hard": 4
+        }
+      }
+    },
+    {
+      "group": "SampleMod",
+      "id": "routes",
+      "title": "Follow all eight scenes",
+      "summary": "Read each scene by id. The opening record has start set to true. The seven continuations share its parentEncounter. Each scene has a matching text file under encounterText/moddedEncounter/.",
+      "steps": [
+        [
+          "Choose a route",
+          "Continue leads to _1. The instant transformation choice leads to _instantRemoveP1, which removes member 0 with fate moddedFate1. The self-transformation choice requires playerForm default_male and leads to _selfTF1. Each suffix below follows moddedEncounter."
+        ],
+        [
+          "Follow Continue",
+          "The _1 scene adds history. Staying leads to _let_stay, which changes party morale and lust and feeds the party. Expelling the visitor leads to _kick_out, which lowers morale and applies marazansDispleasure. Both routes then offer Return to sleep."
+        ],
+        [
+          "Follow the roll",
+          "The stay route can end or advance to _let_stay_affliction. The kick-out route can end or advance to _let_sneak. Both follow-ups give newAwooo to position 0. The sneak scene also selects position 0 again and changes lust."
+        ],
+        [
+          "Trace the affliction ID",
+          "The sample defines modded_affliction, a different ID from newAwooo. The sample alone does not establish where newAwooo comes from. To try the sample’s own stages, edit the name within one giveAffliction effect in your working copy and validate.",
+          "{\n  \"giveAffliction\": {\n    \"name\": \"modded_affliction\",\n    \"position\": 0\n  }\n}"
+        ],
+        [
+          "Follow the self-transformation",
+          "The _selfTF1 scene starts defaultMaleElfToModBot. Its Return to sleep ends the encounter. The subsequent forms are in playerSequenceData."
+        ]
+      ],
+      "links": [
+        "rolls",
+        "forms",
+        "afflictionData",
+        "fateData",
+        "encounterData"
+      ],
+      "source": "sampleMod/encounterData/moddedEncounter.json",
+      "assets": [
+        "sampleMod/encounterText/moddedEncounter/moddedEncounter.txt",
+        "sampleMod/encounterText/moddedEncounter/moddedEncounter_1.txt",
+        "sampleMod/encounterText/moddedEncounter/moddedEncounter_instantRemoveP1.txt",
+        "sampleMod/encounterText/moddedEncounter/moddedEncounter_kick_out.txt",
+        "sampleMod/encounterText/moddedEncounter/moddedEncounter_let_sneak.txt",
+        "sampleMod/encounterText/moddedEncounter/moddedEncounter_let_stay.txt",
+        "sampleMod/encounterText/moddedEncounter/moddedEncounter_let_stay_affliction.txt",
+        "sampleMod/encounterText/moddedEncounter/moddedEncounter_selfTF1.txt"
+      ]
+    },
+    {
+      "group": "SampleMod",
+      "id": "words",
+      "title": "Edit dialogue and names",
+      "summary": "The sample separates the story text from the buttons. Change one of each to see where they appear.",
+      "steps": [
+        [
+          "Edit the prose",
+          "Open encounterText/moddedEncounter/moddedEncounter.txt. Add a short sentence on a new line, save it and restart. Preserve the dollar signs in placeholders. The line below is an original test sentence.",
+          "$P1$ looks back towards the $PARTY$ party."
+        ],
+        [
+          "Edit a button",
+          "In encounterData/moddedEncounter.json change the opening choiceText from Continue to Follow the trail. Keep advanceEncounter pointing at moddedEncounter_1. The next file is moddedEncounter_1.txt."
+        ],
+        [
+          "Reuse the sample tokens",
+          "The sample pairs position 0 with $P1$ and $P1_f$. It uses $PARTY$ for the group and $PC_species$ for the player species. Compare the rendered names in game before relying on an abbreviation."
+        ],
+        [
+          "Keep case and punctuation",
+          "The opening and sneak scenes demonstrate the variants below. Preserve the case of the initial letter at the start of a sentence.",
+          "$P1_he-she$   $P1_He-She$\n$P1_him-her$  $P1_his-her$\n$P1_man-woman$"
+        ]
+      ],
+      "links": [
+        "targets",
+        "routes",
+        "encounterData"
+      ],
+      "source": "sampleMod/encounterData/moddedEncounter.json",
+      "assets": [
+        "sampleMod/encounterText/moddedEncounter/moddedEncounter.txt",
+        "sampleMod/encounterText/moddedEncounter/moddedEncounter_1.txt",
+        "sampleMod/encounterText/moddedEncounter/moddedEncounter_instantRemoveP1.txt",
+        "sampleMod/encounterText/moddedEncounter/moddedEncounter_kick_out.txt",
+        "sampleMod/encounterText/moddedEncounter/moddedEncounter_let_sneak.txt",
+        "sampleMod/encounterText/moddedEncounter/moddedEncounter_let_stay.txt",
+        "sampleMod/encounterText/moddedEncounter/moddedEncounter_let_stay_affliction.txt",
+        "sampleMod/encounterText/moddedEncounter/moddedEncounter_selfTF1.txt"
+      ]
+    },
+    {
+      "group": "SampleMod",
+      "id": "targets",
+      "title": "Select a party member",
+      "summary": "The sample pairs position 0 in JSON with $P1$ in the prose. Keep the selected person consistent across a branch.",
+      "steps": [
+        [
+          "Select before using",
+          "The opening scene selects a member with pickMembers. The example below is a fragment of a scene. A later memberHas check needs an occupied position."
+        ],
+        [
+          "Write the text",
+          "Try “$P1$ calls out to the $PARTY$ party.” Other tokens seen in the sample include $P1_f$, $P1_he-she$, $P1_his-her$ and $PC_species$. Keep the original case."
+        ],
+        [
+          "Check the target",
+          "Use position for a selected member. Only use fullParty on effects that support it. Test with a small party and check who actually changes."
+        ]
+      ],
+      "example": {
+        "pickMembers": [
+          {
+            "position": 0
+          }
+        ],
+        "effects": [
+          {
+            "changeMorale": {
+              "position": 0,
+              "quantity": 2
+            }
+          }
+        ]
+      },
+      "source": "sampleMod/encounterData/moddedEncounter.json",
+      "links": [
+        "memberHas",
+        "setVariable",
+        "changeMorale"
+      ]
+    },
+    {
+      "group": "SampleMod",
+      "id": "forms",
+      "title": "Trace a player transformation",
+      "summary": "Follow the sample from an encounter choice through a sequence to three form definitions.",
+      "steps": [
+        [
+          "Gate the choice",
+          "The sample checks playerForm against default_male on a choice. Follow its advanceEncounter target to moddedEncounter_selfTF1."
+        ],
+        [
+          "Start the sequence",
+          "The startPlayerTf effect looks up defaultMaleElfToModBot by sequence ID. A missing sequence throws an error."
+        ],
+        [
+          "Match the stages",
+          "The sequence lists male_elf_to_modBot_1, male_elf_to_modBot_2 and modBot. Each stage has a daytime requirement. Match each form to its definition, image and sequence text."
+        ],
+        [
+          "Test progression",
+          "Check each stage in daylight and at night. Record when progression occurs. A daytime condition alone does not establish how often the game checks it. The sample connects the final form to instinctsKickInData and three possible endings in endgameData."
+        ]
+      ],
+      "source": "sampleMod/playerSequenceData/playerSequenceDefinitions.json",
+      "links": [
+        "images",
+        "playerSequenceData",
+        "playerFormData",
+        "speciesData",
+        "instinctsKickInData",
+        "endgameData"
+      ]
+    },
+    {
+      "group": "Files",
+      "id": "afflictionData",
+      "title": "afflictionData",
+      "summary": "Track stages, progression and recovery for a party affliction.",
+      "source": "sampleMod/afflictionData/modded_affliction.json",
+      "steps": [
+        [
+          "What to edit",
+          "The five stage names match five text filenames. Stage five uses awoo_alt, removes position 0 with fate moddedFate1 and changes party morale by −10. The sample sets worsenRate to 2 and recoveryRate to 0.025. Their units are not documented here."
+        ]
+      ],
+      "assets": [
+        "sampleMod/afflictionText/modded_affliction/modded_affliction_01.txt",
+        "sampleMod/afflictionText/modded_affliction/modded_affliction_02.txt",
+        "sampleMod/afflictionText/modded_affliction/modded_affliction_03.txt",
+        "sampleMod/afflictionText/modded_affliction/modded_affliction_04.txt",
+        "sampleMod/afflictionText/modded_affliction/modded_affliction_05.txt"
+      ],
+      "links": [
+        "routes",
+        "fateData",
+        "images"
+      ],
+      "example": [
+        {
+          "name": "Modded Affliction Title",
+          "stages": [
+            {
+              "name": "modded_affliction_01"
+            },
+            {
+              "name": "modded_affliction_02",
+              "requirements": [],
+              "pickMembers": [],
+              "effects": []
+            },
+            {
+              "name": "modded_affliction_03",
+              "requirements": [],
+              "pickMembers": [],
+              "effects": []
+            },
+            {
+              "name": "modded_affliction_04",
+              "requirements": [],
+              "pickMembers": [],
+              "effects": []
+            },
+            {
+              "name": "modded_affliction_05",
+              "Graphic": "awoo_alt",
+              "requirements": [],
+              "pickMembers": [],
+              "effects": [
+                {
+                  "removePerson": {
+                    "position": 0,
+                    "fate": "moddedFate1"
+                  }
+                },
+                {
+                  "changeMorale": {
+                    "fullParty": true,
+                    "quantity": -10
+                  }
+                }
+              ]
+            }
+          ],
+          "worsenRate": 2,
+          "recoveryRate": 0.025,
+          "id": "modded_affliction"
+        }
+      ]
+    },
+    {
+      "group": "Files",
+      "id": "cursedArtifactData",
+      "title": "cursedArtifactData",
+      "summary": "Group artefact events by power stage.",
+      "source": "sampleMod/cursedArtifactData/moddedCursedArtifact.json",
+      "steps": [
+        [
+          "What to edit",
+          "Each event Id matches a text filename. Stage one omits StartsAtPowerLevel. The later thresholds are 5, 10 and 20. PowerGain runs 1, 2, 3 and 10. Change the threshold to alter a stage boundary, or the gain to alter an event’s contribution."
+        ]
+      ],
+      "assets": [
+        "sampleMod/cursedArtifactImages/musicBoxOfDeprivedDelights_inverted.png",
+        "sampleMod/cursedArtifactText/moddedCursedArtifact_stage1_event1.txt",
+        "sampleMod/cursedArtifactText/moddedCursedArtifact_stage2_event1.txt",
+        "sampleMod/cursedArtifactText/moddedCursedArtifact_stage3_event1.txt",
+        "sampleMod/cursedArtifactText/moddedCursedArtifact_stage4_event1.txt"
+      ],
+      "links": [
+        "images",
+        "partyHas"
+      ],
+      "example": [
+        {
+          "Id": "moddedCursedArtifact",
+          "Name": "Modded Cursed Artifact",
+          "LongDescription": "Some text that describes the origin of this artifact.",
+          "Description": "A description of the artifact's current visual look.",
+          "Value": 300,
+          "Graphic": "musicBoxOfDeprivedDelights_inverted",
+          "PowerStages": [
+            {
+              "Id": "stage1",
+              "CursedArtifactEvents": [
+                {
+                  "Id": "moddedCursedArtifact_stage1_event1",
+                  "PowerGain": 1,
+                  "Title": "Stage One Event One",
+                  "requirements": [
+                    {
+                      "partyHas": {
+                        "is": ">=",
+                        "amount": 2
+                      }
+                    },
+                    {
+                      "daytime": true
+                    }
+                  ],
+                  "pickMembers": [
+                    {
+                      "position": 0
+                    }
+                  ],
+                  "effects": []
+                }
+              ]
+            },
+            {
+              "Id": "stage2",
+              "StartsAtPowerLevel": 5,
+              "CursedArtifactEvents": [
+                {
+                  "Id": "moddedCursedArtifact_stage2_event1",
+                  "PowerGain": 2,
+                  "Title": "Stage Two Event One",
+                  "requirements": [
+                    {
+                      "partyHas": {
+                        "is": ">=",
+                        "amount": 2
+                      }
+                    },
+                    {
+                      "daytime": true
+                    }
+                  ],
+                  "pickMembers": [
+                    {
+                      "position": 0
+                    }
+                  ],
+                  "effects": []
+                }
+              ]
+            },
+            {
+              "Id": "stage3",
+              "StartsAtPowerLevel": 10,
+              "CursedArtifactEvents": [
+                {
+                  "Id": "moddedCursedArtifact_stage3_event1",
+                  "PowerGain": 3,
+                  "Title": "Stage Three Event One",
+                  "requirements": [
+                    {
+                      "partyHas": {
+                        "is": ">=",
+                        "amount": 2
+                      }
+                    },
+                    {
+                      "daytime": true
+                    }
+                  ],
+                  "pickMembers": [
+                    {
+                      "position": 0
+                    }
+                  ],
+                  "effects": []
+                }
+              ]
+            },
+            {
+              "Id": "stage4",
+              "StartsAtPowerLevel": 20,
+              "CursedArtifactEvents": [
+                {
+                  "Id": "moddedCursedArtifact_stage4_event1",
+                  "PowerGain": 10,
+                  "Title": "Stage Four Event One",
+                  "requirements": [
+                    {
+                      "partyHas": {
+                        "is": ">=",
+                        "amount": 2
+                      }
+                    },
+                    {
+                      "daytime": true
+                    }
+                  ],
+                  "pickMembers": [
+                    {
+                      "position": 0
+                    }
+                  ],
+                  "effects": []
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "group": "Files",
+      "id": "encounterData",
+      "title": "encounterData",
+      "summary": "Define opening conditions, choices and outcomes.",
+      "source": "sampleMod/encounterData/moddedEncounter.json",
+      "steps": [
+        [
+          "What to edit",
+          "The opening record selects position 0 and applies two changeLust effects. The first targets the selected member, the other the party. Edit choiceText for a button, advanceEncounter for the destination and outcomes for the roll."
+        ]
+      ],
+      "assets": [
+        "sampleMod/encounterImages/awoo_alt.png",
+        "sampleMod/encounterImages/thumb/awoo_alt.png",
+        "sampleMod/encounterText/moddedEncounter/moddedEncounter.txt",
+        "sampleMod/encounterText/moddedEncounter/moddedEncounter_1.txt",
+        "sampleMod/encounterText/moddedEncounter/moddedEncounter_instantRemoveP1.txt",
+        "sampleMod/encounterText/moddedEncounter/moddedEncounter_kick_out.txt",
+        "sampleMod/encounterText/moddedEncounter/moddedEncounter_let_sneak.txt",
+        "sampleMod/encounterText/moddedEncounter/moddedEncounter_let_stay.txt",
+        "sampleMod/encounterText/moddedEncounter/moddedEncounter_let_stay_affliction.txt",
+        "sampleMod/encounterText/moddedEncounter/moddedEncounter_selfTF1.txt"
+      ],
+      "links": [
+        "routes",
+        "rolls",
+        "words",
+        "images"
+      ],
+      "example": [
+        {
+          "start": true,
+          "generation": 6,
+          "parentEncounter": "moddedEncounter",
+          "requirements": [
+            {
+              "daytime": true
+            },
+            {
+              "terrain": "normal"
+            },
+            {
+              "themeTagsEnabled": [
+                "Transgender (Male to Female)"
+              ]
+            },
+            {
+              "partySize": {
+                "is": ">=",
+                "amount": 2
+              }
+            }
+          ],
+          "effects": [
+            {
+              "changeLust": {
+                "position": 0,
+                "minQuantity": 5,
+                "maxQuantity": 10
+              }
+            },
+            {
+              "changeLust": {
+                "fullParty": true,
+                "minQuantity": 2,
+                "maxQuantity": 5
+              }
+            }
+          ],
+          "pickMembers": [
+            {
+              "position": 0
+            }
+          ],
+          "title": "Modded Encounter",
+          "Graphic": "awoo_alt",
+          "tags": [
+            "Transgender (Male to Female)"
+          ],
+          "choices": [
+            {
+              "choiceText": "Continue",
+              "outcomes": [
+                {
+                  "effects": [
+                    {
+                      "advanceEncounter": "moddedEncounter_1"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "choiceText": "Poof $P1$ into a wolfgirl",
+              "outcomes": [
+                {
+                  "effects": [
+                    {
+                      "advanceEncounter": "moddedEncounter_instantRemoveP1"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "choiceText": "Start transforming yourself into a Mod Bot",
+              "requirements": [
+                {
+                  "playerForm": "default_male"
+                }
+              ],
+              "outcomes": [
+                {
+                  "effects": [
+                    {
+                      "advanceEncounter": "moddedEncounter_selfTF1"
+                    }
+                  ]
+                }
+              ]
+            }
+          ],
+          "id": "moddedEncounter"
+        },
+        {
+          "start": false,
+          "parentEncounter": "moddedEncounter",
+          "title": "Modded Encounter",
+          "effects": [
+            {
+              "addHistory": {
+                "position": 0,
+                "history": "Pleasured by and drank the milk of a horny wolf girl in the middle of the night"
+              }
+            }
+          ],
+          "choices": [
+            {
+              "choiceText": "Let the wolf girl spend the night with the $PARTY$ party",
+              "outcomes": [
+                {
+                  "effects": [
+                    {
+                      "advanceEncounter": "moddedEncounter_let_stay"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "choiceText": "Kick the wolf girl out",
+              "outcomes": [
+                {
+                  "effects": [
+                    {
+                      "advanceEncounter": "moddedEncounter_kick_out"
+                    }
+                  ]
+                }
+              ]
+            }
+          ],
+          "id": "moddedEncounter_1"
+        },
+        {
+          "start": false,
+          "parentEncounter": "moddedEncounter",
+          "title": "Modded Encounter",
+          "effects": [
+            {
+              "changeMorale": {
+                "fullParty": true,
+                "minQuantity": -12,
+                "maxQuantity": -4
+              }
+            },
+            {
+              "giveDivineInfluence": {
+                "name": "marazansDispleasure",
+                "minQuantity": 20,
+                "maxQuantity": 32
+              }
+            }
+          ],
+          "choices": [
+            {
+              "choiceText": "Return to sleep",
+              "outcomes": [
+                {
+                  "weight": 1,
+                  "effects": [
+                    {
+                      "endEncounter": true
+                    }
+                  ]
+                },
+                {
+                  "weight": 1,
+                  "modifyByDifficulty": true,
+                  "effects": [
+                    {
+                      "advanceEncounter": "moddedEncounter_let_sneak"
+                    }
+                  ]
+                }
+              ]
+            }
+          ],
+          "id": "moddedEncounter_kick_out"
+        },
+        {
+          "start": false,
+          "parentEncounter": "moddedEncounter",
+          "title": "Modded Encounter",
+          "effects": [
+            {
+              "giveAffliction": {
+                "name": "newAwooo",
+                "position": 0
+              }
+            },
+            {
+              "changeLust": {
+                "position": 0,
+                "minQuantity": 5,
+                "maxQuantity": 10
+              }
+            }
+          ],
+          "pickMembers": [
+            {
+              "position": 0
+            }
+          ],
+          "choices": [
+            {
+              "choiceText": "Return to sleep",
+              "outcomes": [
+                {
+                  "effects": [
+                    {
+                      "endEncounter": true
+                    }
+                  ]
+                }
+              ]
+            }
+          ],
+          "id": "moddedEncounter_let_sneak"
+        },
+        {
+          "start": false,
+          "parentEncounter": "moddedEncounter",
+          "title": "Modded Encounter",
+          "effects": [
+            {
+              "changeLust": {
+                "fullParty": true,
+                "minQuantity": 4,
+                "maxQuantity": 8
+              }
+            },
+            {
+              "changeMorale": {
+                "fullParty": true,
+                "minQuantity": 8,
+                "maxQuantity": 12
+              }
+            },
+            {
+              "feedParty": {
+                "quantity": 1
+              }
+            }
+          ],
+          "choices": [
+            {
+              "choiceText": "Return to sleep",
+              "outcomes": [
+                {
+                  "weight": 1,
+                  "effects": [
+                    {
+                      "endEncounter": true
+                    }
+                  ]
+                },
+                {
+                  "weight": 1,
+                  "modifyByDifficulty": true,
+                  "effects": [
+                    {
+                      "advanceEncounter": "moddedEncounter_let_stay_affliction"
+                    }
+                  ]
+                }
+              ]
+            }
+          ],
+          "id": "moddedEncounter_let_stay"
+        },
+        {
+          "start": false,
+          "parentEncounter": "moddedEncounter",
+          "title": "Modded Encounter",
+          "effects": [
+            {
+              "giveAffliction": {
+                "name": "newAwooo",
+                "position": 0
+              }
+            }
+          ],
+          "choices": [
+            {
+              "choiceText": "Return to sleep",
+              "outcomes": [
+                {
+                  "effects": [
+                    {
+                      "endEncounter": true
+                    }
+                  ]
+                }
+              ]
+            }
+          ],
+          "id": "moddedEncounter_let_stay_affliction"
+        },
+        {
+          "start": false,
+          "parentEncounter": "moddedEncounter",
+          "title": "Modded Encounter (Wolfgirl Poof Tf)",
+          "effects": [
+            {
+              "removePerson": {
+                "fate": "moddedFate1",
+                "position": 0
+              }
+            }
+          ],
+          "choices": [
+            {
+              "choiceText": "Return to sleep",
+              "outcomes": [
+                {
+                  "effects": [
+                    {
+                      "endEncounter": true
+                    }
+                  ]
+                }
+              ]
+            }
+          ],
+          "id": "moddedEncounter_instantRemoveP1"
+        },
+        {
+          "start": false,
+          "parentEncounter": "moddedEncounter",
+          "title": "Modded Encounter (Start Player TF)",
+          "effects": [
+            {
+              "startPlayerTf": {
+                "sequence": "defaultMaleElfToModBot"
+              }
+            }
+          ],
+          "choices": [
+            {
+              "choiceText": "Return to sleep",
+              "outcomes": [
+                {
+                  "effects": [
+                    {
+                      "endEncounter": true
+                    }
+                  ]
+                }
+              ]
+            }
+          ],
+          "id": "moddedEncounter_selfTF1"
+        }
+      ]
+    },
+    {
+      "group": "Files",
+      "id": "endgameData",
+      "title": "endgameData",
+      "summary": "Select ending text by result and player conditions.",
+      "source": "sampleMod/endgameData/endGameDefinitions.json",
+      "steps": [
+        [
+          "What to edit",
+          "All three records check playerForm modBot. The win uses winOrLose = win. The loss with no charges also checks for at least two members. The empty-party loss requires positive charges. Match each id to its ending text."
+        ]
+      ],
+      "assets": [
+        "sampleMod/endgameText/modBot_noPartyMembers.txt",
+        "sampleMod/endgameText/modBot_noRiftCharges.txt",
+        "sampleMod/endgameText/modBot_win.txt"
+      ],
+      "links": [
+        "forms",
+        "riftCharges",
+        "partySize"
+      ],
+      "example": [
+        {
+          "name": "Mod Bot Wins!",
+          "winOrLose": "win",
+          "requirements": [
+            {
+              "playerForm": "modBot"
+            }
+          ],
+          "priorityForForm": "modBot",
+          "id": "modBot_win"
+        },
+        {
+          "name": "Mod Bot Has No More Rift Charges",
+          "winOrLose": "lose",
+          "requirements": [
+            {
+              "playerForm": "modBot"
+            },
+            {
+              "riftCharges": {
+                "is": "<=",
+                "amount": 0
+              }
+            },
+            {
+              "partySize": {
+                "is": ">=",
+                "amount": 2
+              }
+            }
+          ],
+          "priorityForForm": "modBot",
+          "id": "modBot_noRiftCharges"
+        },
+        {
+          "name": "Mod Bot Has No More Party Members",
+          "winOrLose": "lose",
+          "requirements": [
+            {
+              "playerForm": "modBot"
+            },
+            {
+              "riftCharges": {
+                "is": ">",
+                "amount": 0
+              }
+            },
+            {
+              "partySize": {
+                "is": "=",
+                "amount": 0
+              }
+            }
+          ],
+          "priorityForForm": "modBot",
+          "id": "modBot_noPartyMembers"
+        }
+      ]
+    },
+    {
+      "group": "Files",
+      "id": "experimentalTreatmentData",
+      "title": "experimentalTreatmentData",
+      "summary": "Define treatment events and the effects they apply.",
+      "source": "sampleMod/experimentalTreatmentData/experimentalTreatmentDefinitions.json",
+      "steps": [
+        [
+          "What to edit",
+          "The treatment requires at least two members. It changes health by 50–70 for the party and applies −15 money multiplied by party size. Change the range and cost separately. Preserve the capital M in MultiplyByPartySize."
+        ]
+      ],
+      "assets": [
+        "sampleMod/experimentalTreatmentText/moddedTreatment.txt"
+      ],
+      "links": [
+        "changeHealth",
+        "addMoney"
+      ],
+      "example": [
+        {
+          "id": "moddedTreatment",
+          "title": "Super Amazing Modded Treatment!",
+          "requirements": [
+            {
+              "partyHas": {
+                "is": ">=",
+                "amount": 2
+              }
+            }
+          ],
+          "pickMembers": [
+            {
+              "position": 0
+            }
+          ],
+          "effects": [
+            {
+              "changeHealth": {
+                "fullParty": true,
+                "minQuantity": 50,
+                "maxQuantity": 70
+              }
+            },
+            {
+              "addMoney": {
+                "quantity": -15,
+                "MultiplyByPartySize": true
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "group": "Files",
+      "id": "fateData",
+      "title": "fateData",
+      "summary": "Connect a fate to its epilogue and artwork.",
+      "source": "sampleMod/fateData/fateDefinitions.json",
+      "steps": [
+        [
+          "What to edit",
+          "removePerson refers to Id moddedFate1. Text supplies the short description. FateEpilogue names moddedFateText.txt without the extension. The image key awoo_alt matches the encounter art and thumbnail."
+        ]
+      ],
+      "assets": [
+        "sampleMod/fateText/moddedFateText.txt"
+      ],
+      "links": [
+        "removePerson",
+        "images"
+      ],
+      "example": [
+        {
+          "Text": "modded fate description text that shows for party members who are gone, like turned into a tree or whatnot",
+          "FateEpilogue": "moddedFateText",
+          "image": "awoo_alt",
+          "Id": "moddedFate1"
+        }
+      ]
+    },
+    {
+      "group": "Files",
+      "id": "foodData",
+      "title": "foodData",
+      "summary": "Describe food, spoilage, value and meter changes.",
+      "source": "sampleMod/foodData/foodDefinitions.json",
+      "steps": [
+        [
+          "What to edit",
+          "The sample food uses FoodGroup other, Value 4 and HoursUntilSpoilage 99999. Its gains are +50 health, +50 morale and −50 lust. Preserve the sample spelling Purchaseable."
+        ]
+      ],
+      "assets": [],
+      "links": [
+        "feedParty"
+      ],
+      "example": [
+        {
+          "Name": "Modded Ambrosia of the Gods",
+          "Description": "Modded food, a sweet nectar that is just so uber awesome!!!",
+          "HoursUntilSpoilage": 99999,
+          "FoodGroup": "other",
+          "Value": 4,
+          "Purchaseable": true,
+          "HealthGain": 50,
+          "MoraleGain": 50,
+          "LustGain": -50,
+          "Id": "moddedAmbrosiaOfTheGods"
+        }
+      ]
+    },
+    {
+      "group": "Files",
+      "id": "instinctsKickInData",
+      "title": "instinctsKickInData",
+      "summary": "Group instinct events under an ID.",
+      "source": "sampleMod/instinctsKickInData/instinctsKickInDefinitions.json",
+      "steps": [
+        [
+          "What to edit",
+          "The outer id matches the final form modBot and its text subfolder. The event filename modBotInstincts matches the text stem. The effect adds 5 lust to the whole party."
+        ]
+      ],
+      "assets": [
+        "sampleMod/instinctsKickInText/modBot/modBotInstincts.txt"
+      ],
+      "links": [
+        "forms",
+        "changeLust"
+      ],
+      "example": [
+        {
+          "events": [
+            {
+              "title": "Mod Bot Instincts",
+              "filename": "modBotInstincts",
+              "requirements": [],
+              "pickMembers": [],
+              "effects": [
+                {
+                  "changeLust": {
+                    "fullParty": true,
+                    "quantity": 5
+                  }
+                }
+              ]
+            }
+          ],
+          "id": "modBot"
+        }
+      ]
+    },
+    {
+      "group": "Files",
+      "id": "itemData",
+      "title": "itemData",
+      "summary": "Define an item, its graphic, value and treatment properties.",
+      "source": "sampleMod/itemData/itemDefinitions.json",
+      "steps": [
+        [
+          "What to edit",
+          "The potion Id matches the reward in scavengingData. Its Graphic matches both image files. Edit Name and NamePlural together. TreasureMagnetCanFindInTerrains lists normal, jungle, desert and snow."
+        ]
+      ],
+      "assets": [
+        "sampleMod/itemImages/moddedPotionOfAntiAffliction.png",
+        "sampleMod/itemImages/thumb/moddedPotionOfAntiAffliction.png"
+      ],
+      "links": [
+        "scavengingData",
+        "images"
+      ],
+      "example": [
+        {
+          "Name": "Modded Potion of Anti Affliction",
+          "NamePlural": "Modded Potions of Anti Affliction",
+          "Type": "potion",
+          "PotionLevel": 0,
+          "Description": "A potion modded into the game that's stronger than even major potions.",
+          "Value": 200,
+          "Purchaseable": true,
+          "TreatmentPower": 1.0,
+          "TreasureMagnetCanFindInTerrains": [
+            "normal",
+            "jungle",
+            "desert",
+            "snow"
+          ],
+          "Id": "moddedPotionOfAntiAffliction",
+          "Graphic": "moddedPotionOfAntiAffliction"
+        }
+      ]
+    },
+    {
+      "group": "Files",
+      "id": "playerFormData",
+      "title": "playerFormData",
+      "summary": "Connect a form to its species, sex, food use and graphic.",
+      "source": "sampleMod/playerFormData/playerFormDefinitions.json",
+      "steps": [
+        [
+          "What to edit",
+          "Two intermediate forms use species elf and consume 0.5 then 0.25 food per meal. The final modBot uses species modBot and 0.0. Change graphic for appearance and keep id aligned with the sequence."
+        ]
+      ],
+      "assets": [
+        "sampleMod/playerFormImages/male_elf_to_modBot_1.png",
+        "sampleMod/playerFormImages/male_elf_to_modBot_2.png",
+        "sampleMod/playerFormImages/modBot.png"
+      ],
+      "links": [
+        "forms",
+        "images",
+        "speciesData"
+      ],
+      "example": [
+        {
+          "name": "Male Elf (Transforming into Mod Bot)",
+          "graphic": "male_elf_to_modBot_1.png",
+          "species": "elf",
+          "sex": "male",
+          "foodEatenPerMeal": 0.5,
+          "id": "male_elf_to_modBot_1"
+        },
+        {
+          "name": "Male Elf (Transforming into Mod Bot)",
+          "graphic": "male_elf_to_modBot_2.png",
+          "species": "elf",
+          "sex": "male",
+          "foodEatenPerMeal": 0.25,
+          "id": "male_elf_to_modBot_2"
+        },
+        {
+          "name": "Mod Bot",
+          "graphic": "modBot.png",
+          "species": "modBot",
+          "sex": "female",
+          "foodEatenPerMeal": 0.0,
+          "id": "modBot"
+        }
+      ]
+    },
+    {
+      "group": "Files",
+      "id": "playerSequenceData",
+      "title": "playerSequenceData",
+      "summary": "List successive player forms and the conditions for each stage.",
+      "source": "sampleMod/playerSequenceData/playerSequenceDefinitions.json",
+      "steps": [
+        [
+          "What to edit",
+          "startingForm is default_male. Each sequenceForms entry names a player form and checks daytime. Text sits under the sequence ID and uses each form ID as its filename stem."
+        ]
+      ],
+      "assets": [
+        "sampleMod/playerSequenceText/defaultMaleElfToModBot/male_elf_to_modBot_1.txt",
+        "sampleMod/playerSequenceText/defaultMaleElfToModBot/male_elf_to_modBot_2.txt",
+        "sampleMod/playerSequenceText/defaultMaleElfToModBot/modBot.txt"
+      ],
+      "links": [
+        "forms",
+        "playerFormData",
+        "startPlayerTf"
+      ],
+      "example": [
+        {
+          "startingForm": "default_male",
+          "sequenceForms": [
+            {
+              "form": "male_elf_to_modBot_1",
+              "requirements": [
+                {
+                  "daytime": true
+                }
+              ],
+              "pickMembers": [],
+              "effects": []
+            },
+            {
+              "form": "male_elf_to_modBot_2",
+              "requirements": [
+                {
+                  "daytime": true
+                }
+              ],
+              "pickMembers": [],
+              "effects": []
+            },
+            {
+              "form": "modBot",
+              "requirements": [
+                {
+                  "daytime": true
+                }
+              ],
+              "pickMembers": [],
+              "effects": []
+            }
+          ],
+          "id": "defaultMaleElfToModBot"
+        }
+      ]
+    },
+    {
+      "group": "Files",
+      "id": "scavengingData",
+      "title": "scavengingData",
+      "summary": "Define a scavenging event, text file and yield change.",
+      "source": "sampleMod/scavengingData/scavengeDefinitions.json",
+      "steps": [
+        [
+          "What to edit",
+          "The event on normal terrain gives one moddedPotionOfAntiAffliction. The file field includes .txt. Use the item Id for the reward. The sample has unquoted keys here, so the copyable version uses strict JSON."
+        ]
+      ],
+      "assets": [
+        "sampleMod/scavengingText/moddedScavenge.txt"
+      ],
+      "links": [
+        "giveItem",
+        "itemData"
+      ],
+      "example": [
+        {
+          "file": "moddedScavenge.txt",
+          "title": "Modded Scavenging Event",
+          "yieldDrop": 0.15,
+          "requirements": [
+            {
+              "terrain": "normal"
+            }
+          ],
+          "pickMembers": [],
+          "effects": [
+            {
+              "giveItem": {
+                "name": "moddedPotionOfAntiAffliction",
+                "quantity": 1
+              }
+            }
+          ],
+          "id": "moddedScavenge"
+        }
+      ]
+    },
+    {
+      "group": "Files",
+      "id": "speciesData",
+      "title": "speciesData",
+      "summary": "Register a species ID and display name.",
+      "source": "sampleMod/speciesData/speciesDefinitions.json",
+      "steps": [
+        [
+          "What to edit",
+          "The final player form references Id modBot. Name is the display name “mod bot”. Keep the ID stable when changing the display name."
+        ]
+      ],
+      "assets": [],
+      "links": [
+        "playerFormData",
+        "forms"
+      ],
+      "example": [
+        {
+          "Id": "modBot",
+          "Name": "mod bot"
+        }
+      ]
+    },
+    {
+      "group": "Requirements",
+      "id": "daytime",
+      "title": "daytime",
+      "summary": "Check for daylight. The sample uses this both for encounters and transformation stages.",
+      "source": "sampleMod/cursedArtifactData/moddedCursedArtifact.json",
+      "status": "Sample",
+      "example": {
+        "daytime": true
+      },
+      "array": "requirements",
+      "links": [
+        "cursedArtifactData"
+      ]
+    },
+    {
+      "group": "Requirements",
+      "id": "terrain",
+      "title": "terrain",
+      "summary": "Restrict an event to a terrain type.",
+      "source": "sampleMod/encounterData/moddedEncounter.json",
+      "status": "Sample",
+      "example": {
+        "terrain": "normal"
+      },
+      "array": "requirements",
+      "links": [
+        "encounterData"
+      ]
+    },
+    {
+      "group": "Requirements",
+      "id": "partySize",
+      "title": "partySize",
+      "summary": "Compare the size of the party with an amount. The example requires at least two members.",
+      "source": "sampleMod/encounterData/moddedEncounter.json",
+      "status": "Sample",
+      "example": {
+        "partySize": {
+          "is": ">=",
+          "amount": 2
+        }
+      },
+      "array": "requirements",
+      "links": [
+        "encounterData"
+      ]
+    },
+    {
+      "group": "Requirements",
+      "id": "partyHas",
+      "title": "partyHas",
+      "summary": "Count matching party members. Filters include profession, notProfession, sex, notSex, hasTrait, notHasTrait and canGetTrait.",
+      "source": "sampleMod/cursedArtifactData/moddedCursedArtifact.json",
+      "status": "Sample",
+      "example": {
+        "partyHas": {
+          "is": ">=",
+          "amount": 2
+        }
+      },
+      "array": "requirements",
+      "links": [
+        "cursedArtifactData"
+      ]
+    },
+    {
+      "group": "Requirements",
+      "id": "riftCharges",
+      "title": "riftCharges",
+      "summary": "Compare remaining rift charges. The example comes from an ending condition.",
+      "source": "sampleMod/endgameData/endGameDefinitions.json",
+      "status": "Sample",
+      "example": {
+        "riftCharges": {
+          "is": "<=",
+          "amount": 0
+        }
+      },
+      "array": "requirements",
+      "links": [
+        "endgameData"
+      ]
+    },
+    {
+      "group": "Requirements",
+      "id": "playerForm",
+      "title": "playerForm",
+      "summary": "Check the current player form ID. The sample restricts a choice to the starting male elf.",
+      "source": "sampleMod/encounterData/moddedEncounter.json",
+      "status": "Sample",
+      "example": {
+        "playerForm": "default_male"
+      },
+      "array": "requirements",
+      "links": [
+        "encounterData"
+      ]
+    },
+    {
+      "group": "Requirements",
+      "id": "themeTagsEnabled",
+      "title": "themeTagsEnabled",
+      "summary": "Check the enabled theme settings using a list of tag names.",
+      "source": "sampleMod/encounterData/moddedEncounter.json",
+      "status": "Sample",
+      "example": {
+        "themeTagsEnabled": [
+          "Transgender (Male to Female)"
+        ]
+      },
+      "array": "requirements",
+      "links": [
+        "encounterData"
+      ]
+    },
+    {
+      "group": "Effects",
+      "id": "advanceEncounter",
+      "title": "advanceEncounter",
+      "summary": "Continue at another encounter ID. Match the target exactly, including case.",
+      "source": "sampleMod/encounterData/moddedEncounter.json",
+      "status": "Sample",
+      "example": {
+        "advanceEncounter": "moddedEncounter_1"
+      },
+      "array": "effects",
+      "links": [
+        "encounterData"
+      ]
+    },
+    {
+      "group": "Effects",
+      "id": "endEncounter",
+      "title": "endEncounter",
+      "summary": "Close an encounter. The sample uses true on terminal outcomes.",
+      "source": "sampleMod/encounterData/moddedEncounter.json",
+      "status": "Sample",
+      "example": {
+        "endEncounter": true
+      },
+      "array": "effects",
+      "links": [
+        "encounterData"
+      ]
+    },
+    {
+      "group": "Effects",
+      "id": "giveAffliction",
+      "title": "giveAffliction",
+      "summary": "Apply a named affliction to a selected member. The parser also reads afflictWithPositions.",
+      "source": "sampleMod/encounterData/moddedEncounter.json",
+      "status": "Sample",
+      "example": {
+        "giveAffliction": {
+          "name": "newAwooo",
+          "position": 0
+        }
+      },
+      "array": "effects",
+      "links": [
+        "encounterData"
+      ]
+    },
+    {
+      "group": "Effects",
+      "id": "addMoney",
+      "title": "addMoney",
+      "summary": "Change money. The negative sample amount charges the party. Keep the capital M in MultiplyByPartySize.",
+      "source": "sampleMod/experimentalTreatmentData/experimentalTreatmentDefinitions.json",
+      "status": "Sample",
+      "example": {
+        "addMoney": {
+          "quantity": -15,
+          "MultiplyByPartySize": true
+        }
+      },
+      "array": "effects",
+      "links": [
+        "experimentalTreatmentData"
+      ]
+    },
+    {
+      "group": "Effects",
+      "id": "changeHealth",
+      "title": "changeHealth",
+      "summary": "Change health. The treatment example uses a range for the whole party.",
+      "source": "sampleMod/experimentalTreatmentData/experimentalTreatmentDefinitions.json",
+      "status": "Sample",
+      "example": {
+        "changeHealth": {
+          "fullParty": true,
+          "minQuantity": 50,
+          "maxQuantity": 70
+        }
+      },
+      "array": "effects",
+      "links": [
+        "experimentalTreatmentData"
+      ]
+    },
+    {
+      "group": "Effects",
+      "id": "changeMorale",
+      "title": "changeMorale",
+      "summary": "Change morale. A negative quantity lowers it.",
+      "source": "sampleMod/afflictionData/modded_affliction.json",
+      "status": "Sample",
+      "example": {
+        "changeMorale": {
+          "fullParty": true,
+          "quantity": -10
+        }
+      },
+      "array": "effects",
+      "links": [
+        "afflictionData"
+      ]
+    },
+    {
+      "group": "Effects",
+      "id": "changeLust",
+      "title": "changeLust",
+      "summary": "Change lust for a selected member or the party. The example uses a range.",
+      "source": "sampleMod/encounterData/moddedEncounter.json",
+      "status": "Sample",
+      "example": {
+        "changeLust": {
+          "position": 0,
+          "minQuantity": 5,
+          "maxQuantity": 10
+        }
+      },
+      "array": "effects",
+      "links": [
+        "encounterData"
+      ]
+    },
+    {
+      "group": "Effects",
+      "id": "removePerson",
+      "title": "removePerson",
+      "summary": "Remove a selected member with a fate ID. Check the corresponding fate definition.",
+      "source": "sampleMod/afflictionData/modded_affliction.json",
+      "status": "Sample",
+      "example": {
+        "removePerson": {
+          "position": 0,
+          "fate": "moddedFate1"
+        }
+      },
+      "array": "effects",
+      "links": [
+        "afflictionData"
+      ]
+    },
+    {
+      "group": "Effects",
+      "id": "addHistory",
+      "title": "addHistory",
+      "summary": "Append a history entry for a member. The example substitutes original story text.",
+      "source": "sampleMod/encounterData/moddedEncounter.json",
+      "status": "Sample",
+      "example": {
+        "addHistory": {
+          "position": 0,
+          "history": "Followed the lantern through the reeds."
+        }
+      },
+      "array": "effects",
+      "links": [
+        "encounterData"
+      ]
+    },
+    {
+      "group": "Effects",
+      "id": "giveItem",
+      "title": "giveItem",
+      "summary": "Give a named item. This sample is normalised to strict JSON.",
+      "source": "sampleMod/scavengingData/scavengeDefinitions.json",
+      "status": "Sample",
+      "example": {
+        "giveItem": {
+          "name": "moddedPotionOfAntiAffliction",
+          "quantity": 1
+        }
+      },
+      "array": "effects",
+      "links": [
+        "scavengingData"
+      ]
+    },
+    {
+      "group": "Effects",
+      "id": "startPlayerTf",
+      "title": "startPlayerTf",
+      "summary": "Start a player transformation by sequence ID. Use the sequence ID, not the final form ID.",
+      "source": "sampleMod/encounterData/moddedEncounter.json",
+      "status": "Sample",
+      "example": {
+        "startPlayerTf": {
+          "sequence": "defaultMaleElfToModBot"
+        }
+      },
+      "array": "effects",
+      "links": [
+        "encounterData"
+      ]
+    },
+    {
+      "group": "Effects",
+      "id": "feedParty",
+      "title": "feedParty",
+      "summary": "Feed the travelling party. The sample uses a quantity of one.",
+      "source": "sampleMod/encounterData/moddedEncounter.json",
+      "status": "Sample",
+      "example": {
+        "feedParty": {
+          "quantity": 1
+        }
+      },
+      "array": "effects",
+      "links": [
+        "encounterData"
+      ]
+    },
+    {
+      "group": "Effects",
+      "id": "giveDivineInfluence",
+      "title": "giveDivineInfluence",
+      "summary": "Apply a named divine influence with a quantity or range.",
+      "source": "sampleMod/encounterData/moddedEncounter.json",
+      "status": "Sample",
+      "example": {
+        "giveDivineInfluence": {
+          "name": "marazansDispleasure",
+          "minQuantity": 20,
+          "maxQuantity": 32
+        }
+      },
+      "array": "effects",
+      "links": [
+        "encounterData"
+      ]
     },
     {
       "group": "Guides",
@@ -141,79 +1903,8 @@
         "advanceEncounter",
         "endEncounter",
         "encounterData"
-      ]
-    },
-    {
-      "group": "Guides",
-      "id": "targets",
-      "title": "Select a party member",
-      "summary": "The sample pairs position 0 in JSON with $P1$ in the prose. Keep the selected person consistent across a branch.",
-      "steps": [
-        [
-          "Select before using",
-          "The opening scene selects a member with pickMembers. The example below is a fragment of a scene. A later memberHas check needs an occupied position."
-        ],
-        [
-          "Write the text",
-          "Try “$P1$ calls out to the $PARTY$ party.” Other tokens seen in the sample include $P1_f$, $P1_he-she$, $P1_his-her$ and $PC_species$. Keep the original case."
-        ],
-        [
-          "Check the target",
-          "Use position for a selected member. Only use fullParty on effects that support it. Test with a small party and check who actually changes."
-        ]
       ],
-      "example": {
-        "pickMembers": [
-          {
-            "position": 0
-          }
-        ],
-        "effects": [
-          {
-            "changeMorale": {
-              "position": 0,
-              "quantity": 2
-            }
-          }
-        ]
-      },
-      "source": "sampleMod/encounterData/moddedEncounter.json",
-      "links": [
-        "memberHas",
-        "setVariable",
-        "changeMorale"
-      ]
-    },
-    {
-      "group": "Guides",
-      "id": "forms",
-      "title": "Trace a player transformation",
-      "summary": "Follow the sample from an encounter choice through a sequence to three form definitions.",
-      "steps": [
-        [
-          "Gate the choice",
-          "The sample checks playerForm against default_male on a choice. Follow its advanceEncounter target to moddedEncounter_selfTF1."
-        ],
-        [
-          "Start the sequence",
-          "The startPlayerTf effect looks up defaultMaleElfToModBot by sequence ID. A missing sequence throws an error."
-        ],
-        [
-          "Match the stages",
-          "The sequence lists male_elf_to_modBot_1, male_elf_to_modBot_2 and modBot. Each stage has a daytime requirement. Match each form to its definition, image and sequence text."
-        ],
-        [
-          "Test progression",
-          "Check each stage in daylight and at night. Record when progression occurs. A daytime condition alone does not establish how often the game checks it."
-        ]
-      ],
-      "source": "sampleMod/playerSequenceData/playerSequenceDefinitions.json",
-      "links": [
-        "startPlayerTf",
-        "playerSequenceData",
-        "playerFormData",
-        "playerIsTransforming"
-      ]
+      "status": "Original example"
     },
     {
       "group": "Guides",
@@ -245,233 +1936,7 @@
       ]
     },
     {
-      "group": "Files",
-      "id": "afflictionData",
-      "title": "afflictionData",
-      "summary": "Track stages, progression and recovery for a party affliction.",
-      "source": "sampleMod/afflictionData/modded_affliction.json",
-      "fields": [
-        "name",
-        "stages",
-        "worsenRate",
-        "recoveryRate",
-        "id"
-      ],
-      "folders": [
-        "afflictionText"
-      ]
-    },
-    {
-      "group": "Files",
-      "id": "cursedArtifactData",
-      "title": "cursedArtifactData",
-      "summary": "Group artefact events by power stage.",
-      "source": "sampleMod/cursedArtifactData/moddedCursedArtifact.json",
-      "fields": [
-        "Id",
-        "Name",
-        "LongDescription",
-        "Description",
-        "Value",
-        "Graphic",
-        "PowerStages"
-      ],
-      "folders": [
-        "cursedArtifactText"
-      ]
-    },
-    {
-      "group": "Files",
-      "id": "encounterData",
-      "title": "encounterData",
-      "summary": "Define opening conditions, choices and outcomes.",
-      "source": "sampleMod/encounterData/moddedEncounter.json",
-      "fields": [
-        "start",
-        "generation",
-        "parentEncounter",
-        "requirements",
-        "effects",
-        "pickMembers",
-        "title",
-        "Graphic",
-        "tags",
-        "choices",
-        "id"
-      ],
-      "folders": [
-        "encounterText"
-      ]
-    },
-    {
-      "group": "Files",
-      "id": "endgameData",
-      "title": "endgameData",
-      "summary": "Select ending text by result and player conditions.",
-      "source": "sampleMod/endgameData/endGameDefinitions.json",
-      "fields": [
-        "name",
-        "winOrLose",
-        "requirements",
-        "priorityForForm",
-        "id"
-      ],
-      "folders": [
-        "endgameText"
-      ]
-    },
-    {
-      "group": "Files",
-      "id": "experimentalTreatmentData",
-      "title": "experimentalTreatmentData",
-      "summary": "Define treatment events and the effects they apply.",
-      "source": "sampleMod/experimentalTreatmentData/experimentalTreatmentDefinitions.json",
-      "fields": [
-        "id",
-        "title",
-        "requirements",
-        "pickMembers",
-        "effects"
-      ],
-      "folders": [
-        "experimentalTreatmentText"
-      ]
-    },
-    {
-      "group": "Files",
-      "id": "fateData",
-      "title": "fateData",
-      "summary": "Connect a fate to its epilogue and artwork.",
-      "source": "sampleMod/fateData/fateDefinitions.json",
-      "fields": [
-        "Text",
-        "FateEpilogue",
-        "image",
-        "Id"
-      ],
-      "folders": [
-        "fateText"
-      ]
-    },
-    {
-      "group": "Files",
-      "id": "foodData",
-      "title": "foodData",
-      "summary": "Describe food, spoilage, value and meter changes.",
-      "source": "sampleMod/foodData/foodDefinitions.json",
-      "fields": [
-        "Name",
-        "Description",
-        "HoursUntilSpoilage",
-        "FoodGroup",
-        "Value",
-        "Purchaseable",
-        "HealthGain",
-        "MoraleGain",
-        "LustGain",
-        "Id"
-      ],
-      "folders": []
-    },
-    {
-      "group": "Files",
-      "id": "instinctsKickInData",
-      "title": "instinctsKickInData",
-      "summary": "Group instinct events under an ID.",
-      "source": "sampleMod/instinctsKickInData/instinctsKickInDefinitions.json",
-      "fields": [
-        "events",
-        "id"
-      ],
-      "folders": [
-        "instinctsKickInText"
-      ]
-    },
-    {
-      "group": "Files",
-      "id": "itemData",
-      "title": "itemData",
-      "summary": "Define an item, its graphic, value and treatment properties.",
-      "source": "sampleMod/itemData/itemDefinitions.json",
-      "fields": [
-        "Name",
-        "NamePlural",
-        "Type",
-        "PotionLevel",
-        "Description",
-        "Value",
-        "Purchaseable",
-        "TreatmentPower",
-        "TreasureMagnetCanFindInTerrains",
-        "Id",
-        "Graphic"
-      ],
-      "folders": []
-    },
-    {
-      "group": "Files",
-      "id": "playerFormData",
-      "title": "playerFormData",
-      "summary": "Connect a form to its species, sex, food use and graphic.",
-      "source": "sampleMod/playerFormData/playerFormDefinitions.json",
-      "fields": [
-        "name",
-        "graphic",
-        "species",
-        "sex",
-        "foodEatenPerMeal",
-        "id"
-      ],
-      "folders": []
-    },
-    {
-      "group": "Files",
-      "id": "playerSequenceData",
-      "title": "playerSequenceData",
-      "summary": "List successive player forms and the conditions for each stage.",
-      "source": "sampleMod/playerSequenceData/playerSequenceDefinitions.json",
-      "fields": [
-        "startingForm",
-        "sequenceForms",
-        "id"
-      ],
-      "folders": [
-        "playerSequenceText"
-      ]
-    },
-    {
-      "group": "Files",
-      "id": "scavengingData",
-      "title": "scavengingData",
-      "summary": "Define a scavenging event, text file and yield change.",
-      "source": "sampleMod/scavengingData/scavengeDefinitions.json",
-      "fields": [
-        "file",
-        "title",
-        "yieldDrop",
-        "requirements",
-        "pickMembers",
-        "effects",
-        "id"
-      ],
-      "folders": [
-        "scavengingText"
-      ]
-    },
-    {
-      "group": "Files",
-      "id": "speciesData",
-      "title": "speciesData",
-      "summary": "Register a species ID and display name.",
-      "source": "sampleMod/speciesData/speciesDefinitions.json",
-      "fields": [
-        "Id",
-        "Name"
-      ],
-      "folders": []
-    },
-    {
-      "group": "Requirements",
+      "group": "Beyond sample",
       "id": "nighttime",
       "title": "nighttime",
       "summary": "Check whether it is night.",
@@ -479,32 +1944,11 @@
       "status": "Parser",
       "example": {
         "nighttime": true
-      }
+      },
+      "array": "requirements"
     },
     {
-      "group": "Requirements",
-      "id": "daytime",
-      "title": "daytime",
-      "summary": "Check for daylight. The sample uses this both for encounters and transformation stages.",
-      "source": "sampleMod/cursedArtifactData/moddedCursedArtifact.json",
-      "status": "Sample",
-      "example": {
-        "daytime": true
-      }
-    },
-    {
-      "group": "Requirements",
-      "id": "terrain",
-      "title": "terrain",
-      "summary": "Restrict an event to a terrain type.",
-      "source": "sampleMod/encounterData/moddedEncounter.json",
-      "status": "Sample",
-      "example": {
-        "terrain": "normal"
-      }
-    },
-    {
-      "group": "Requirements",
+      "group": "Beyond sample",
       "id": "notTerrain",
       "title": "notTerrain",
       "summary": "Exclude a terrain type.",
@@ -512,24 +1956,11 @@
       "status": "Parser",
       "example": {
         "notTerrain": "normal"
-      }
+      },
+      "array": "requirements"
     },
     {
-      "group": "Requirements",
-      "id": "partySize",
-      "title": "partySize",
-      "summary": "Compare the size of the party with an amount. The example requires at least two members.",
-      "source": "sampleMod/encounterData/moddedEncounter.json",
-      "status": "Sample",
-      "example": {
-        "partySize": {
-          "is": ">=",
-          "amount": 2
-        }
-      }
-    },
-    {
-      "group": "Requirements",
+      "group": "Beyond sample",
       "id": "minFemales",
       "title": "minFemales",
       "summary": "Set a minimum number of female party members.",
@@ -537,10 +1968,11 @@
       "status": "Parser",
       "example": {
         "minFemales": 1
-      }
+      },
+      "array": "requirements"
     },
     {
-      "group": "Requirements",
+      "group": "Beyond sample",
       "id": "minMales",
       "title": "minMales",
       "summary": "Set a minimum number of male party members.",
@@ -548,10 +1980,11 @@
       "status": "Parser",
       "example": {
         "minMales": 1
-      }
+      },
+      "array": "requirements"
     },
     {
-      "group": "Requirements",
+      "group": "Beyond sample",
       "id": "food",
       "title": "food",
       "summary": "Compare the available food with a quantity. Use quantity here rather than amount.",
@@ -562,10 +1995,11 @@
           "is": ">=",
           "quantity": 1
         }
-      }
+      },
+      "array": "requirements"
     },
     {
-      "group": "Requirements",
+      "group": "Beyond sample",
       "id": "minMoney",
       "title": "minMoney",
       "summary": "Require a minimum sum of money.",
@@ -575,24 +2009,11 @@
         "minMoney": {
           "quantity": 15
         }
-      }
+      },
+      "array": "requirements"
     },
     {
-      "group": "Requirements",
-      "id": "partyHas",
-      "title": "partyHas",
-      "summary": "Count matching party members. Filters include profession, notProfession, sex, notSex, hasTrait, notHasTrait and canGetTrait.",
-      "source": "sampleMod/cursedArtifactData/moddedCursedArtifact.json",
-      "status": "Sample",
-      "example": {
-        "partyHas": {
-          "is": ">=",
-          "amount": 2
-        }
-      }
-    },
-    {
-      "group": "Requirements",
+      "group": "Beyond sample",
       "id": "memberHas",
       "title": "memberHas",
       "summary": "Check health, morale or lust on a selected event member. An empty position throws an error.",
@@ -607,10 +2028,11 @@
             "amount": 50
           }
         }
-      }
+      },
+      "array": "requirements"
     },
     {
-      "group": "Requirements",
+      "group": "Beyond sample",
       "id": "memberIsSex",
       "title": "memberIsSex",
       "summary": "Check the sex of a selected member.",
@@ -621,10 +2043,11 @@
           "position": 0,
           "sex": "male"
         }
-      }
+      },
+      "array": "requirements"
     },
     {
-      "group": "Requirements",
+      "group": "Beyond sample",
       "id": "itemQuantity",
       "title": "itemQuantity",
       "summary": "Compare the quantity of a named item.",
@@ -636,10 +2059,11 @@
           "quantity": 1,
           "is": ">="
         }
-      }
+      },
+      "array": "requirements"
     },
     {
-      "group": "Requirements",
+      "group": "Beyond sample",
       "id": "minTimePassed",
       "title": "minTimePassed",
       "summary": "Require elapsed time. The parser reads hours or days.",
@@ -649,35 +2073,11 @@
         "minTimePassed": {
           "hours": 12
         }
-      }
+      },
+      "array": "requirements"
     },
     {
-      "group": "Requirements",
-      "id": "riftCharges",
-      "title": "riftCharges",
-      "summary": "Compare remaining rift charges. The example comes from an ending condition.",
-      "source": "sampleMod/endgameData/endGameDefinitions.json",
-      "status": "Sample",
-      "example": {
-        "riftCharges": {
-          "is": "<=",
-          "amount": 0
-        }
-      }
-    },
-    {
-      "group": "Requirements",
-      "id": "playerForm",
-      "title": "playerForm",
-      "summary": "Check the current player form ID. The sample restricts a choice to the starting male elf.",
-      "source": "sampleMod/encounterData/moddedEncounter.json",
-      "status": "Sample",
-      "example": {
-        "playerForm": "default_male"
-      }
-    },
-    {
-      "group": "Requirements",
+      "group": "Beyond sample",
       "id": "playerNotForm",
       "title": "playerNotForm",
       "summary": "Exclude a particular player form ID.",
@@ -685,10 +2085,11 @@
       "status": "Parser",
       "example": {
         "playerNotForm": "modBot"
-      }
+      },
+      "array": "requirements"
     },
     {
-      "group": "Requirements",
+      "group": "Beyond sample",
       "id": "playerSpecies",
       "title": "playerSpecies",
       "summary": "Match the player’s species. Several forms can share a species.",
@@ -696,10 +2097,11 @@
       "status": "Parser",
       "example": {
         "playerSpecies": "elf"
-      }
+      },
+      "array": "requirements"
     },
     {
-      "group": "Requirements",
+      "group": "Beyond sample",
       "id": "playerNotSpecies",
       "title": "playerNotSpecies",
       "summary": "Exclude the specified player species.",
@@ -707,10 +2109,11 @@
       "status": "Parser",
       "example": {
         "playerNotSpecies": "elf"
-      }
+      },
+      "array": "requirements"
     },
     {
-      "group": "Requirements",
+      "group": "Beyond sample",
       "id": "playerIsTransforming",
       "title": "playerIsTransforming",
       "summary": "Compare the player’s current transformation state with a boolean. Use false for a player who is not transforming.",
@@ -718,23 +2121,11 @@
       "status": "Parser",
       "example": {
         "playerIsTransforming": true
-      }
+      },
+      "array": "requirements"
     },
     {
-      "group": "Requirements",
-      "id": "themeTagsEnabled",
-      "title": "themeTagsEnabled",
-      "summary": "Check the enabled theme settings using a list of tag names.",
-      "source": "sampleMod/encounterData/moddedEncounter.json",
-      "status": "Sample",
-      "example": {
-        "themeTagsEnabled": [
-          "Transgender (Male to Female)"
-        ]
-      }
-    },
-    {
-      "group": "Requirements",
+      "group": "Beyond sample",
       "id": "distanceToNextLandmark",
       "title": "distanceToNextLandmark",
       "summary": "Compare the distance remaining to the next landmark. Distance units need testing.",
@@ -745,10 +2136,11 @@
           "is": ">=",
           "amount": 2
         }
-      }
+      },
+      "array": "requirements"
     },
     {
-      "group": "Requirements",
+      "group": "Beyond sample",
       "id": "afflictionCount",
       "title": "afflictionCount",
       "summary": "Count affected party members by affliction name.",
@@ -760,10 +2152,11 @@
           "amount": 2,
           "name": "newAwooo"
         }
-      }
+      },
+      "array": "requirements"
     },
     {
-      "group": "Requirements",
+      "group": "Beyond sample",
       "id": "canGetCursedArtifact",
       "title": "canGetCursedArtifact",
       "summary": "Check eligibility for a cursed artefact. The parser accepts a name field.",
@@ -773,32 +2166,11 @@
         "canGetCursedArtifact": {
           "name": "moddedCursedArtifact"
         }
-      }
+      },
+      "array": "requirements"
     },
     {
-      "group": "Effects",
-      "id": "advanceEncounter",
-      "title": "advanceEncounter",
-      "summary": "Continue at another encounter ID. Match the target exactly, including case.",
-      "source": "sampleMod/encounterData/moddedEncounter.json",
-      "status": "Sample",
-      "example": {
-        "advanceEncounter": "moddedEncounter_1"
-      }
-    },
-    {
-      "group": "Effects",
-      "id": "endEncounter",
-      "title": "endEncounter",
-      "summary": "Close an encounter. The sample uses true on terminal outcomes.",
-      "source": "sampleMod/encounterData/moddedEncounter.json",
-      "status": "Sample",
-      "example": {
-        "endEncounter": true
-      }
-    },
-    {
-      "group": "Effects",
+      "group": "Beyond sample",
       "id": "playerChooseMember",
       "title": "playerChooseMember",
       "summary": "Request a member through the encounter choice interface. Filters include profession, sex and hasTrait.",
@@ -809,10 +2181,11 @@
         "playerChooseMember": {
           "position": 0
         }
-      }
+      },
+      "array": "effects"
     },
     {
-      "group": "Effects",
+      "group": "Beyond sample",
       "id": "addFood",
       "title": "addFood",
       "summary": "Add food by type and quantity. Replace the placeholder with a valid food type.",
@@ -823,10 +2196,11 @@
           "type": "<food type>",
           "quantity": 1
         }
-      }
+      },
+      "array": "effects"
     },
     {
-      "group": "Effects",
+      "group": "Beyond sample",
       "id": "removeFood",
       "title": "removeFood",
       "summary": "Remove a quantity of food.",
@@ -836,91 +2210,21 @@
         "removeFood": {
           "quantity": 1
         }
-      }
+      },
+      "array": "effects"
     },
     {
-      "group": "Effects",
-      "id": "giveAffliction",
-      "title": "giveAffliction",
-      "summary": "Apply a named affliction to a selected member. The parser also reads afflictWithPositions.",
-      "source": "sampleMod/encounterData/moddedEncounter.json",
-      "status": "Sample",
-      "example": {
-        "giveAffliction": {
-          "name": "newAwooo",
-          "position": 0
-        }
-      }
-    },
-    {
-      "group": "Effects",
+      "group": "Beyond sample",
       "id": "removeFromMultiAffliction",
       "title": "removeFromMultiAffliction",
       "summary": "Recognised keyword with a failing parser.",
       "source": null,
       "status": "Caution",
-      "warning": "Do not use in 1.0.3.2. BuildRemoveFromMultiAfflictionEffect always throws an exception during parsing."
+      "warning": "Do not use in 1.0.3.2. BuildRemoveFromMultiAfflictionEffect always throws an exception during parsing.",
+      "array": "effects"
     },
     {
-      "group": "Effects",
-      "id": "addMoney",
-      "title": "addMoney",
-      "summary": "Change money. The negative sample amount charges the party. Keep the capital M in MultiplyByPartySize.",
-      "source": "sampleMod/experimentalTreatmentData/experimentalTreatmentDefinitions.json",
-      "status": "Sample",
-      "example": {
-        "addMoney": {
-          "quantity": -15,
-          "MultiplyByPartySize": true
-        }
-      }
-    },
-    {
-      "group": "Effects",
-      "id": "changeHealth",
-      "title": "changeHealth",
-      "summary": "Change health. The treatment example uses a range for the whole party.",
-      "source": "sampleMod/experimentalTreatmentData/experimentalTreatmentDefinitions.json",
-      "status": "Sample",
-      "example": {
-        "changeHealth": {
-          "fullParty": true,
-          "minQuantity": 50,
-          "maxQuantity": 70
-        }
-      }
-    },
-    {
-      "group": "Effects",
-      "id": "changeMorale",
-      "title": "changeMorale",
-      "summary": "Change morale. A negative quantity lowers it.",
-      "source": "sampleMod/afflictionData/modded_affliction.json",
-      "status": "Sample",
-      "example": {
-        "changeMorale": {
-          "fullParty": true,
-          "quantity": -10
-        }
-      }
-    },
-    {
-      "group": "Effects",
-      "id": "changeLust",
-      "title": "changeLust",
-      "summary": "Change lust for a selected member or the party. The example uses a range.",
-      "source": "sampleMod/encounterData/moddedEncounter.json",
-      "status": "Sample",
-      "example": {
-        "changeLust": {
-          "position": 0,
-          "minQuantity": 5,
-          "maxQuantity": 10
-        }
-      }
-    },
-    {
-      "group": "Effects",
+      "group": "Beyond sample",
       "id": "addSkill",
       "title": "addSkill",
       "summary": "Adjust a selected member’s profession skill. Supply a valid profession name.",
@@ -932,33 +2236,21 @@
           "profession": "<profession>",
           "amount": 1
         }
-      }
+      },
+      "array": "effects"
     },
     {
-      "group": "Effects",
-      "id": "removePerson",
-      "title": "removePerson",
-      "summary": "Remove a selected member with a fate ID. Check the corresponding fate definition.",
-      "source": "sampleMod/afflictionData/modded_affliction.json",
-      "status": "Sample",
-      "example": {
-        "removePerson": {
-          "position": 0,
-          "fate": "moddedFate1"
-        }
-      }
-    },
-    {
-      "group": "Effects",
+      "group": "Beyond sample",
       "id": "addPerson",
       "title": "addPerson",
       "summary": "Create a party member. The parser reads firstName, lastName, sex, professions, traits, portraitLayers, skills, backstory and loadAtPosition.",
       "source": null,
       "status": "Caution",
-      "warning": "Required combinations and nested structures still need testing. No working template has been verified."
+      "warning": "Required combinations and nested structures still need testing. No working template has been verified.",
+      "array": "effects"
     },
     {
-      "group": "Effects",
+      "group": "Beyond sample",
       "id": "delayParty",
       "title": "delayParty",
       "summary": "Delay travel by a number of hours.",
@@ -968,38 +2260,11 @@
         "delayParty": {
           "quantity": 1
         }
-      }
+      },
+      "array": "effects"
     },
     {
-      "group": "Effects",
-      "id": "addHistory",
-      "title": "addHistory",
-      "summary": "Append a history entry for a member. The example substitutes original story text.",
-      "source": "sampleMod/encounterData/moddedEncounter.json",
-      "status": "Sample",
-      "example": {
-        "addHistory": {
-          "position": 0,
-          "history": "Followed the lantern through the reeds."
-        }
-      }
-    },
-    {
-      "group": "Effects",
-      "id": "giveItem",
-      "title": "giveItem",
-      "summary": "Give a named item. This sample is normalised to strict JSON.",
-      "source": "sampleMod/scavengingData/scavengeDefinitions.json",
-      "status": "Sample",
-      "example": {
-        "giveItem": {
-          "name": "moddedPotionOfAntiAffliction",
-          "quantity": 1
-        }
-      }
-    },
-    {
-      "group": "Effects",
+      "group": "Beyond sample",
       "id": "removeItem",
       "title": "removeItem",
       "summary": "Remove a quantity of a named item.",
@@ -1010,10 +2275,11 @@
           "name": "moddedPotionOfAntiAffliction",
           "quantity": 1
         }
-      }
+      },
+      "array": "effects"
     },
     {
-      "group": "Effects",
+      "group": "Beyond sample",
       "id": "markUnavailable",
       "title": "markUnavailable",
       "summary": "Mark a selected person unavailable. An empty position throws.",
@@ -1023,10 +2289,11 @@
         "markUnavailable": {
           "position": 0
         }
-      }
+      },
+      "array": "effects"
     },
     {
-      "group": "Effects",
+      "group": "Beyond sample",
       "id": "setSex",
       "title": "setSex",
       "summary": "Set the selected member’s sex. The parser also reads logOnly.",
@@ -1037,10 +2304,11 @@
           "position": 0,
           "sex": "female"
         }
-      }
+      },
+      "array": "effects"
     },
     {
-      "group": "Effects",
+      "group": "Beyond sample",
       "id": "swapSex",
       "title": "swapSex",
       "summary": "Swap a selected member’s sex. The parser also reads logOnly.",
@@ -1050,10 +2318,11 @@
         "swapSex": {
           "position": 0
         }
-      }
+      },
+      "array": "effects"
     },
     {
-      "group": "Effects",
+      "group": "Beyond sample",
       "id": "restoreBirthsex",
       "title": "restoreBirthsex",
       "summary": "Restore the selected member’s birth sex. Note the lower-case s in sex.",
@@ -1063,23 +2332,11 @@
         "restoreBirthsex": {
           "position": 0
         }
-      }
+      },
+      "array": "effects"
     },
     {
-      "group": "Effects",
-      "id": "startPlayerTf",
-      "title": "startPlayerTf",
-      "summary": "Start a player transformation by sequence ID. Use the sequence ID, not the final form ID.",
-      "source": "sampleMod/encounterData/moddedEncounter.json",
-      "status": "Sample",
-      "example": {
-        "startPlayerTf": {
-          "sequence": "defaultMaleElfToModBot"
-        }
-      }
-    },
-    {
-      "group": "Effects",
+      "group": "Beyond sample",
       "id": "giveTrait",
       "title": "giveTrait",
       "summary": "Give a member a trait. Replace the placeholder with a recognised trait.",
@@ -1090,10 +2347,11 @@
           "position": 0,
           "name": "<trait>"
         }
-      }
+      },
+      "array": "effects"
     },
     {
-      "group": "Effects",
+      "group": "Beyond sample",
       "id": "removeTrait",
       "title": "removeTrait",
       "summary": "Remove a recognised trait from a member.",
@@ -1104,10 +2362,11 @@
           "position": 0,
           "name": "<trait>"
         }
-      }
+      },
+      "array": "effects"
     },
     {
-      "group": "Effects",
+      "group": "Beyond sample",
       "id": "moveTowardNextLandmark",
       "title": "moveTowardNextLandmark",
       "summary": "Move the party towards the next landmark. Check the distance scale in game.",
@@ -1117,38 +2376,11 @@
         "moveTowardNextLandmark": {
           "quantity": 1
         }
-      }
+      },
+      "array": "effects"
     },
     {
-      "group": "Effects",
-      "id": "feedParty",
-      "title": "feedParty",
-      "summary": "Feed the travelling party. The sample uses a quantity of one.",
-      "source": "sampleMod/encounterData/moddedEncounter.json",
-      "status": "Sample",
-      "example": {
-        "feedParty": {
-          "quantity": 1
-        }
-      }
-    },
-    {
-      "group": "Effects",
-      "id": "giveDivineInfluence",
-      "title": "giveDivineInfluence",
-      "summary": "Apply a named divine influence with a quantity or range.",
-      "source": "sampleMod/encounterData/moddedEncounter.json",
-      "status": "Sample",
-      "example": {
-        "giveDivineInfluence": {
-          "name": "marazansDispleasure",
-          "minQuantity": 20,
-          "maxQuantity": 32
-        }
-      }
-    },
-    {
-      "group": "Effects",
+      "group": "Beyond sample",
       "id": "setVariable",
       "title": "setVariable",
       "summary": "Store the full name of a loaded event member under a variable name. An empty fromPerson position throws. Persistence across events is unverified.",
@@ -1159,10 +2391,11 @@
           "name": "guideName",
           "fromPerson": 0
         }
-      }
+      },
+      "array": "effects"
     },
     {
-      "group": "Effects",
+      "group": "Beyond sample",
       "id": "giveCursedArtifact",
       "title": "giveCursedArtifact",
       "summary": "Give the party a cursed artefact by name. Check eligibility first.",
@@ -1172,7 +2405,8 @@
         "giveCursedArtifact": {
           "name": "moddedCursedArtifact"
         }
-      }
+      },
+      "array": "effects"
     }
   ]
 }
