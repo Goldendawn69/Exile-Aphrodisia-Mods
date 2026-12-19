@@ -89,3 +89,10 @@ nav:has(button:nth-child(7)) button:first-child{grid-column:1/-1}
 }
 .lesson-notes dt{font:600 15px/1.5 Consolas,monospace;color:var(--pine)}
 .lesson-notes dd{margin:1px 0 12px}
+.lesson-file canvas{width:66px;vertical-align:middle;margin-right:16px}
+.reading{padding:12px 0;border-block:1px solid var(--line);margin:12px 0 18px}
+.reading summary{font-weight:600;color:var(--pine)}
+.reading select{width:100%;margin:12px 0;padding:8px;font:inherit;color:var(--pine);background:white;border:1px solid var(--line)}
+.reading article{white-space:pre-line;font:18px/1.55 Georgia,serif;margin:4px 0 16px}
+.reading button{margin:3px 6px 3px 0;font-size:14px}
+.reading button:disabled{opacity:.45}
