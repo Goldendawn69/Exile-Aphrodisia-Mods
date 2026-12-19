@@ -106,10 +106,100 @@ function rollEditor(roll) {
   add(main,'p','Calculation checked against Steam build 1.0.3.2, EncounterManager.RollForOutcome and DifficultyEnum. Each chance is its adjusted weight divided by the total. Neither sample choice uses skill bonuses.');
 }
 
+// Walk every record, including later stages and choices omitted from the first one.
+// Keep one real example per path, preferring populated arrays over empty ones.
+function sampleFields(records) {
+  const fields = new Map();
+  function visit(value, path, location) {
+    if (Array.isArray(value)) {
+      value.forEach((item,i) => visit(item,path+'[]',location+'['+i+']'));
+    } else if (value && typeof value === 'object') {
+      for (const [key,child] of Object.entries(value)) {
+        const name = path ? path+'.'+key : key;
+        const current = fields.get(name);
+        if (!current || (Array.isArray(child) && !current.value.length && child.length)) {
+          fields.set(name,{key,value:child,location:location+'.'+key});
+        }
+        visit(child,name,location+'.'+key);
+      }
+    }
+  }
+  records.forEach((record,i) => visit(record,'','['+i+']'));
+  return fields;
+}
+
+function fileGuide(e) {
+  const fields = sampleFields(e.example);
+  add(main,'a',e.source,'source-path').href = repo + data.sampleCommit + '/' + e.source;
+  add(main,'h2','How the file fits together');
+  add(main,'p',e.structure);
+  add(main,'p',e.edit,'note');
+  const file = add(main,'details','','file-preview');
+  add(file,'summary','View and copy the full JSON · ' + e.example.length +
+    (e.example.length === 1 ? ' record' : ' records'));
+  add(file,'p','The outer [ ] holds the records. Each { } groups fields for one object. Keys are case-sensitive. This copy normalises the sample to strict JSON.');
+  code(JSON.stringify(e.example,null,2),file);
+  add(main,'h2','Fields and commands');
+  add(main,'p','Read paths from left to right. Each [] means an entry in a list. Expand a field to see its exact location, counting from zero. The examples show what the sample uses. They do not establish which fields are compulsory.');
+  const filter = add(main,'input','');
+  filter.type = 'search';
+  filter.placeholder = 'Find a field, value or explanation…';
+  filter.setAttribute('aria-label','Filter fields in this file');
+  const count = add(main,'p','','field-count');
+  count.setAttribute('aria-live','polite');
+  const groups = new Map();
+  for (const [path,field] of fields) {
+    const {key,value,location} = field;
+    const section = path.includes('.') ? path.split('.')[0] : 'Top-level fields';
+    if (!groups.has(section)) {
+      const panel = add(main,'details','','field-group');
+      const summary = add(panel,'summary',section);
+      groups.set(section,{panel,summary,rows:[]});
+    }
+    const {panel,rows} = groups.get(section);
+    const row = add(panel,'div','','field-row');
+    const type = Array.isArray(value) ? 'array' : typeof value;
+    const heading = add(row,'div','','field-heading');
+    add(heading,'code',key);
+    add(heading,'span',type);
+    if (path !== key) add(row,'code',path,'field-path');
+    const note = data.fieldNotes[e.fieldPaths[path]];
+    add(row,'p',note || 'This field has no description yet.');
+    const detail = add(row,'details','','field-example');
+    const label = type === 'array' ? '[ … ]' : type === 'object' ? '{ … }' : JSON.stringify(value);
+    add(detail,'summary','Sample · ' + (label.length > 56 ? label.slice(0,55)+'…' : label));
+    add(detail,'code',location,'field-path');
+    code(JSON.stringify({[key]:value},null,2),detail);
+    const related = data.entries.find(item => item.array && item.id === key);
+    if (related) add(row,'a','Open '+key+' reference →').href = '#'+key;
+    const words = [path,type,note,typeof value === 'object' ? '' : value].join(' ').toLowerCase();
+    rows.push({row,words,path:path.toLowerCase()});
+  }
+  filter.oninput = () => {
+    const query = filter.value.trim().toLowerCase();
+    const pathMatch = [...fields.keys()].some(path => path.toLowerCase().includes(query));
+    let total = 0;
+    for (const [name,{panel,summary,rows}] of groups) {
+      let shown = 0;
+      for (const {row,words,path} of rows) {
+        row.hidden = !(pathMatch ? path : words).includes(query);
+        if (!row.hidden) shown++;
+      }
+      panel.hidden = !shown;
+      panel.open = !!query || name === 'Top-level fields';
+      summary.textContent = name+' ('+shown+')';
+      total += shown;
+    }
+    count.textContent = total ? total+' of '+fields.size+' fields' : 'No matching fields. Clear the filter to see all fields.';
+  };
+  filter.oninput();
+}
+
 function list() {
   const query = search.value.trim().toLowerCase();
   const matches = data.entries.filter(e => query
-    ? JSON.stringify(e).toLowerCase().includes(query)
+    ? JSON.stringify(e).toLowerCase().includes(query) ||
+      Object.values(e.fieldPaths || {}).some(ref => data.fieldNotes[ref]?.toLowerCase().includes(query))
     : e.group === group);
   if (query) {
     const rank = e => e.title.toLowerCase() === query ? 0 : e.title.toLowerCase().includes(query) ? 1 : 2;
@@ -150,6 +240,7 @@ function show(move = false) {
   add(main, 'h1', e.title);
   add(main, 'p', e.summary, 'lead');
   if (e.warning) add(main, 'p', e.warning, 'warning');
+  if (e.fieldPaths) fileGuide(e);
   for (const [index, step] of (e.steps || []).entries()) {
     const heading = add(main, 'h2', step[0]);
     heading.prepend(Object.assign(document.createElement('b'), {textContent:'0'+(index+1)}));
@@ -172,7 +263,7 @@ function show(move = false) {
     add(main, 'p', 'Preserve capitalisation. This list shows one record and does not establish which fields are required.', 'note');
     if (e.folders.length) add(main, 'p', 'Text folder — ' + e.folders.join(', '));
   }
-  if (e.example) {
+  if (e.example && !e.fieldPaths) {
     const key = e.array || {Effects:'effects', Requirements:'requirements'}[group];
     add(main, 'h2', key ? 'Inside the ' + key + ' array' : group === 'Files' ? 'Sample file · normalised JSON' : 'Example JSON');
     if (key) add(main,'p', e.status === 'Sample'
@@ -186,7 +277,7 @@ function show(move = false) {
     const related = data.entries.find(item => item.id === id);
     add(foot,'a','→ ' + related.title).href = '#' + id;
   }
-  if (e.source) add(foot,'a',e.source).href = repo + data.sampleCommit + '/' + e.source;
+  if (e.source && !e.fieldPaths) add(foot,'a',e.source).href = repo + data.sampleCommit + '/' + e.source;
   linkSteam(add(foot,'p',''), 'Steam ' + data.version + ' · Based on sample files and static inspection of GameAssembly.dll. No in-game tests recorded.');
   if (move) focusArticle();
 }
