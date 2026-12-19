@@ -1,5 +1,7 @@
 # The Exile of Aphrodisia (2023) modding wiki
 
+There are two ways to see this WIKI. You could run it local, or load it from Github Pages: [https://goldendawn69.github.io/Exile-Aphrodisia-Mods/Wiki/](https://goldendawn69.github.io/Exile-Aphrodisia-Mods/Wiki/)
+
 Open [index.html](index.html) in a browser from a local copy of the repository and choose [data/reference.json](data/reference.json) when prompted. This works offline. GitHub's code viewer only displays the source.
 
 For automatic loading, run `py -m http.server 8000 --bind 127.0.0.1` from the Wiki folder on Windows and visit [the local wiki](http://127.0.0.1:8000/). Stop it with Ctrl+C. The same folder can be served on a static site without a build step.
