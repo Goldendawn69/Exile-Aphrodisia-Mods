@@ -214,7 +214,7 @@ function saveFile(name, blob) {
 }
 
 // Store the small lesson files uncompressed in a standard ZIP, without a CDN.
-function workshopZip(files) {
+function workshopZip(files,folder = 'EmberLantern') {
   const local = [], directory = [];
   let offset = 0, size = 0;
   function header(signature, length) {
@@ -223,7 +223,7 @@ function workshopZip(files) {
     return h;
   }
   for (const [path,bytes] of files) {
-    const name = new TextEncoder().encode('EmberLantern/'+path);
+    const name = new TextEncoder().encode(folder+'/'+path);
     let crc = -1;
     for (const byte of bytes) {
       crc ^= byte;
@@ -461,6 +461,37 @@ function focusArticle() {
   else window.scrollTo(0,0);
 }
 
+function autoDevModeDownload() {
+  const box = add(main,'section','','lesson-intro');
+  add(box,'div','Windows · AutoDevMode 0.1.0','label');
+  add(box,'p','The ZIP includes the C# source, Windows build script and instructions. Download BepInEx separately if needed.');
+  const links = add(box,'div','','lesson-links');
+  add(links,'a','View the source on GitHub').href = 'https://github.com/Goldendawn69/Exile-Aphrodisia-Mods/tree/main/CodeMods/AutoDevMode';
+  add(links,'a','Get BepInEx 5.4.23.5 for Windows').href = 'https://github.com/BepInEx/BepInEx/releases/tag/v5.4.23.5';
+  const button = add(box,'button','Download AutoDevMode.zip');
+  const status = add(box,'p','');
+  status.setAttribute('role','status');
+  button.onclick = async () => {
+    button.disabled = true;
+    status.textContent = 'Preparing download…';
+    try {
+      const files = await Promise.all(['AutoDevMode.cs','Check-and-build.cmd','README.md'].map(async name => {
+        const response = await fetch('../CodeMods/AutoDevMode/'+name,{cache:'no-cache'});
+        if (!response.ok || response.headers.get('Content-Type')?.includes('text/html')) throw Error(name);
+        const bytes = new Uint8Array(await response.arrayBuffer());
+        if (!bytes.length) throw Error(name);
+        return [name,bytes];
+      }));
+      saveFile('AutoDevMode.zip',workshopZip(files,'AutoDevMode'));
+      status.textContent = 'ZIP ready. Extract it before running the script.';
+    } catch {
+      status.textContent = 'Could not load the files. Use the GitHub link above and download the folder’s files individually.';
+    } finally {
+      button.disabled = false;
+    }
+  };
+}
+
 function show(move = false) {
   active = data.entries.find(e => e.id === location.hash.slice(1)) || data.entries[0];
   group = active.group;
@@ -477,6 +508,7 @@ function show(move = false) {
   if (e.id === 'start' && data.entries.some(item => item.lesson)) {
     add(main,'a','New to modding? Start lesson 1 · Create your first event →').href = '#first-event';
   }
+  if (e.id === 'auto-dev-mode') autoDevModeDownload();
   if (e.lesson) renderLesson(e);
   if (e.fieldPaths) fileGuide(e);
   for (const [index, step] of (e.steps || []).entries()) {
@@ -516,13 +548,15 @@ function show(move = false) {
     add(foot,'a','→ ' + related.title).href = '#' + id;
   }
   if (e.source && !e.fieldPaths) add(foot,'a',e.source).href = repo + data.sampleCommit + '/' + e.source;
-  linkSteam(add(foot,'p',''), 'Steam ' + data.version + ' · Based on sample files and static inspection of GameAssembly.dll. No in-game tests recorded.');
+  linkSteam(add(foot,'p',''), e.id === 'auto-dev-mode'
+    ? 'Steam 1.0.3.2 · Player confirmed AutoDevMode worked on Windows with BepInEx 5.'
+    : 'Steam ' + data.version + ' · Based on sample files and static inspection of GameAssembly.dll. No in-game tests recorded.');
   if (move) focusArticle();
 }
 
 function start(reference) {
   data = reference;
-  const order = ['Build a mod','SampleMod','Examples','Guides','Files','Requirements','Effects','Beyond sample'];
+  const order = ['Build a mod','Code mods','SampleMod','Examples','Guides','Files','Requirements','Effects','Beyond sample'];
   const compare = (a,b) => a.localeCompare(b,'en',{sensitivity:'base',numeric:true});
   data.entries.sort((a,b) => order.indexOf(a.group)-order.indexOf(b.group) ||
     (a.lesson || 0)-(b.lesson || 0) || compare(a.title,b.title));
