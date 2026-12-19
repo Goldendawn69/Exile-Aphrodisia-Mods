@@ -3,6 +3,556 @@
   "sampleCommit": "ccebbdf949c16b358d7390720d7708c29fa3afe8",
   "entries": [
     {
+      "group": "Build a mod",
+      "id": "first-event",
+      "title": "Create your first event",
+      "summary": "Make a lantern appear on the trail. The player can turn its key to read a second scene or walk away. Start with an empty folder. You only need the game, File Explorer and a plain-text editor.",
+      "lesson": 1,
+      "workshop": [
+        {
+          "heading": "Find the folder the game reads",
+          "body": "Launch the game once, then close it. Press Windows + E, click the address bar, paste this path and press Enter. Windows expands %USERPROFILE% to your own user folder.",
+          "files": [],
+          "check": "You should be inside a folder called mods. If it is missing, open the parent game folder and check the spelling before creating mods. You do not need to edit the Steam installation.",
+          "path": "%USERPROFILE%\\AppData\\LocalLow\\Blue Fairy Media LLC\\The Exile of Aphrodisia (2023)\\mods"
+        },
+        {
+          "heading": "Give the mod its own folder",
+          "body": "Create a folder called ClockworkLantern inside mods. Open it. In File Explorer choose View → Show → File name extensions. For each file below, create the named subfolders first. In Notepad use Save As, select All files and UTF-8, and save using the exact filename shown. You can also use the Save file button and move the file into place.",
+          "files": [
+            "about.txt"
+          ],
+          "check": "You should have mods → ClockworkLantern → about.txt. Put every remaining path inside ClockworkLantern. Leave sampleMod untouched."
+        },
+        {
+          "heading": "Write what the player reads",
+          "body": "Create encounterText, then a folder called gdClockwork inside it. Save these two plain-text files side by side. The first is the question. The second is the reward for trying the key. Keep the buttons out of these files. They belong in the next step.",
+          "files": [
+            "encounterText/gdClockwork/gdClockwork.txt",
+            "encounterText/gdClockwork/gdClockwork_lit.txt"
+          ],
+          "check": "Check that both filenames end in .txt exactly once. You can change the wording without renaming either file."
+        },
+        {
+          "heading": "Connect the buttons to the story",
+          "body": "Back in ClockworkLantern, create encounterData beside encounterText. Save the complete JSON below. The outer square brackets hold two scenes. The game starts at the one with start set to true. Its choices are the buttons the player sees.",
+          "files": [
+            "encounterData/gdClockwork.json"
+          ],
+          "check": "You now have four files in total. If you see gdClockwork.json.txt, remove the final .txt. Keep backups outside the mods folder.",
+          "read": [
+            [
+              "start",
+              "Only the opening scene has true. The second scene is reached by a choice."
+            ],
+            [
+              "requirements",
+              "The opening checks daytime. The empty lists on the second scene add no further checks."
+            ],
+            [
+              "choiceText",
+              "What the player can click. Each choice has one outcome here, so you know exactly which path you will test."
+            ],
+            [
+              "effects",
+              "What happens. Scene effects run on entry. Effects inside an outcome run only when that outcome wins."
+            ],
+            [
+              "[ ] and { }",
+              "Square brackets group a list. Braces group one object. Put a comma between neighbours, never after the last one."
+            ]
+          ]
+        },
+        {
+          "heading": "Trace one click",
+          "body": "Find “Turn the key” in the JSON. Its advanceEncounter value is gdClockwork_lit. That matches the second scene’s id. The game combines parentEncounter (the folder), id (the filename) and .txt to find the second passage. “Leave it alone” uses endEncounter and skips that passage.",
+          "files": [],
+          "check": "Try changing only the first choiceText to “Wind the lantern”. The destination stays the same. Later lessons replace this file, so keep a copy of any personal edits."
+        },
+        {
+          "heading": "Run both paths",
+          "body": "Restart the game. On the title screen open Mods, look for ClockworkLantern and run Validate. Use a separate save with the default male elf so it also works in lesson 2. In gameplay settings enable developer mode and apply. In the cheat panel open the encounter list, search for The Clockwork Lantern and select the green entry. If red, advance to daylight. Menu labels may vary.",
+          "files": [],
+          "check": "First try Leave it alone. You should return to travel. Trigger the event again and turn the key. Look for the brass moth, then choose Return to the party. If the title is missing, check the folder depth and JSON extension. Missing prose usually means the folder or scene ID does not match."
+        }
+      ],
+      "changes": {
+        "about.txt": "author: Lantern workshop",
+        "encounterText/gdClockwork/gdClockwork.txt": "A brass lantern hangs from a gatepost. There is no wick inside, only a small silver key. As you reach for it, the key turns a fraction towards your hand.",
+        "encounterText/gdClockwork/gdClockwork_lit.txt": "The key clicks. A little brass moth unfolds inside the glass and lights the road ahead. For a moment, you can hear a second heartbeat.",
+        "encounterData/gdClockwork.json": [
+          {
+            "id": "gdClockwork",
+            "start": true,
+            "parentEncounter": "gdClockwork",
+            "generation": 6,
+            "title": "The Clockwork Lantern",
+            "requirements": [
+              {
+                "daytime": true
+              }
+            ],
+            "pickMembers": [],
+            "effects": [],
+            "tags": [],
+            "choices": [
+              {
+                "choiceText": "Turn the key",
+                "outcomes": [
+                  {
+                    "effects": [
+                      {
+                        "advanceEncounter": "gdClockwork_lit"
+                      }
+                    ]
+                  }
+                ]
+              },
+              {
+                "choiceText": "Leave it alone",
+                "outcomes": [
+                  {
+                    "effects": [
+                      {
+                        "endEncounter": true
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "id": "gdClockwork_lit",
+            "start": false,
+            "parentEncounter": "gdClockwork",
+            "title": "The Clockwork Lantern",
+            "requirements": [],
+            "pickMembers": [],
+            "effects": [],
+            "choices": [
+              {
+                "choiceText": "Return to the party",
+                "outcomes": [
+                  {
+                    "effects": [
+                      {
+                        "endEncounter": true
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      "links": [
+        "trouble",
+        "encounterData",
+        "routes",
+        "words"
+      ]
+    },
+    {
+      "group": "Build a mod",
+      "id": "first-transformation",
+      "title": "Add a player transformation",
+      "summary": "Keep the event you just built. Turning the key will now start a three-stage change from elf to lantern keeper. Walking away will still leave the player untouched.",
+      "lesson": 2,
+      "workshop": [
+        {
+          "heading": "Start from the working event",
+          "body": "Close the game. Copy ClockworkLantern somewhere outside mods as a backup. Work inside the original ClockworkLantern folder. If you skipped lesson 1, install its four files first or use the complete lesson 2 download.",
+          "files": [],
+          "check": "Keep the two existing encounterText files. You will add nine files and replace the original encounter JSON. Only one copy of this mod should be active."
+        },
+        {
+          "heading": "Name the final species",
+          "body": "Create speciesData. The final form needs a species. Id is the spelling the other files use, while Name is the readable label. The early stages can still use the game’s existing elf species.",
+          "files": [
+            "speciesData/speciesDefinitions.json"
+          ],
+          "check": "Look for the capital I in Id. The form records in the next step use lower-case id. Follow the sample’s spelling in each file."
+        },
+        {
+          "heading": "Define the three bodies",
+          "body": "Create playerFormData. Each record describes one body, including its portrait and food use. The first two remain elves. The final form uses gdClockfolk and eats no food. The order in which the player takes these forms is set separately.",
+          "files": [
+            "playerFormData/playerFormDefinitions.json"
+          ],
+          "check": "Compare the final species value with the Id you just created. Changing a form’s visible name is safe if you leave its id alone."
+        },
+        {
+          "heading": "Copy the three portraits",
+          "body": "Create playerFormImages. Copy these PNGs from sampleMod/playerFormImages in your repository download. Alternatively, open each source link and use GitHub’s Download raw file button. Keep the filenames exactly as shown. These are the sample Mod Bot portraits, used here so you can test the story before drawing your own.",
+          "files": [
+            "playerFormImages/male_elf_to_modBot_1.png",
+            "playerFormImages/male_elf_to_modBot_2.png",
+            "playerFormImages/modBot.png"
+          ],
+          "check": "Each graphic value in the preceding file should match a PNG in this folder. Copy the actual files. A saved GitHub web page will not work."
+        },
+        {
+          "heading": "Put the forms in order",
+          "body": "Create playerSequenceData. The sequence id gdWindUp is the name the event will call. startingForm identifies the body you must start in. Read sequenceForms from top to bottom. Each form value is an id from step 3. Each daytime check belongs to one stage.",
+          "files": [
+            "playerSequenceData/playerSequenceDefinitions.json"
+          ],
+          "check": "There should be three different destination IDs, ending with gdLanternKeeper. The sequence’s own ID is gdWindUp."
+        },
+        {
+          "heading": "Write what each change feels like",
+          "body": "Inside playerSequenceText create a folder named gdWindUp. Save one passage per step. The folder uses the sequence ID and each filename uses a form ID. This is the same pattern you used for the encounter.",
+          "files": [
+            "playerSequenceText/gdWindUp/gdBrassHands.txt",
+            "playerSequenceText/gdWindUp/gdClockworkHeart.txt",
+            "playerSequenceText/gdWindUp/gdLanternKeeper.txt"
+          ],
+          "check": "You should have three .txt files in gdWindUp. If the validator reports a missing step, compare its form ID with the filename."
+        },
+        {
+          "heading": "Start the change when the moth appears",
+          "body": "Replace the entire encounter JSON from lesson 1 with this version. The Turn the key choice now checks playerForm. The second scene runs startPlayerTf on entry and passes gdWindUp. Putting that effect in the opening scene would start the change before the player could walk away.",
+          "files": [
+            "encounterData/gdClockwork.json"
+          ],
+          "check": "Search the file for startPlayerTf. It should occur once, inside gdClockwork_lit. Return to the party ends the encounter, leaving the sequence to progress.",
+          "read": [
+            [
+              "choices[0].requirements",
+              "The first button checks playerForm = default_male. Putting this check on the opening scene would also hide the event from other forms."
+            ],
+            [
+              "advanceEncounter",
+              "The key still leads to gdClockwork_lit. This is a scene name, so leave it unchanged."
+            ],
+            [
+              "startPlayerTf",
+              "Inside gdClockwork_lit, the previously empty effects list now calls gdWindUp. This is a sequence ID, not the final body’s ID."
+            ]
+          ]
+        },
+        {
+          "heading": "Test the decision and the stages",
+          "body": "Restart, validate and load a separate save from before the event with the default male elf. Test Leave it alone first. Reload, trigger the event again, turn the key and return to travel. Let time pass in daylight. The game checks the next step over time and can delay it during player protection or a cooldown.",
+          "files": [],
+          "check": "Watch for brass hands, then the ticking heart, then the keeper. If the button is unavailable check default_male. If nothing starts check gdWindUp. If only a portrait is missing check graphic. This lesson does not add a way to reverse the change, so keep your original save."
+        }
+      ],
+      "changes": {
+        "encounterData/gdClockwork.json": [
+          {
+            "id": "gdClockwork",
+            "start": true,
+            "parentEncounter": "gdClockwork",
+            "generation": 6,
+            "title": "The Clockwork Lantern",
+            "requirements": [
+              {
+                "daytime": true
+              }
+            ],
+            "pickMembers": [],
+            "effects": [],
+            "tags": [],
+            "choices": [
+              {
+                "choiceText": "Turn the key",
+                "outcomes": [
+                  {
+                    "effects": [
+                      {
+                        "advanceEncounter": "gdClockwork_lit"
+                      }
+                    ]
+                  }
+                ],
+                "requirements": [
+                  {
+                    "playerForm": "default_male"
+                  }
+                ]
+              },
+              {
+                "choiceText": "Leave it alone",
+                "outcomes": [
+                  {
+                    "effects": [
+                      {
+                        "endEncounter": true
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "id": "gdClockwork_lit",
+            "start": false,
+            "parentEncounter": "gdClockwork",
+            "title": "The Clockwork Lantern",
+            "requirements": [],
+            "pickMembers": [],
+            "effects": [
+              {
+                "startPlayerTf": {
+                  "sequence": "gdWindUp"
+                }
+              }
+            ],
+            "choices": [
+              {
+                "choiceText": "Return to the party",
+                "outcomes": [
+                  {
+                    "effects": [
+                      {
+                        "endEncounter": true
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        ],
+        "speciesData/speciesDefinitions.json": [
+          {
+            "Id": "gdClockfolk",
+            "Name": "clockwork keeper"
+          }
+        ],
+        "playerFormData/playerFormDefinitions.json": [
+          {
+            "id": "gdBrassHands",
+            "name": "Brass hands",
+            "graphic": "male_elf_to_modBot_1.png",
+            "species": "elf",
+            "sex": "male",
+            "foodEatenPerMeal": 0.5
+          },
+          {
+            "id": "gdClockworkHeart",
+            "name": "Clockwork heart",
+            "graphic": "male_elf_to_modBot_2.png",
+            "species": "elf",
+            "sex": "male",
+            "foodEatenPerMeal": 0.25
+          },
+          {
+            "id": "gdLanternKeeper",
+            "name": "Lantern keeper",
+            "graphic": "modBot.png",
+            "species": "gdClockfolk",
+            "sex": "female",
+            "foodEatenPerMeal": 0
+          }
+        ],
+        "playerFormImages/male_elf_to_modBot_1.png": {
+          "asset": "sampleMod/playerFormImages/male_elf_to_modBot_1.png"
+        },
+        "playerFormImages/male_elf_to_modBot_2.png": {
+          "asset": "sampleMod/playerFormImages/male_elf_to_modBot_2.png"
+        },
+        "playerFormImages/modBot.png": {
+          "asset": "sampleMod/playerFormImages/modBot.png"
+        },
+        "playerSequenceData/playerSequenceDefinitions.json": [
+          {
+            "id": "gdWindUp",
+            "startingForm": "default_male",
+            "sequenceForms": [
+              {
+                "form": "gdBrassHands",
+                "requirements": [
+                  {
+                    "daytime": true
+                  }
+                ],
+                "pickMembers": [],
+                "effects": []
+              },
+              {
+                "form": "gdClockworkHeart",
+                "requirements": [
+                  {
+                    "daytime": true
+                  }
+                ],
+                "pickMembers": [],
+                "effects": []
+              },
+              {
+                "form": "gdLanternKeeper",
+                "requirements": [
+                  {
+                    "daytime": true
+                  }
+                ],
+                "pickMembers": [],
+                "effects": []
+              }
+            ]
+          }
+        ],
+        "playerSequenceText/gdWindUp/gdBrassHands.txt": "A seam opens across your palm. Brass plates slide into place, each one warm from the light of the lantern.",
+        "playerSequenceText/gdWindUp/gdClockworkHeart.txt": "You hold your breath. The ticking continues. It is coming from inside your chest.",
+        "playerSequenceText/gdWindUp/gdLanternKeeper.txt": "The moth settles behind the glass in your chest. You recognise every turn of this road, even the ones you have never walked. You are its keeper now."
+      },
+      "links": [
+        "forms",
+        "playerFormData",
+        "playerSequenceData",
+        "images",
+        "startPlayerTf"
+      ]
+    },
+    {
+      "group": "Build a mod",
+      "id": "first-roll",
+      "title": "Give the key a chance to jam",
+      "summary": "Keep the transformation from lesson 2, but make it less predictable. The key will now turn one time in four on average. A jammed key ends the encounter without starting the change.",
+      "lesson": 3,
+      "workshop": [
+        {
+          "heading": "Choose what should be random",
+          "body": "Start with lesson 2 installed. Close the game and back up the mod outside mods. We will change only the first button’s outcomes. The daylight requirement still decides whether the event can start. The form check still decides who can try the key.",
+          "files": [],
+          "check": null
+        },
+        {
+          "heading": "Split one button into two outcomes",
+          "body": "Replace the encounter file with this version. Find “Try the stiff key”. Its first outcome has weight 3 and ends the encounter. Its second has weight 1 and advances to the moth scene. The moth scene still starts gdWindUp, so the transformation files need no edits.",
+          "files": [
+            "encounterData/gdClockwork.json"
+          ],
+          "check": "One part out of four reaches the moth. The other three parts return to travel immediately. Neither outcome scales with difficulty.",
+          "read": [
+            [
+              "weight",
+              "The first result gets three shares and the second gets one. There are four shares in total."
+            ],
+            [
+              "endEncounter",
+              "The 3-in-4 result closes the encounter immediately. There is no separate jammed-key scene in this example."
+            ],
+            [
+              "advanceEncounter",
+              "The 1-in-4 result reaches the existing second scene. Keep the transformation effect there so a jammed key cannot start it."
+            ]
+          ]
+        },
+        {
+          "heading": "Test each outcome without waiting for luck",
+          "body": "On a test copy, temporarily keep only one object inside the first button’s outcomes array. Remove the comma separating the two objects as well. Validate and run that path. Repeat with only the other object. Restore the complete file above afterwards.",
+          "files": [],
+          "check": "Use a save from before the transformation for both tests. Setting a weight to zero does not disable it in this build. The game treats zero as one."
+        },
+        {
+          "heading": "Change the odds yourself",
+          "body": "For an even split give both outcomes weight 1. For a 75% chance of transforming, give the ending weight 1 and the moth weight 3. To see how difficulty changes a roll, open Manage rolls and odds below. Its example uses different scene IDs, so keep your lantern destinations.",
+          "files": [],
+          "check": "You can now change the writing, the decision, the odds and the resulting form independently. Try changing just the second passage and confirm that both branches still work."
+        }
+      ],
+      "changes": {
+        "encounterData/gdClockwork.json": [
+          {
+            "id": "gdClockwork",
+            "start": true,
+            "parentEncounter": "gdClockwork",
+            "generation": 6,
+            "title": "The Clockwork Lantern",
+            "requirements": [
+              {
+                "daytime": true
+              }
+            ],
+            "pickMembers": [],
+            "effects": [],
+            "tags": [],
+            "choices": [
+              {
+                "choiceText": "Try the stiff key",
+                "outcomes": [
+                  {
+                    "weight": 3,
+                    "effects": [
+                      {
+                        "endEncounter": true
+                      }
+                    ]
+                  },
+                  {
+                    "weight": 1,
+                    "effects": [
+                      {
+                        "advanceEncounter": "gdClockwork_lit"
+                      }
+                    ]
+                  }
+                ],
+                "requirements": [
+                  {
+                    "playerForm": "default_male"
+                  }
+                ]
+              },
+              {
+                "choiceText": "Leave it alone",
+                "outcomes": [
+                  {
+                    "effects": [
+                      {
+                        "endEncounter": true
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "id": "gdClockwork_lit",
+            "start": false,
+            "parentEncounter": "gdClockwork",
+            "title": "The Clockwork Lantern",
+            "requirements": [],
+            "pickMembers": [],
+            "effects": [
+              {
+                "startPlayerTf": {
+                  "sequence": "gdWindUp"
+                }
+              }
+            ],
+            "choices": [
+              {
+                "choiceText": "Return to the party",
+                "outcomes": [
+                  {
+                    "effects": [
+                      {
+                        "endEncounter": true
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      "links": [
+        "rolls",
+        "routes",
+        "images",
+        "trouble"
+      ]
+    },
+    {
       "group": "SampleMod",
       "id": "start",
       "title": "Start with sampleMod",
@@ -1960,7 +2510,7 @@
       ]
     },
     {
-      "group": "Guides",
+      "group": "Examples",
       "id": "branch",
       "title": "Write a branching encounter",
       "summary": "A lantern burns in broad daylight. The player can follow its light or leave. This original draft follows the sample structure and needs in-game testing.",
@@ -2061,7 +2611,7 @@
       "status": "Original example"
     },
     {
-      "group": "Guides",
+      "group": "Examples",
       "id": "trouble",
       "title": "Diagnose a missing event",
       "summary": "Separate a missing mod folder from a failed parse, an unmet condition or a broken branch.",
