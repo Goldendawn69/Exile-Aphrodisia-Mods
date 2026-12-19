@@ -195,6 +195,151 @@ function fileGuide(e) {
   filter.oninput();
 }
 
+// Keep one copy of each lesson change. Later downloads include earlier files.
+function lessonFiles(lesson) {
+  return Object.assign({}, ...data.entries.filter(e => e.lesson && e.lesson <= lesson)
+    .sort((a,b) => a.lesson-b.lesson).map(e => e.changes));
+}
+
+function fileText(value) {
+  return typeof value === 'string' ? value : JSON.stringify(value, null, 2);
+}
+
+function saveFile(name, blob) {
+  const link = document.createElement('a');
+  link.href = URL.createObjectURL(blob);
+  link.download = name;
+  link.click();
+  setTimeout(() => URL.revokeObjectURL(link.href), 30000);
+}
+
+// Store the small lesson files uncompressed in a standard ZIP, without a CDN.
+function workshopZip(files) {
+  const local = [], directory = [];
+  let offset = 0, size = 0;
+  function header(signature, length) {
+    const h = new DataView(new ArrayBuffer(length));
+    h.setUint32(0,signature,true);
+    return h;
+  }
+  for (const [path,bytes] of files) {
+    const name = new TextEncoder().encode('ClockworkLantern/'+path);
+    let crc = -1;
+    for (const byte of bytes) {
+      crc ^= byte;
+      for (let i=0; i<8; i++) crc = (crc >>> 1) ^ ((crc & 1) ? 0xedb88320 : 0);
+    }
+    const h = header(0x04034b50,30);
+    h.setUint16(4,20,true);
+    h.setUint16(6,0x800,true);
+    h.setUint16(12,33,true);
+    h.setUint32(14,~crc,true);
+    h.setUint32(18,bytes.length,true);
+    h.setUint32(22,bytes.length,true);
+    h.setUint16(26,name.length,true);
+    local.push(h,name,bytes);
+    const entry = header(0x02014b50,46);
+    entry.setUint16(4,20,true);
+    new Uint8Array(entry.buffer,6,26).set(new Uint8Array(h.buffer,4,26));
+    entry.setUint32(42,offset,true);
+    directory.push(entry,name);
+    offset += h.byteLength + name.length + bytes.length;
+    size += entry.byteLength + name.length;
+  }
+  const end = header(0x06054b50,22);
+  end.setUint16(8,files.length,true);
+  end.setUint16(10,files.length,true);
+  end.setUint32(12,size,true);
+  end.setUint32(16,offset,true);
+  return new Blob([...local,...directory,end],{type:'application/zip'});
+}
+
+async function lessonBytes(path,value) {
+  if (!value.asset) return new TextEncoder().encode(fileText(value));
+  if (!/^playerFormImages\/[\w-]+\.png$/.test(path) || value.asset !== 'sampleMod/'+path) {
+    throw Error('Unexpected image path');
+  }
+  const response = await fetch('../'+value.asset);
+  if (!response.ok) throw Error('Image unavailable');
+  const bytes = new Uint8Array(await response.arrayBuffer());
+  if (bytes.slice(0,8).join() !== '137,80,78,71,13,10,26,10') throw Error('Expected a PNG');
+  return bytes;
+}
+
+function renderLesson(e) {
+  const files = lessonFiles(e.lesson);
+  const lessons = data.entries.filter(x => x.lesson);
+  const intro = add(main,'section','','lesson-intro');
+  add(intro,'div','The Clockwork Lantern','label');
+  const links = add(intro,'div','','lesson-links');
+  for (const item of lessons) {
+    const a = add(links,'a',item.lesson+'. '+item.title);
+    a.href = '#'+item.id;
+    if (item === e) a.setAttribute('aria-current','step');
+  }
+  const download = add(intro,'button','Download lesson '+e.lesson+' · ZIP');
+  const manifest = add(intro,'details','','manifest');
+  add(manifest,'summary','Check your folder · '+Object.keys(files).length+' files');
+  add(manifest,'pre',Object.keys(files).sort().map(p=>'ClockworkLantern/'+p).join('\n'));
+  add(intro,'p','Follow the steps below or use the finished example. Extract the ZIP outside mods, then copy its ClockworkLantern folder into mods. Back up your edits first. Keep one active copy. These examples have not been tested in the game.');
+  const message = add(intro,'div','');
+  message.setAttribute('role','status');
+  download.onclick = async () => {
+    download.disabled = true;
+    message.textContent = 'Preparing files…';
+    try {
+      const contents = await Promise.all(Object.entries(files).map(async ([path,value]) =>
+        [path,await lessonBytes(path,value)]));
+      saveFile('ClockworkLantern-'+e.lesson+'.zip',workshopZip(contents));
+      message.textContent = 'ZIP prepared with '+contents.length+' files.';
+    } catch {
+      message.textContent = 'Could not include the portraits. Open this lesson on GitHub Pages or copy the PNGs from sampleMod as shown in lesson 2. No partial ZIP was created.';
+    } finally {
+      download.disabled = false;
+    }
+  };
+  const previous = lessonFiles(e.lesson-1);
+  for (const [i,step] of e.workshop.entries()) {
+    const block = add(main,'section','','lesson-step');
+    const heading = add(block,'h2',step.heading);
+    heading.prepend(Object.assign(document.createElement('b'),{textContent:String(i+1).padStart(2,'0')}));
+    add(block,'p',step.body);
+    if (step.path) code(step.path,block);
+    for (const path of step.files) {
+      const value = files[path];
+      const box = add(block,'div','','lesson-file');
+      const op = previous[path] ? 'Replace' : value.asset ? 'Copy' : 'Create';
+      add(box,'div',op+' inside ClockworkLantern','label');
+      add(box,'code',path,'field-path');
+      if (value.asset) {
+        add(box,'a','Open sample PNG ↗').href = repo + data.sampleCommit + '/' + value.asset;
+      } else {
+        const save = add(box,'button','Save file');
+        save.onclick = () => saveFile(path.split('/').pop(),new Blob([fileText(value)],{type:'text/plain;charset=utf-8'}));
+        if (typeof value === 'string') code(value,box);
+        else {
+          const example = add(box,'details','','lesson-json');
+          add(example,'summary','Read and copy the complete JSON');
+          code(fileText(value),example);
+        }
+      }
+    }
+    if (step.read) {
+      const notes = add(block,'dl','','lesson-notes');
+      for (const [field,explanation] of step.read) {
+        add(notes,'dt',field);
+        add(notes,'dd',explanation);
+      }
+    }
+    if (step.check) {
+      const check = add(block,'p',step.check,'note');
+      check.prepend(Object.assign(document.createElement('b'),{textContent:'Check'}));
+    }
+  }
+  const next = lessons.find(item => item.lesson === e.lesson+1);
+  if (next) add(main,'a','Next lesson → '+next.title,'next-lesson').href = '#'+next.id;
+}
+
 function list() {
   const query = search.value.trim().toLowerCase();
   const matches = data.entries.filter(e => query
@@ -203,7 +348,7 @@ function list() {
     : e.group === group);
   if (query) {
     const rank = e => e.title.toLowerCase() === query ? 0 : e.title.toLowerCase().includes(query) ? 1 : 2;
-    matches.sort((a, b) => rank(a) - rank(b));
+    matches.sort((a, b) => rank(a) - rank(b) || a.title.localeCompare(b.title,'en',{sensitivity:'base'}));
   }
   for (const button of document.querySelectorAll('nav button')) {
     button.setAttribute('aria-pressed', !query && button.textContent === group);
@@ -213,9 +358,9 @@ function list() {
   results.replaceChildren();
   if (!matches.length) add(results, 'p', 'No matches. Try a shorter word or an ID.');
   for (const e of matches) {
-    const link = add(results, 'a', e.title);
+    const link = add(results, 'a', e.lesson ? e.lesson+'. '+e.title : e.title);
     link.href = '#' + e.id;
-    if (query) link.title = e.group;
+    if (query) add(link,'span',e.group,'result-group');
     if (e === active) link.setAttribute('aria-current', 'page');
     link.onclick = () => { if (e === active) focusArticle(); };
   }
@@ -240,6 +385,10 @@ function show(move = false) {
   add(main, 'h1', e.title);
   add(main, 'p', e.summary, 'lead');
   if (e.warning) add(main, 'p', e.warning, 'warning');
+  if (e.id === 'start' && data.entries.some(item => item.lesson)) {
+    add(main,'a','New to modding? Start lesson 1 · Create your first event →').href = '#first-event';
+  }
+  if (e.lesson) renderLesson(e);
   if (e.fieldPaths) fileGuide(e);
   for (const [index, step] of (e.steps || []).entries()) {
     const heading = add(main, 'h2', step[0]);
@@ -272,7 +421,7 @@ function show(move = false) {
     code(JSON.stringify(e.example,null,2));
   }
   const foot = add(main,'footer','');
-  if (e.links?.length) add(foot,'div','Continue reading','label');
+  if (e.links?.length) add(foot,'div',e.lesson ? 'Related reference' : 'Continue reading','label');
   for (const id of e.links || []) {
     const related = data.entries.find(item => item.id === id);
     add(foot,'a','→ ' + related.title).href = '#' + id;
@@ -284,6 +433,11 @@ function show(move = false) {
 
 function start(reference) {
   data = reference;
+  const order = ['Build a mod','SampleMod','Examples','Guides','Files','Requirements','Effects','Beyond sample'];
+  const compare = (a,b) => a.localeCompare(b,'en',{sensitivity:'base',numeric:true});
+  data.entries.sort((a,b) => order.indexOf(a.group)-order.indexOf(b.group) ||
+    (a.lesson || 0)-(b.lesson || 0) || compare(a.title,b.title));
+  if (!data.entries.some(e => e.lesson)) data.entries.sort((a,b) => Number(b.id==='start')-Number(a.id==='start'));
   linkSteam($('#version'));
   for (const name of new Set(data.entries.map(e => e.group))) {
     add($('nav'),'button',name).onclick = () => {
@@ -306,7 +460,7 @@ function start(reference) {
 async function load() {
   try {
     if (location.protocol === 'file:') throw Error('local');
-    const response = await fetch('data/reference.json');
+    const response = await fetch('data/reference.json', {cache:'no-cache'});
     if (!response.ok) throw Error(response.status);
     start(await response.json());
   } catch {
