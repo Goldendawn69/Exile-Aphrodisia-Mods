@@ -6,7 +6,7 @@
       "group": "Build a mod",
       "id": "first-event",
       "title": "Create your first event",
-      "summary": "Make a lantern appear on the trail. The player can turn its key to read a second scene or walk away. Start with an empty folder. You only need the game, File Explorer and a plain-text editor.",
+      "summary": "Start with an empty folder. Give an elven guide a choice at a bridge. In this first version the only reward is a second passage. By lesson six, the answer the guide gives here will decide how the last scene reads.",
       "lesson": 1,
       "workshop": [
         {
@@ -18,28 +18,28 @@
         },
         {
           "heading": "Give the mod its own folder",
-          "body": "Create a folder called ClockworkLantern inside mods. Open it. In File Explorer choose View → Show → File name extensions. For each file below, create the named subfolders first. In Notepad use Save As, select All files and UTF-8, and save using the exact filename shown. You can also use the Save file button and move the file into place.",
+          "body": "Create a folder called EmberLantern inside mods. Open it. In File Explorer choose View → Show → File name extensions. For each file below, create the named subfolders first. In Notepad use Save As, select All files and UTF-8, and save using the exact filename shown. You can also use the Save file button and move the file into place.",
           "files": [
             "about.txt"
           ],
-          "check": "You should have mods → ClockworkLantern → about.txt. Put every remaining path inside ClockworkLantern. Leave sampleMod untouched."
+          "check": "You should have mods → EmberLantern → about.txt. Put every remaining path inside EmberLantern. Leave sampleMod untouched."
         },
         {
           "heading": "Write what the player reads",
-          "body": "Create encounterText, then a folder called gdClockwork inside it. Save these two plain-text files side by side. The first is the question. The second is the reward for trying the key. Keep the buttons out of these files. They belong in the next step.",
+          "body": "Under encounterText create gdEmber. Save both passages there. The player sees the bridge first. Only someone who warms the glass gets to hear the guide’s reply. The buttons go in the JSON in the next step.",
           "files": [
-            "encounterText/gdClockwork/gdClockwork.txt",
-            "encounterText/gdClockwork/gdClockwork_lit.txt"
+            "encounterText/gdEmber/gdEmber.txt",
+            "encounterText/gdEmber/gdEmber_lit.txt"
           ],
           "check": "Check that both filenames end in .txt exactly once. You can change the wording without renaming either file."
         },
         {
           "heading": "Connect the buttons to the story",
-          "body": "Back in ClockworkLantern, create encounterData beside encounterText. Save the complete JSON below. The outer square brackets hold two scenes. The game starts at the one with start set to true. Its choices are the buttons the player sees.",
+          "body": "Back in EmberLantern, create encounterData beside encounterText. Save the complete JSON below. The outer square brackets hold two scenes. The game starts at the one with start set to true. Its choices are the buttons the player sees.",
           "files": [
-            "encounterData/gdClockwork.json"
+            "encounterData/gdEmber.json"
           ],
-          "check": "You now have four files in total. If you see gdClockwork.json.txt, remove the final .txt. Keep backups outside the mods folder.",
+          "check": "You now have four files in total. If you see gdEmber.json.txt, remove the final .txt. Keep backups outside the mods folder.",
           "read": [
             [
               "start",
@@ -65,28 +65,29 @@
         },
         {
           "heading": "Trace one click",
-          "body": "Find “Turn the key” in the JSON. Its advanceEncounter value is gdClockwork_lit. That matches the second scene’s id. The game combines parentEncounter (the folder), id (the filename) and .txt to find the second passage. “Leave it alone” uses endEncounter and skips that passage.",
+          "body": "Follow Warm the glass → outcomes → effects → advanceEncounter. Find the destination gdEmber_lit in the second record. Its parentEncounter gives the text folder and its id gives the filename. Leave it alone ends the encounter immediately.",
           "files": [],
-          "check": "Try changing only the first choiceText to “Wind the lantern”. The destination stays the same. Later lessons replace this file, so keep a copy of any personal edits."
+          "check": "Change just the label to “Cup your hands round the lantern”. The destination should stay the same.",
+          "read": []
         },
         {
           "heading": "Run both paths",
-          "body": "Restart the game. On the title screen open Mods, look for ClockworkLantern and run Validate. Use a separate save with the default male elf so it also works in lesson 2. In gameplay settings enable developer mode and apply. In the cheat panel open the encounter list, search for The Clockwork Lantern and select the green entry. If red, advance to daylight. Menu labels may vary.",
+          "body": "Restart the game. On the title screen open Mods, look for EmberLantern and run Validate. Use a separate save with the default male elf so it also works in lesson 2. In gameplay settings enable developer mode and apply. In the cheat panel open the encounter list, search for The Ember Lantern and select the green entry. If red, advance to daylight. Menu labels may vary.",
           "files": [],
-          "check": "First try Leave it alone. You should return to travel. Trigger the event again and turn the key. Look for the brass moth, then choose Return to the party. If the title is missing, check the folder depth and JSON extension. Missing prose usually means the folder or scene ID does not match."
+          "check": "Leave it alone should return to travel. Reload your test save and warm the glass. Look for the glowing fingerprints. If the text is missing, check the folder and scene ID. Keep this save from before the encounter for later lessons."
         }
       ],
       "changes": {
-        "about.txt": "author: Lantern workshop",
-        "encounterText/gdClockwork/gdClockwork.txt": "A brass lantern hangs from a gatepost. There is no wick inside, only a small silver key. As you reach for it, the key turns a fraction towards your hand.",
-        "encounterText/gdClockwork/gdClockwork_lit.txt": "The key clicks. A little brass moth unfolds inside the glass and lights the road ahead. For a moment, you can hear a second heartbeat.",
-        "encounterData/gdClockwork.json": [
+        "about.txt": "author: Ember Lantern workshop",
+        "encounterText/gdEmber/gdEmber.txt": "At every crossing you knock three times on your staff. Each human calls out a name as they pass you. It was your idea, after the fog took two of them for half a morning.\n\nToday there’s an extra answer.\n\nThree taps, from a lantern hanging under the bridge. Its wick floats in an inch of river water. As you cup a hand round the glass, the wick leans towards your palm.",
+        "encounterText/gdEmber/gdEmber_lit.txt": "The wet wick catches. You jerk your hand away. For a moment the print of each finger glows on the glass.\n\n“Did you count yourself?” someone asks behind you.\n\n“I’m the guide,” you say, hooking the lantern to your belt. “I know where I am.”",
+        "encounterData/gdEmber.json": [
           {
-            "id": "gdClockwork",
+            "id": "gdEmber",
             "start": true,
-            "parentEncounter": "gdClockwork",
+            "parentEncounter": "gdEmber",
             "generation": 6,
-            "title": "The Clockwork Lantern",
+            "title": "The Ember Lantern",
             "requirements": [
               {
                 "daytime": true
@@ -97,12 +98,12 @@
             "tags": [],
             "choices": [
               {
-                "choiceText": "Turn the key",
+                "choiceText": "Warm the glass",
                 "outcomes": [
                   {
                     "effects": [
                       {
-                        "advanceEncounter": "gdClockwork_lit"
+                        "advanceEncounter": "gdEmber_lit"
                       }
                     ]
                   }
@@ -123,10 +124,10 @@
             ]
           },
           {
-            "id": "gdClockwork_lit",
+            "id": "gdEmber_lit",
             "start": false,
-            "parentEncounter": "gdClockwork",
-            "title": "The Clockwork Lantern",
+            "parentEncounter": "gdEmber",
+            "title": "The Ember Lantern",
             "requirements": [],
             "pickMembers": [],
             "effects": [],
@@ -157,97 +158,91 @@
     {
       "group": "Build a mod",
       "id": "first-transformation",
-      "title": "Add a player transformation",
-      "summary": "Keep the event you just built. Turning the key will now start a three-stage change from elf to lantern keeper. Walking away will still leave the player untouched.",
+      "title": "Create your first player transformation",
+      "summary": "Keep the bridge and both choices. Now the lantern borrows the guide’s warmth. Build just three stages so you can check the order before adding the rest.",
       "lesson": 2,
       "workshop": [
         {
-          "heading": "Start from the working event",
-          "body": "Close the game. Copy ClockworkLantern somewhere outside mods as a backup. Work inside the original ClockworkLantern folder. If you skipped lesson 1, install its four files first or use the complete lesson 2 download.",
-          "files": [],
-          "check": "Keep the two existing encounterText files. You will add nine files and replace the original encounter JSON. Only one copy of this mod should be active."
-        },
-        {
-          "heading": "Name the final species",
-          "body": "Create speciesData. The final form needs a species. Id is the spelling the other files use, while Name is the readable label. The early stages can still use the game’s existing elf species.",
+          "heading": "Define the bodies first",
+          "body": "Create the species and forms files beside encounterData in their own folders. The guide stays an elf for now. Register the flame spirit ready for lesson 4.",
           "files": [
-            "speciesData/speciesDefinitions.json"
-          ],
-          "check": "Look for the capital I in Id. The form records in the next step use lower-case id. Follow the sample’s spelling in each file."
-        },
-        {
-          "heading": "Define the three bodies",
-          "body": "Create playerFormData. Each record describes one body, including its portrait and food use. The first two remain elves. The final form uses gdClockfolk and eats no food. The order in which the player takes these forms is set separately.",
-          "files": [
+            "speciesData/speciesDefinitions.json",
             "playerFormData/playerFormDefinitions.json"
           ],
-          "check": "Compare the final species value with the Id you just created. Changing a form’s visible name is safe if you leave its id alone."
-        },
-        {
-          "heading": "Copy the three portraits",
-          "body": "Create playerFormImages. Copy these PNGs from sampleMod/playerFormImages in your repository download. Alternatively, open each source link and use GitHub’s Download raw file button. Keep the filenames exactly as shown. These are the sample Mod Bot portraits, used here so you can test the story before drawing your own.",
-          "files": [
-            "playerFormImages/male_elf_to_modBot_1.png",
-            "playerFormImages/male_elf_to_modBot_2.png",
-            "playerFormImages/modBot.png"
-          ],
-          "check": "Each graphic value in the preceding file should match a PNG in this folder. Copy the actual files. A saved GitHub web page will not work."
-        },
-        {
-          "heading": "Put the forms in order",
-          "body": "Create playerSequenceData. The sequence id gdWindUp is the name the event will call. startingForm identifies the body you must start in. Read sequenceForms from top to bottom. Each form value is an id from step 3. Each daytime check belongs to one stage.",
-          "files": [
-            "playerSequenceData/playerSequenceDefinitions.json"
-          ],
-          "check": "There should be three different destination IDs, ending with gdLanternKeeper. The sequence’s own ID is gdWindUp."
-        },
-        {
-          "heading": "Write what each change feels like",
-          "body": "Inside playerSequenceText create a folder named gdWindUp. Save one passage per step. The folder uses the sequence ID and each filename uses a form ID. This is the same pattern you used for the encounter.",
-          "files": [
-            "playerSequenceText/gdWindUp/gdBrassHands.txt",
-            "playerSequenceText/gdWindUp/gdClockworkHeart.txt",
-            "playerSequenceText/gdWindUp/gdLanternKeeper.txt"
-          ],
-          "check": "You should have three .txt files in gdWindUp. If the validator reports a missing step, compare its form ID with the filename."
-        },
-        {
-          "heading": "Start the change when the moth appears",
-          "body": "Replace the entire encounter JSON from lesson 1 with this version. The Turn the key choice now checks playerForm. The second scene runs startPlayerTf on entry and passes gdWindUp. Putting that effect in the opening scene would start the change before the player could walk away.",
-          "files": [
-            "encounterData/gdClockwork.json"
-          ],
-          "check": "Search the file for startPlayerTf. It should occur once, inside gdClockwork_lit. Return to the party ends the encounter, leaving the sequence to progress.",
+          "check": "Find gdKindling. This is where sex changes. The third form is where meal size drops.",
           "read": [
             [
-              "choices[0].requirements",
-              "The first button checks playerForm = default_male. Putting this check on the opening scene would also hide the event from other forms."
+              "Id and Name",
+              "Keep the capital letters in the species file. Each form has a lower-case id."
             ],
             [
-              "advanceEncounter",
-              "The key still leads to gdClockwork_lit. This is a scene name, so leave it unchanged."
+              "graphic",
+              "Use the exact PNG filename including its extension."
             ],
             [
-              "startPlayerTf",
-              "Inside gdClockwork_lit, the previously empty effects list now calls gdWindUp. This is a sequence ID, not the final body’s ID."
+              "species and sex",
+              "These describe the new form. Dialogue alone cannot change them."
+            ],
+            [
+              "foodEatenPerMeal",
+              "The amount consumed per meal. Here living fire still needs some food."
             ]
           ]
         },
         {
-          "heading": "Test the decision and the stages",
-          "body": "Restart, validate and load a separate save from before the event with the default male elf. Test Leave it alone first. Reload, trigger the event again, turn the key and return to travel. Let time pass in daylight. The game checks the next step over time and can delay it during player protection or a cooldown.",
-          "files": [],
-          "check": "Watch for brass hands, then the ticking heart, then the keeper. If the button is unavailable check default_male. If nothing starts check gdWindUp. If only a portrait is missing check graphic. This lesson does not add a way to reverse the change, so keep your original save."
+          "heading": "Give each stage a visible marker",
+          "body": "Save these PNGs in playerFormImages. The growing flame is a test marker. To use your own transparent portraits later, replace each PNG under the same name.",
+          "files": [
+            "playerFormImages/gdSpark.png",
+            "playerFormImages/gdKindling.png",
+            "playerFormImages/gdFireHair.png"
+          ],
+          "check": "Match the three filenames against graphic in the order above.",
+          "read": []
+        },
+        {
+          "heading": "Put the changes in order",
+          "body": "Create the sequence file. Read sequenceForms from top to bottom. Then save one passage per form under playerSequenceText → gdKindle.",
+          "files": [
+            "playerSequenceData/playerSequenceDefinitions.json",
+            "playerSequenceText/gdKindle/gdSpark.txt",
+            "playerSequenceText/gdKindle/gdKindling.txt",
+            "playerSequenceText/gdKindle/gdFireHair.txt"
+          ],
+          "check": "Each form value should match both a form id and a text filename before .txt.",
+          "read": [
+            [
+              "startingForm",
+              "The guide must start as default_male."
+            ],
+            [
+              "requirements",
+              "Each step waits for daylight and the game’s normal transformation timing. Three entries do not guarantee three days."
+            ],
+            [
+              "pickMembers and effects",
+              "Leave both lists empty while testing the guide alone."
+            ]
+          ]
+        },
+        {
+          "heading": "Connect the lit scene",
+          "body": "Replace the encounter JSON. Find the two new checks on Warm the glass. They limit this choice to the original male elf with no transformation underway. Entering gdEmber_lit starts gdKindle. Leave it alone remains safe.",
+          "files": [
+            "encounterData/gdEmber.json"
+          ],
+          "check": "Restart, validate and load the clean save. Warm the glass and continue travelling through daylight. Look for the map, the unfamiliar voice and finally the burning hair. If the change stalls, check protection and allow time between stages. Start a fresh run before extending this sequence.",
+          "read": []
         }
       ],
       "changes": {
-        "encounterData/gdClockwork.json": [
+        "encounterData/gdEmber.json": [
           {
-            "id": "gdClockwork",
+            "id": "gdEmber",
             "start": true,
-            "parentEncounter": "gdClockwork",
+            "parentEncounter": "gdEmber",
             "generation": 6,
-            "title": "The Clockwork Lantern",
+            "title": "The Ember Lantern",
             "requirements": [
               {
                 "daytime": true
@@ -258,12 +253,12 @@
             "tags": [],
             "choices": [
               {
-                "choiceText": "Turn the key",
+                "choiceText": "Warm the glass",
                 "outcomes": [
                   {
                     "effects": [
                       {
-                        "advanceEncounter": "gdClockwork_lit"
+                        "advanceEncounter": "gdEmber_lit"
                       }
                     ]
                   }
@@ -271,6 +266,9 @@
                 "requirements": [
                   {
                     "playerForm": "default_male"
+                  },
+                  {
+                    "playerIsTransforming": false
                   }
                 ]
               },
@@ -289,16 +287,16 @@
             ]
           },
           {
-            "id": "gdClockwork_lit",
+            "id": "gdEmber_lit",
             "start": false,
-            "parentEncounter": "gdClockwork",
-            "title": "The Clockwork Lantern",
+            "parentEncounter": "gdEmber",
+            "title": "The Ember Lantern",
             "requirements": [],
             "pickMembers": [],
             "effects": [
               {
                 "startPlayerTf": {
-                  "sequence": "gdWindUp"
+                  "sequence": "gdKindle"
                 }
               }
             ],
@@ -320,52 +318,43 @@
         ],
         "speciesData/speciesDefinitions.json": [
           {
-            "Id": "gdClockfolk",
-            "Name": "clockwork keeper"
+            "Id": "gdEmberkin",
+            "Name": "flame spirit"
           }
         ],
         "playerFormData/playerFormDefinitions.json": [
           {
-            "id": "gdBrassHands",
-            "name": "Brass hands",
-            "graphic": "male_elf_to_modBot_1.png",
+            "id": "gdSpark",
+            "name": "Ember eyes",
+            "graphic": "gdSpark.png",
             "species": "elf",
             "sex": "male",
             "foodEatenPerMeal": 0.5
           },
           {
-            "id": "gdClockworkHeart",
-            "name": "Clockwork heart",
-            "graphic": "male_elf_to_modBot_2.png",
+            "id": "gdKindling",
+            "name": "Kindling",
+            "graphic": "gdKindling.png",
             "species": "elf",
-            "sex": "male",
-            "foodEatenPerMeal": 0.25
+            "sex": "female",
+            "foodEatenPerMeal": 0.5
           },
           {
-            "id": "gdLanternKeeper",
-            "name": "Lantern keeper",
-            "graphic": "modBot.png",
-            "species": "gdClockfolk",
+            "id": "gdFireHair",
+            "name": "Living fire",
+            "graphic": "gdFireHair.png",
+            "species": "elf",
             "sex": "female",
-            "foodEatenPerMeal": 0
+            "foodEatenPerMeal": 0.25
           }
         ],
-        "playerFormImages/male_elf_to_modBot_1.png": {
-          "asset": "sampleMod/playerFormImages/male_elf_to_modBot_1.png"
-        },
-        "playerFormImages/male_elf_to_modBot_2.png": {
-          "asset": "sampleMod/playerFormImages/male_elf_to_modBot_2.png"
-        },
-        "playerFormImages/modBot.png": {
-          "asset": "sampleMod/playerFormImages/modBot.png"
-        },
         "playerSequenceData/playerSequenceDefinitions.json": [
           {
-            "id": "gdWindUp",
+            "id": "gdKindle",
             "startingForm": "default_male",
             "sequenceForms": [
               {
-                "form": "gdBrassHands",
+                "form": "gdSpark",
                 "requirements": [
                   {
                     "daytime": true
@@ -375,7 +364,7 @@
                 "effects": []
               },
               {
-                "form": "gdClockworkHeart",
+                "form": "gdKindling",
                 "requirements": [
                   {
                     "daytime": true
@@ -385,7 +374,7 @@
                 "effects": []
               },
               {
-                "form": "gdLanternKeeper",
+                "form": "gdFireHair",
                 "requirements": [
                   {
                     "daytime": true
@@ -397,74 +386,81 @@
             ]
           }
         ],
-        "playerSequenceText/gdWindUp/gdBrassHands.txt": "A seam opens across your palm. Brass plates slide into place, each one warm from the light of the lantern.",
-        "playerSequenceText/gdWindUp/gdClockworkHeart.txt": "You hold your breath. The ticking continues. It is coming from inside your chest.",
-        "playerSequenceText/gdWindUp/gdLanternKeeper.txt": "The moth settles behind the glass in your chest. You recognise every turn of this road, even the ones you have never walked. You are its keeper now."
+        "playerFormImages/gdSpark.png": {
+          "flameStage": 1
+        },
+        "playerSequenceText/gdKindle/gdSpark.txt": "You stop to dry the map. The paper browns beneath your fingertips before you can unfold it. In the polished brass of the lantern you see two sparks where your pupils ought to be.\n\nYou wrap the map in your gloves. It seems safer that way.",
+        "playerFormImages/gdKindling.png": {
+          "flameStage": 2
+        },
+        "playerSequenceText/gdKindle/gdKindling.txt": "Your belt slips over a narrowing waist and catches on the new curve of your hips. You call for a halt. A woman’s voice gives the order, and for a ridiculous moment you look round to see who’s taken charge.\n\nEveryone has stopped. They’re waiting for you.",
+        "playerFormImages/gdFireHair.png": {
+          "flameStage": 3
+        },
+        "playerSequenceText/gdKindle/gdFireHair.txt": "A loose lock falls across your eyes. You reach to tuck it behind one pointed ear and your fingers pass straight through the flame.\n\nAt the next fork you bend over the map. For the first time in days the people at the back can see it too. You show them the way to the Rift."
       },
       "links": [
-        "forms",
         "playerFormData",
+        "speciesData",
         "playerSequenceData",
-        "images",
-        "startPlayerTf"
+        "startPlayerTf",
+        "images"
       ]
     },
     {
       "group": "Build a mod",
       "id": "first-roll",
-      "title": "Give the key a chance to jam",
-      "summary": "Keep the transformation from lesson 2, but make it less predictable. The key will now turn one time in four on average. A jammed key ends the encounter without starting the change.",
+      "title": "Roll to light the wick",
+      "summary": "Make the same choice lead to two different scenes. Most of the time there’s a perfectly ordinary explanation for the tapping.",
       "lesson": 3,
       "workshop": [
         {
-          "heading": "Choose what should be random",
-          "body": "Start with lesson 2 installed. Close the game and back up the mod outside mods. We will change only the first button’s outcomes. The daylight requirement still decides whether the event can start. The form check still decides who can try the key.",
-          "files": [],
-          "check": null
+          "heading": "Write a harmless outcome",
+          "body": "Add a third text file alongside the bridge and the lit wick. Give this branch an ending of its own so you can tell a failed roll from a broken event.",
+          "files": [
+            "encounterText/gdEmber/gdEmber_cold.txt"
+          ],
+          "check": "",
+          "read": []
         },
         {
-          "heading": "Split one button into two outcomes",
-          "body": "Replace the encounter file with this version. Find “Try the stiff key”. Its first outcome has weight 3 and ends the encounter. Its second has weight 1 and advances to the moth scene. The moth scene still starts gdWindUp, so the transformation files need no edits.",
+          "heading": "Split the first button",
+          "body": "Replace the encounter file. Follow both destinations under Warm the glass. The cold scene has an empty effects list. Only the lit scene starts the transformation.",
           "files": [
-            "encounterData/gdClockwork.json"
+            "encounterData/gdEmber.json"
           ],
-          "check": "One part out of four reaches the moth. The other three parts return to travel immediately. Neither outcome scales with difficulty.",
+          "check": "One share out of four lights the wick. Three lead to the frog. Four attempts can all give the same result.",
           "read": [
             [
+              "requirements",
+              "Decide whether the choice is available."
+            ],
+            [
+              "outcomes",
+              "The game picks one result for this click."
+            ],
+            [
               "weight",
-              "The first result gets three shares and the second gets one. There are four shares in total."
-            ],
-            [
-              "endEncounter",
-              "The 3-in-4 result closes the encounter immediately. There is no separate jammed-key scene in this example."
-            ],
-            [
-              "advanceEncounter",
-              "The 1-in-4 result reaches the existing second scene. Keep the transformation effect there so a jammed key cannot start it."
+              "Divide the result’s weight by the sum of the weights. Set both to 1 for an even split."
             ]
           ]
         },
         {
-          "heading": "Test each outcome without waiting for luck",
-          "body": "On a test copy, temporarily keep only one object inside the first button’s outcomes array. Remove the comma separating the two objects as well. Validate and run that path. Repeat with only the other object. Restore the complete file above afterwards.",
+          "heading": "Test without relying on luck",
+          "body": "Back up the JSON outside mods. In the first button’s outcomes list temporarily keep only the first object. Remove the separating comma. Restart, validate and try the bridge. Repeat with only the second object using the clean save.",
           "files": [],
-          "check": "Use a save from before the transformation for both tests. Setting a weight to zero does not disable it in this build. The game treats zero as one."
-        },
-        {
-          "heading": "Change the odds yourself",
-          "body": "For an even split give both outcomes weight 1. For a 75% chance of transforming, give the ending weight 1 and the moth weight 3. To see how difficulty changes a roll, open Manage rolls and odds below. Its example uses different scene IDs, so keep your lantern destinations.",
-          "files": [],
-          "check": "You can now change the writing, the decision, the odds and the resulting form independently. Try changing just the second passage and confirm that both branches still work."
+          "check": "The first test should begin the change. The second should show the frog and return to travel. Restore both outcomes afterwards. Keep the first-only copy outside mods for the next lesson.",
+          "read": []
         }
       ],
       "changes": {
-        "encounterData/gdClockwork.json": [
+        "encounterData/gdEmber.json": [
           {
-            "id": "gdClockwork",
+            "id": "gdEmber",
             "start": true,
-            "parentEncounter": "gdClockwork",
+            "parentEncounter": "gdEmber",
             "generation": 6,
-            "title": "The Clockwork Lantern",
+            "title": "The Ember Lantern",
             "requirements": [
               {
                 "daytime": true
@@ -475,21 +471,21 @@
             "tags": [],
             "choices": [
               {
-                "choiceText": "Try the stiff key",
+                "choiceText": "Warm the glass",
                 "outcomes": [
+                  {
+                    "effects": [
+                      {
+                        "advanceEncounter": "gdEmber_lit"
+                      }
+                    ],
+                    "weight": 1
+                  },
                   {
                     "weight": 3,
                     "effects": [
                       {
-                        "endEncounter": true
-                      }
-                    ]
-                  },
-                  {
-                    "weight": 1,
-                    "effects": [
-                      {
-                        "advanceEncounter": "gdClockwork_lit"
+                        "advanceEncounter": "gdEmber_cold"
                       }
                     ]
                   }
@@ -497,6 +493,9 @@
                 "requirements": [
                   {
                     "playerForm": "default_male"
+                  },
+                  {
+                    "playerIsTransforming": false
                   }
                 ]
               },
@@ -515,16 +514,16 @@
             ]
           },
           {
-            "id": "gdClockwork_lit",
+            "id": "gdEmber_lit",
             "start": false,
-            "parentEncounter": "gdClockwork",
-            "title": "The Clockwork Lantern",
+            "parentEncounter": "gdEmber",
+            "title": "The Ember Lantern",
             "requirements": [],
             "pickMembers": [],
             "effects": [
               {
                 "startPlayerTf": {
-                  "sequence": "gdWindUp"
+                  "sequence": "gdKindle"
                 }
               }
             ],
@@ -542,14 +541,485 @@
                 ]
               }
             ]
+          },
+          {
+            "id": "gdEmber_cold",
+            "start": false,
+            "parentEncounter": "gdEmber",
+            "title": "The Ember Lantern",
+            "requirements": [],
+            "pickMembers": [],
+            "effects": [],
+            "choices": [
+              {
+                "choiceText": "Return to the party",
+                "outcomes": [
+                  {
+                    "effects": [
+                      {
+                        "endEncounter": true
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        ],
+        "encounterText/gdEmber/gdEmber_cold.txt": "A bubble works its way up the wick and bursts. A small brown frog blinks at you from the bottom of the lantern.\n\n“Are we waiting for him as well?”\n\nYou lift the latch. The frog makes the crossing on his own."
+      },
+      "links": [
+        "rolls",
+        "advanceEncounter",
+        "endEncounter"
+      ]
+    },
+    {
+      "group": "Build a mod",
+      "id": "extend-transformation",
+      "title": "Move the guide inside the lantern",
+      "summary": "Extend the same transformation to six stages. A human shelters the guide, someone takes up the lantern and finally she forgets who she was. She still knows the road.",
+      "lesson": 4,
+      "workshop": [
+        {
+          "heading": "Extend both lists together",
+          "body": "Replace both definition files. Keep the first three entries in each. Compare entries four to six. All three use gdEmberkin and eat nothing. The final two share a body but need separate IDs to distinguish memory loss from taking shelter.",
+          "files": [
+            "playerFormData/playerFormDefinitions.json",
+            "playerSequenceData/playerSequenceDefinitions.json"
+          ],
+          "check": "There should be one gdKindle with six entries. Adding a second sequence would leave the bridge pointing to the short one.",
+          "read": [
+            [
+              "partySize",
+              "Require at least one human before picking a speaker."
+            ],
+            [
+              "pickMembers",
+              "Position 0 fills $P1$ for this passage. Another stage may choose a different person."
+            ],
+            [
+              "changeMorale",
+              "Apply −2, +1 and −1 to everyone in turn. These are example balance values."
+            ]
+          ]
+        },
+        {
+          "heading": "Finish the picture sequence",
+          "body": "Keep the earlier images. Add these three markers to the same folder. Save the larger flame for the last stage so you can see when memory changes.",
+          "files": [
+            "playerFormImages/gdDrift.png",
+            "playerFormImages/gdHearth.png",
+            "playerFormImages/gdFlameGirl.png"
+          ],
+          "check": "",
+          "read": []
+        },
+        {
+          "heading": "Give each change a consequence",
+          "body": "Save these passages beside gdFireHair.txt. Stage four takes away her footing. At five she can still make a promise. At six she remembers the route but has lost the memory of making that promise.",
+          "files": [
+            "playerSequenceText/gdKindle/gdDrift.txt",
+            "playerSequenceText/gdKindle/gdHearth.txt",
+            "playerSequenceText/gdKindle/gdFlameGirl.txt"
+          ],
+          "check": "Use the lit-only test from lesson 3 with a human present. Watch for a name in place of $P1$ and check morale before and after each change. At six, continue travelling. The memory loss lives in the story and form ID. It does not end the run or transfer control to a human.",
+          "read": []
+        }
+      ],
+      "changes": {
+        "playerFormData/playerFormDefinitions.json": [
+          {
+            "id": "gdSpark",
+            "name": "Ember eyes",
+            "graphic": "gdSpark.png",
+            "species": "elf",
+            "sex": "male",
+            "foodEatenPerMeal": 0.5
+          },
+          {
+            "id": "gdKindling",
+            "name": "Kindling",
+            "graphic": "gdKindling.png",
+            "species": "elf",
+            "sex": "female",
+            "foodEatenPerMeal": 0.5
+          },
+          {
+            "id": "gdFireHair",
+            "name": "Living fire",
+            "graphic": "gdFireHair.png",
+            "species": "elf",
+            "sex": "female",
+            "foodEatenPerMeal": 0.25
+          },
+          {
+            "id": "gdDrift",
+            "name": "Windblown",
+            "graphic": "gdDrift.png",
+            "species": "gdEmberkin",
+            "sex": "female",
+            "foodEatenPerMeal": 0
+          },
+          {
+            "id": "gdHearth",
+            "name": "Behind the glass",
+            "graphic": "gdHearth.png",
+            "species": "gdEmberkin",
+            "sex": "female",
+            "foodEatenPerMeal": 0
+          },
+          {
+            "id": "gdFlameGirl",
+            "name": "The lantern girl",
+            "graphic": "gdFlameGirl.png",
+            "species": "gdEmberkin",
+            "sex": "female",
+            "foodEatenPerMeal": 0
+          }
+        ],
+        "playerSequenceData/playerSequenceDefinitions.json": [
+          {
+            "id": "gdKindle",
+            "startingForm": "default_male",
+            "sequenceForms": [
+              {
+                "form": "gdSpark",
+                "requirements": [
+                  {
+                    "daytime": true
+                  }
+                ],
+                "pickMembers": [],
+                "effects": []
+              },
+              {
+                "form": "gdKindling",
+                "requirements": [
+                  {
+                    "daytime": true
+                  }
+                ],
+                "pickMembers": [],
+                "effects": []
+              },
+              {
+                "form": "gdFireHair",
+                "requirements": [
+                  {
+                    "daytime": true
+                  }
+                ],
+                "pickMembers": [],
+                "effects": []
+              },
+              {
+                "form": "gdDrift",
+                "requirements": [
+                  {
+                    "daytime": true
+                  },
+                  {
+                    "partySize": {
+                      "is": ">=",
+                      "amount": 1
+                    }
+                  }
+                ],
+                "pickMembers": [
+                  {
+                    "position": 0
+                  }
+                ],
+                "effects": [
+                  {
+                    "changeMorale": {
+                      "fullParty": true,
+                      "quantity": -2
+                    }
+                  }
+                ]
+              },
+              {
+                "form": "gdHearth",
+                "requirements": [
+                  {
+                    "daytime": true
+                  },
+                  {
+                    "partySize": {
+                      "is": ">=",
+                      "amount": 1
+                    }
+                  }
+                ],
+                "pickMembers": [
+                  {
+                    "position": 0
+                  }
+                ],
+                "effects": [
+                  {
+                    "changeMorale": {
+                      "fullParty": true,
+                      "quantity": 1
+                    }
+                  }
+                ]
+              },
+              {
+                "form": "gdFlameGirl",
+                "requirements": [
+                  {
+                    "daytime": true
+                  },
+                  {
+                    "partySize": {
+                      "is": ">=",
+                      "amount": 1
+                    }
+                  }
+                ],
+                "pickMembers": [
+                  {
+                    "position": 0
+                  }
+                ],
+                "effects": [
+                  {
+                    "changeMorale": {
+                      "fullParty": true,
+                      "quantity": -1
+                    }
+                  }
+                ]
+              }
+            ]
+          }
+        ],
+        "playerFormImages/gdDrift.png": {
+          "flameStage": 4
+        },
+        "playerSequenceText/gdKindle/gdDrift.txt": "The wind changes. Your boots take one more step without you.\n\nBelow your knees two thin ribbons of fire stream sideways across the road. You try to turn into the wind and find yourself skidding towards the ditch. $P1$ throws a coat wide to shelter you.\n\n“Show me where to stand,” you say. It’s the first time you’ve had to ask.",
+        "playerFormImages/gdHearth.png": {
+          "flameStage": 5
+        },
+        "playerSequenceText/gdKindle/gdHearth.txt": "The first raindrop goes right through your shoulder. The second puts out your hand.\n\nYou wrench the little door open. Somehow there’s room. You curl up on the warm brass floor, a tiny woman made of fire, and pull the latch shut with both hands.\n\n$P1$ kneels in the mud. “You said you’d get us to the Rift.”\n\n“I will. Hold me high enough to see the road.”\n\nThe handle creaks. “And when we get there, we’ll find a way to change you back.”",
+        "playerFormImages/gdFlameGirl.png": {
+          "flameStage": 6
+        },
+        "playerSequenceText/gdKindle/gdFlameGirl.txt": "$P1$ is telling you about an elf who used to lead the humans. You like the bit where he scorched the map. You ask to hear it again.\n\n“You were there. You were him.”\n\nYou press your nose to the glass. How could a whole elf fit in here? You’ve lived in this lantern all your life and there’s barely room for you.\n\nAhead, the path divides. You lean to the left without thinking. The humans turn with you."
+      },
+      "links": [
+        "playerSequenceData",
+        "partySize",
+        "targets",
+        "changeMorale"
+      ]
+    },
+    {
+      "group": "Build a mod",
+      "id": "first-party-event",
+      "title": "Write a party event",
+      "summary": "Give the humans a chance to answer the tapping from lesson one. Use a form-specific instinct event so the scene can happen while the journey continues.",
+      "lesson": 5,
+      "workshop": [
+        {
+          "heading": "Let a human take the lead",
+          "body": "Create a folder named for the final form inside instinctsKickInText. Save the scene there. Keep the speaker unnamed in the source so a remaining human can fill the role.",
+          "files": [
+            "instinctsKickInText/gdFlameGirl/gdTaps.txt"
+          ],
+          "check": "Both $P1$ tokens refer to the same selection within this scene. Avoid assuming it’s the person from stage five.",
+          "read": []
+        },
+        {
+          "heading": "Attach the scene to the final form",
+          "body": "Create the definition below. The event can be selected while the player is gdFlameGirl and a human remains. The speaker is one person. The reward is two morale for everyone.",
+          "files": [
+            "instinctsKickInData/instinctsKickInDefinitions.json"
+          ],
+          "check": "Compare the outer id with the folder and filename with gdTaps.txt. Omit .txt from the JSON.",
+          "read": [
+            [
+              "events",
+              "A pool of scenes for this form. The game controls when an instinct occurs. This is neither a guaranteed next scene nor a one-off."
+            ],
+            [
+              "fullParty",
+              "The effect reaches everyone even though only one person speaks."
+            ]
+          ]
+        },
+        {
+          "heading": "Check the timing",
+          "body": "Travel in stage five, then six. This scene should only be eligible at six. If it appears, check the speaker’s name and morale. For a quick text check use the reading preview above.",
+          "files": [],
+          "check": "The endings must make sense even if this scene never fires. The original headcount at the bridge gives us that fallback.",
+          "read": []
+        }
+      ],
+      "changes": {
+        "instinctsKickInText/gdFlameGirl/gdTaps.txt": "Three taps wake you. $P1$ has found a stick and is knocking it against the rail of a footbridge.\n\nYou listen as the humans call out their names. When the last voice falls silent, nobody moves.\n\n“Is someone missing?” you ask.\n\n$P1$ holds the lantern up to eye level. “You haven’t said yours.”\n\nYou don’t know it. After a moment you tap three times on the glass from the inside.\n\n“There you are,” says $P1$, and carries you across.",
+        "instinctsKickInData/instinctsKickInDefinitions.json": [
+          {
+            "id": "gdFlameGirl",
+            "events": [
+              {
+                "title": "One more to count",
+                "filename": "gdTaps",
+                "requirements": [
+                  {
+                    "partySize": {
+                      "is": ">=",
+                      "amount": 1
+                    }
+                  }
+                ],
+                "pickMembers": [
+                  {
+                    "position": 0
+                  }
+                ],
+                "effects": [
+                  {
+                    "changeMorale": {
+                      "fullParty": true,
+                      "quantity": 2
+                    }
+                  }
+                ]
+              }
+            ]
           }
         ]
       },
       "links": [
-        "rolls",
-        "routes",
-        "images",
-        "trouble"
+        "instinctsKickInData",
+        "targets",
+        "changeMorale"
+      ]
+    },
+    {
+      "group": "Build a mod",
+      "id": "lantern-endings",
+      "title": "Write three endings",
+      "summary": "Let the game decide when the journey is over. Write a different answer for each outcome and give the lonely lantern a way back to the opening scene.",
+      "lesson": 6,
+      "workshop": [
+        {
+          "heading": "Separate the two ways to lose",
+          "body": "Create the definitions below. Read the loss requirements side by side. If even one human remains when the charges run out, use the shelter scene. With nobody left, use the bridge scene regardless of charges.",
+          "files": [
+            "endgameData/endGameDefinitions.json"
+          ],
+          "check": "Try people / charges of 1 / 0, 0 / 1 and 0 / 0. They should select shelter, alone and alone respectively.",
+          "read": [
+            [
+              "winOrLose",
+              "Matches a result already decided by the game. This field cannot trigger a loss."
+            ],
+            [
+              "priorityForForm",
+              "Give these endings priority for gdFlameGirl. The playerForm check also limits eligibility to that form."
+            ],
+            [
+              "id",
+              "Names the text file directly under endgameText. There is no sequence subfolder."
+            ]
+          ]
+        },
+        {
+          "heading": "Bring the humans through",
+          "body": "Save the win passage. The map from stage one gives the humans a way to reach the guide. Leave the cure open.",
+          "files": [
+            "endgameText/gdFlameGirl_win.txt"
+          ],
+          "check": "",
+          "read": []
+        },
+        {
+          "heading": "Run out of charges",
+          "body": "Save the shelter passage. The change to the humans happens in the epilogue only. It does not edit party records.",
+          "files": [
+            "endgameText/gdFlameGirl_shelter.txt"
+          ],
+          "check": "",
+          "read": []
+        },
+        {
+          "heading": "Lose the last human",
+          "body": "Save the final passage without a speaker token. The extra answer under the bridge should now sound familiar.",
+          "files": [
+            "endgameText/gdFlameGirl_alone.txt"
+          ],
+          "check": "Validate the complete mod. Use separate test saves for each result with gdFlameGirl active. Also finish before stage six to check these passages stay out of earlier forms. Restore the two-outcome roll before sharing.",
+          "read": []
+        }
+      ],
+      "changes": {
+        "endgameText/gdFlameGirl_win.txt": "The last human steps through the Rift with the lantern held tight against a chest. For the first time in your life you see the sun rise over another world.\n\nThey take you to someone who mends enchantments. She sets a scorched map beside your lantern and asks if you recognise the handwriting.\n\n“No,” you say. “And that ford’s in the wrong place.”\n\nYou draw the correction in soot on the glass. Beneath it, quite out of habit, you sign your name.\n\nSomeone starts to cry. You ask them to read it to you.",
+        "endgameText/gdFlameGirl_shelter.txt": "The last charge gutters out. Beyond the trees you hear the demons calling to one another, counting how many chains they’ll need.\n\nYou open the little brass door. “There’s room,” you say, although a moment ago you’d have sworn there wasn’t.\n\nThe first hand that reaches in comes apart in sparks. You catch them and hold them together until a tiny face looks up at you. You wait with the door open for everyone who wants to follow.\n\nBy the time the demons reach the road there are only empty clothes and an old lantern. Inside, you teach the new flames how to say their names before they forget them.",
+        "endgameText/gdFlameGirl_alone.txt": "You wait beside the road for someone to pick you up. Each morning you practise the turnings to the Rift. After a while you forget where the road goes. Later you forget why you’re waiting.\n\nRain washes the lantern into the stream. Its handle catches on a nail under a bridge.\n\nOne morning a staff strikes the boards overhead. Once. Twice. Three times.\n\nYou knock back.",
+        "endgameData/endGameDefinitions.json": [
+          {
+            "id": "gdFlameGirl_win",
+            "name": "One more to count",
+            "winOrLose": "win",
+            "priorityForForm": "gdFlameGirl",
+            "requirements": [
+              {
+                "playerForm": "gdFlameGirl"
+              }
+            ]
+          },
+          {
+            "id": "gdFlameGirl_shelter",
+            "name": "Room for everyone",
+            "winOrLose": "lose",
+            "priorityForForm": "gdFlameGirl",
+            "requirements": [
+              {
+                "playerForm": "gdFlameGirl"
+              },
+              {
+                "riftCharges": {
+                  "is": "<=",
+                  "amount": 0
+                }
+              },
+              {
+                "partySize": {
+                  "is": ">=",
+                  "amount": 1
+                }
+              }
+            ]
+          },
+          {
+            "id": "gdFlameGirl_alone",
+            "name": "The extra answer",
+            "winOrLose": "lose",
+            "priorityForForm": "gdFlameGirl",
+            "requirements": [
+              {
+                "playerForm": "gdFlameGirl"
+              },
+              {
+                "partySize": {
+                  "is": "=",
+                  "amount": 0
+                }
+              }
+            ]
+          }
+        ]
+      },
+      "links": [
+        "endgameData",
+        "riftCharges",
+        "partySize",
+        "playerForm"
       ]
     },
     {
