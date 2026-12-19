@@ -46,3 +46,21 @@ footer a{display:block;margin-bottom:8px}
  main,#load{padding:22px 4px 44px}
  #load{margin:0 4%}
 }
+
+/* File reference */
+.source-path,.field-path{font:14px/1.55 Consolas,monospace;overflow-wrap:anywhere}
+.field-path{display:block;color:#516761;margin:4px 0 8px}
+.file-preview,.field-group{border:1px solid var(--line);border-radius:7px;background:white;margin:10px 0;min-width:0}
+summary{cursor:pointer}
+.file-preview>summary,.field-group>summary{padding:12px 15px;color:var(--pine);font-weight:600;background:#eef2eb;border-radius:7px}
+.file-preview>summary{background:var(--pine);color:var(--paper)}
+.file-preview>p,.file-preview>pre{margin:14px}
+.file-preview>.copy{margin:14px 14px 0 8px}
+.field-count{font-size:14px;color:#52635e}
+.field-row{padding:16px;border-top:1px solid var(--line)}
+.field-heading{display:flex;flex-wrap:wrap;align-items:center;gap:8px 12px}
+.field-heading code{font:600 17px/1.4 Consolas,monospace;color:var(--pine);overflow-wrap:anywhere;min-width:0}
+.field-heading span{font-size:13px;color:var(--rust)}
+.field-example summary,.field-row>a{font-size:14px;color:var(--teal)}
+.field-row>a{display:inline-block;margin-top:8px}
+.field-example[open] summary{margin-bottom:10px}
