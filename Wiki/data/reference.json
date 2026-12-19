@@ -191,8 +191,8 @@
           ]
         },
         {
-          "heading": "Give each stage a visible marker",
-          "body": "Save these PNGs in playerFormImages. The growing flame is a test marker. To use your own transparent portraits later, replace each PNG under the same name.",
+          "heading": "Add the first three portraits",
+          "body": "Save these transparent PNGs in playerFormImages. Follow the glow from the guide’s hands and eyes to the ends of her hair. By stage three, each lock has turned to flame. To try your own artwork, keep the same filenames.",
           "files": [
             "playerFormImages/gdSpark.png",
             "playerFormImages/gdKindling.png",
@@ -388,15 +388,18 @@
           }
         ],
         "playerFormImages/gdSpark.png": {
-          "flameStage": 1
+          "asset": "EmberLantern/playerFormImages/gdSpark.png",
+          "stage": 1
         },
         "playerSequenceText/gdKindle/gdSpark.txt": "You stop to dry the map. The paper browns beneath your fingertips before you can unfold it. In the polished brass of the lantern you see two sparks where your pupils ought to be.\n\nYou wrap the map in your gloves. It seems safer that way.",
         "playerFormImages/gdKindling.png": {
-          "flameStage": 2
+          "asset": "EmberLantern/playerFormImages/gdKindling.png",
+          "stage": 2
         },
         "playerSequenceText/gdKindle/gdKindling.txt": "Your belt slips over a narrowing waist and catches on the new curve of your hips. You call for a halt. A woman’s voice gives the order, and for a ridiculous moment you look round to see who’s taken charge.\n\nEveryone has stopped. They’re waiting for you.",
         "playerFormImages/gdFireHair.png": {
-          "flameStage": 3
+          "asset": "EmberLantern/playerFormImages/gdFireHair.png",
+          "stage": 3
         },
         "playerSequenceText/gdKindle/gdFireHair.txt": "A loose lock falls across your eyes. You reach to tuck it behind one pointed ear and your fingers pass straight through the flame.\n\nAt the next fork you bend over the map. For the first time in days the people at the back can see it too. You show them the way to the Rift."
       },
@@ -606,8 +609,8 @@
           ]
         },
         {
-          "heading": "Finish the picture sequence",
-          "body": "Keep the earlier images. Add these three markers to the same folder. Save the larger flame for the last stage so you can see when memory changes.",
+          "heading": "Show what changes inside the lantern",
+          "body": "Keep the first three PNGs and add these to playerFormImages. At stage four the wind catches her fiery legs. At five she curls up for shelter. At six her palms rest against the glass and she looks at home. If you already have the complete tutorial, the portraits ZIP above replaces only the artwork.",
           "files": [
             "playerFormImages/gdDrift.png",
             "playerFormImages/gdHearth.png",
@@ -799,15 +802,18 @@
           }
         ],
         "playerFormImages/gdDrift.png": {
-          "flameStage": 4
+          "asset": "EmberLantern/playerFormImages/gdDrift.png",
+          "stage": 4
         },
         "playerSequenceText/gdKindle/gdDrift.txt": "The wind changes. Your boots take one more step without you.\n\nBelow your knees two thin ribbons of fire stream sideways across the road. You try to turn into the wind and find yourself skidding towards the ditch. $P1$ throws a coat wide to shelter you.\n\n“Show me where to stand,” you say. It’s the first time you’ve had to ask.",
         "playerFormImages/gdHearth.png": {
-          "flameStage": 5
+          "asset": "EmberLantern/playerFormImages/gdHearth.png",
+          "stage": 5
         },
         "playerSequenceText/gdKindle/gdHearth.txt": "The first raindrop goes right through your shoulder. The second puts out your hand.\n\nYou wrench the little door open. Somehow there’s room. You curl up on the warm brass floor, a tiny woman made of fire, and pull the latch shut with both hands.\n\n$P1$ kneels in the mud. “You said you’d get us to the Rift.”\n\n“I will. Hold me high enough to see the road.”\n\nThe handle creaks. “And when we get there, we’ll find a way to change you back.”",
         "playerFormImages/gdFlameGirl.png": {
-          "flameStage": 6
+          "asset": "EmberLantern/playerFormImages/gdFlameGirl.png",
+          "stage": 6
         },
         "playerSequenceText/gdKindle/gdFlameGirl.txt": "$P1$ is telling you about an elf who used to lead the humans. You like the bit where he scorched the map. You ask to hear it again.\n\n“You were there. You were him.”\n\nYou press your nose to the glass. How could a whole elf fit in here? You’ve lived in this lantern all your life and there’s barely room for you.\n\nAhead, the path divides. You lean to the left without thinking. The humans turn with you."
       },

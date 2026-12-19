@@ -254,52 +254,6 @@ function workshopZip(files,folder = 'EmberLantern') {
   return new Blob([...local,...directory,end],{type:'application/zip'});
 }
 
-// Transparent stage markers keep the workshop self-contained, even offline.
-function flameMarker(n) {
-  const canvas = document.createElement('canvas');
-  canvas.width = 237;
-  canvas.height = 561;
-  canvas.setAttribute('aria-label','Lantern stage '+n);
-  const ctx = canvas.getContext('2d');
-  ctx.translate(118,280);
-  ctx.strokeStyle = '#593830';
-  ctx.lineWidth = 12;
-  ctx.beginPath();
-  ctx.ellipse(0,-175,51,82,0,0,Math.PI*2);
-  ctx.stroke();
-  const shape = (path,colour) => {
-    ctx.fillStyle = colour;
-    ctx.fill(new Path2D(path));
-  };
-  shape('M-86 -130 L-64 163 H64 L86 -130Z','#18243b');
-  shape('M-108 -121 L-48 -191 H48 L108 -121Z M-100 196 L-73 147 H73 L100 196Z','#593830');
-  shape('M-99 -120 H99 L89 -104 H-89Z M-78 146 H78 V160 H-78Z','#dda051');
-  const glow = ctx.createRadialGradient(0,55,8,0,55,110);
-  glow.addColorStop(0,'#ff9e26');
-  glow.addColorStop(1,'#ff451000');
-  shape('M-79 -104 H79 L58 145 H-58Z',glow);
-  ctx.save();
-  ctx.translate(0,118);
-  ctx.scale(.35+n*.1,.18+n*.13);
-  const flame='M0 0 C-70 -8 -72 -72 -54 -111 Q-48 -84 -32 -81 C-52 -146 22 -171 -7 -224 Q60 -171 34 -96 Q54 -110 53 -132 C91 -44 45 -5 0 0Z';
-  for (const colour of ['#f74e22','#ffae32','#fff4b5']) {
-    shape(flame,colour);
-    ctx.scale(.69,.69);
-  }
-  ctx.restore();
-  for(let i=0;i<6;i++){
-    ctx.fillStyle=i<n?'#ffdb82':'#301e23';
-    ctx.beginPath();
-    ctx.arc(i*22-55,178,6,0,Math.PI*2);
-    ctx.fill();
-  }
-  return canvas;
-}
-
-function markerBlob(canvas) {
-  return new Promise((resolve,reject)=>canvas.toBlob(blob=>blob?resolve(blob):reject(Error('PNG export failed')),'image/png'));
-}
-
 function readingPreview(intro,files) {
   const box = add(intro,'details','', 'reading');
   add(box,'summary','Read the story so far');
@@ -338,12 +292,11 @@ function readingPreview(intro,files) {
 }
 
 async function lessonBytes(path,value) {
-  if (value.flameStage) return new Uint8Array(await (await markerBlob(flameMarker(value.flameStage))).arrayBuffer());
   if (!value.asset) return new TextEncoder().encode(fileText(value));
-  if (!/^playerFormImages\/[\w-]+\.png$/.test(path) || value.asset !== 'sampleMod/'+path) {
+  if (!/^playerFormImages\/[\w-]+\.png$/.test(path) || !['sampleMod/'+path,'EmberLantern/'+path].includes(value.asset)) {
     throw Error('Unexpected image path');
   }
-  const response = await fetch('../'+value.asset);
+  const response = await fetch(value.stage ? value.asset : '../'+value.asset);
   if (!response.ok) throw Error('Image unavailable');
   const bytes = new Uint8Array(await response.arrayBuffer());
   if (bytes.slice(0,8).join() !== '137,80,78,71,13,10,26,10') throw Error('Expected a PNG');
@@ -369,16 +322,23 @@ function renderLesson(e) {
   add(intro,'p','Follow the steps below or use the finished example. Extract the ZIP outside mods, then copy its EmberLantern folder into mods. Back up your edits first. Keep one active copy. These examples have not been tested in the game.');
   const message = add(intro,'div','');
   message.setAttribute('role','status');
-  download.onclick = async () => {
+  const art = Object.entries(files).filter(([,value])=>value.stage);
+  if (art.length === 6) {
+    const portraits = add(intro,'button','Download portraits only · ZIP');
+    portraits.onclick = () => prepare(portraits,art,'EmberLantern-portraits.zip');
+    add(intro,'p','Already installed? Extract the portraits ZIP outside mods. Copy its playerFormImages folder into your existing EmberLantern folder. Back up any custom artwork first.');
+  }
+  download.onclick = () => prepare(download,Object.entries(files),'EmberLantern-'+e.lesson+'.zip');
+  async function prepare(download,entries,name) {
     download.disabled = true;
     message.textContent = 'Preparing files…';
     try {
-      const contents = await Promise.all(Object.entries(files).map(async ([path,value]) =>
+      const contents = await Promise.all(entries.map(async ([path,value]) =>
         [path,await lessonBytes(path,value)]));
-      saveFile('EmberLantern-'+e.lesson+'.zip',workshopZip(contents));
+      saveFile(name,workshopZip(contents));
       message.textContent = 'ZIP prepared with '+contents.length+' files.';
     } catch {
-      message.textContent = 'Could not prepare the download. Try saving the individual files below. No partial ZIP was created.';
+      message.textContent = 'Could not prepare the download. Open the hosted wiki in your browser or save the individual files below. No partial ZIP was created.';
     } finally {
       download.disabled = false;
     }
@@ -396,10 +356,13 @@ function renderLesson(e) {
       const op = previous[path] ? 'Replace' : value.asset ? 'Copy' : 'Create';
       add(box,'div',op+' inside EmberLantern','label');
       add(box,'code',path,'field-path');
-      if (value.flameStage) {
-        const marker = flameMarker(value.flameStage);
-        box.append(marker);
-        add(box,'button','Save PNG').onclick = async ()=>saveFile(path.split('/').pop(),await markerBlob(marker));
+      if (value.stage) {
+        const img = add(box,'img');
+        img.src = value.asset;
+        img.alt = 'Stage '+value.stage+' · '+files['playerFormData/playerFormDefinitions.json'][value.stage-1].name;
+        const link = add(box,'a','Save PNG');
+        link.href = img.src;
+        link.download = path.split('/').pop();
       } else if (value.asset) {
         add(box,'a','Open sample PNG ↗').href = repo + data.sampleCommit + '/' + value.asset;
       } else {

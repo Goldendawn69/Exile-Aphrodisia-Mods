@@ -90,7 +90,9 @@ nav:has(button:nth-child(7)) button:first-child{grid-column:1/-1}
 }
 .lesson-notes dt{font:600 15px/1.5 Consolas,monospace;color:var(--pine)}
 .lesson-notes dd{margin:1px 0 12px}
-.lesson-file canvas{width:66px;vertical-align:middle;margin-right:16px}
+.lesson-file img{width:145px;max-width:100%;height:auto;display:block;margin:8px auto}
+.lesson-file img+a{display:block;text-align:center;font-weight:600;padding:8px}
+.lesson-intro>button{margin:4px 8px 4px 0}
 .reading{padding:12px 0;border-block:1px solid var(--line);margin:12px 0 18px}
 .reading summary{font-weight:600;color:var(--pine)}
 .reading select{width:100%;margin:12px 0;padding:8px;font:inherit;color:var(--pine);background:white;border:1px solid var(--line)}
