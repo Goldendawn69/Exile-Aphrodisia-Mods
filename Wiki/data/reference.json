@@ -6,7 +6,7 @@
       "group": "Build a mod",
       "id": "first-event",
       "title": "Create your first event",
-      "summary": "Start with an empty folder. Give an elven guide a choice at a bridge. In this first version the only reward is a second passage. By lesson six, the answer the guide gives here will decide how the last scene reads.",
+      "summary": "In this lesson, you’ll set up your mod folder and create your first event. The player finds a lantern under a bridge. If they choose “Warm the glass”, the lantern lights up and they see a second scene. If they choose “Leave it alone”, they carry on down the road.",
       "lesson": 1,
       "workshop": [
         {
