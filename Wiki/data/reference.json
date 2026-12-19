@@ -403,12 +403,6 @@
       "title": "afflictionData",
       "summary": "Track stages, progression and recovery for a party affliction.",
       "source": "sampleMod/afflictionData/modded_affliction.json",
-      "steps": [
-        [
-          "What to edit",
-          "The five stage names match five text filenames. Stage five uses awoo_alt, removes position 0 with fate moddedFate1 and changes party morale by −10. The sample sets worsenRate to 2 and recoveryRate to 0.025. Their units are not documented here."
-        ]
-      ],
       "assets": [
         "sampleMod/afflictionText/modded_affliction/modded_affliction_01.txt",
         "sampleMod/afflictionText/modded_affliction/modded_affliction_02.txt",
@@ -471,7 +465,27 @@
           "recoveryRate": 0.025,
           "id": "modded_affliction"
         }
-      ]
+      ],
+      "structure": "One condition has five stages. Each stage name points to a text file inside afflictionText/modded_affliction/. The first stage contains only a name. The fifth adds artwork and consequences.",
+      "edit": "To change the final penalty, edit the last stage’s changeMorale.quantity. Removing the separate removePerson object would leave the morale effect in place. Test on a separate save.",
+      "fieldPaths": {
+        "name": "afflictionData.name",
+        "stages": "afflictionData.stages",
+        "stages[].name": "afflictionData.stages[].name",
+        "stages[].requirements": "requirements",
+        "stages[].pickMembers": "pickMembers",
+        "stages[].effects": "effects",
+        "stages[].Graphic": "afflictionData.stages[].Graphic",
+        "stages[].effects[].removePerson": "removePerson",
+        "stages[].effects[].removePerson.position": "position",
+        "stages[].effects[].removePerson.fate": "fate",
+        "stages[].effects[].changeMorale": "changeMorale",
+        "stages[].effects[].changeMorale.fullParty": "fullParty",
+        "stages[].effects[].changeMorale.quantity": "quantity",
+        "worsenRate": "afflictionData.worsenRate",
+        "recoveryRate": "afflictionData.recoveryRate",
+        "id": "afflictionData.id"
+      }
     },
     {
       "group": "Files",
@@ -479,12 +493,6 @@
       "title": "cursedArtifactData",
       "summary": "Group artefact events by power stage.",
       "source": "sampleMod/cursedArtifactData/moddedCursedArtifact.json",
-      "steps": [
-        [
-          "What to edit",
-          "Each event Id matches a text filename. Stage one omits StartsAtPowerLevel. The later thresholds are 5, 10 and 20. PowerGain runs 1, 2, 3 and 10. Change the threshold to alter a stage boundary, or the gain to alter an event’s contribution."
-        ]
-      ],
       "assets": [
         "sampleMod/cursedArtifactImages/musicBoxOfDeprivedDelights_inverted.png",
         "sampleMod/cursedArtifactText/moddedCursedArtifact_stage1_event1.txt",
@@ -618,7 +626,32 @@
             }
           ]
         }
-      ]
+      ],
+      "structure": "One artefact contains four power stages. Each stage holds an array of events. Every event has its own title, text file, power gain and selection rules.",
+      "edit": "To change how quickly power accumulates, edit PowerGain. To move the boundary between stages, edit StartsAtPowerLevel. The 1.0.3.2 validator expects at least three events in each of the first three stages and exactly one in stage four. The sample shows one in each. Treat this as a structure example and check the game before release.",
+      "fieldPaths": {
+        "Id": "cursedArtifactData.Id",
+        "Name": "Name",
+        "LongDescription": "cursedArtifactData.LongDescription",
+        "Description": "cursedArtifactData.Description",
+        "Value": "Value",
+        "Graphic": "cursedArtifactData.Graphic",
+        "PowerStages": "cursedArtifactData.PowerStages",
+        "PowerStages[].Id": "cursedArtifactData.PowerStages[].Id",
+        "PowerStages[].CursedArtifactEvents": "cursedArtifactData.PowerStages[].CursedArtifactEvents",
+        "PowerStages[].CursedArtifactEvents[].Id": "cursedArtifactData.PowerStages[].CursedArtifactEvents[].Id",
+        "PowerStages[].CursedArtifactEvents[].PowerGain": "cursedArtifactData.PowerStages[].CursedArtifactEvents[].PowerGain",
+        "PowerStages[].CursedArtifactEvents[].Title": "cursedArtifactData.PowerStages[].CursedArtifactEvents[].Title",
+        "PowerStages[].CursedArtifactEvents[].requirements": "requirements",
+        "PowerStages[].CursedArtifactEvents[].requirements[].partyHas": "partyHas",
+        "PowerStages[].CursedArtifactEvents[].requirements[].partyHas.is": "is",
+        "PowerStages[].CursedArtifactEvents[].requirements[].partyHas.amount": "amount",
+        "PowerStages[].CursedArtifactEvents[].requirements[].daytime": "daytime",
+        "PowerStages[].CursedArtifactEvents[].pickMembers": "pickMembers",
+        "PowerStages[].CursedArtifactEvents[].pickMembers[].position": "pickMembers.position",
+        "PowerStages[].CursedArtifactEvents[].effects": "effects",
+        "PowerStages[].StartsAtPowerLevel": "cursedArtifactData.PowerStages[].StartsAtPowerLevel"
+      }
     },
     {
       "group": "Files",
@@ -626,12 +659,6 @@
       "title": "encounterData",
       "summary": "Define opening conditions, choices and outcomes.",
       "source": "sampleMod/encounterData/moddedEncounter.json",
-      "steps": [
-        [
-          "What to edit",
-          "The opening record selects position 0 and applies two changeLust effects. The first targets the selected member, the other the party. Edit choiceText for a button, advanceEncounter for the destination and outcomes for the roll."
-        ]
-      ],
       "assets": [
         "sampleMod/encounterImages/awoo_alt.png",
         "sampleMod/encounterImages/thumb/awoo_alt.png",
@@ -1005,7 +1032,64 @@
           ],
           "id": "moddedEncounter_selfTF1"
         }
-      ]
+      ],
+      "structure": "Eight records form one encounter. The first starts the story. Each choice holds one or more possible outcomes, and each outcome holds effects. Find scene text at encounterText/moddedEncounter/<id>.txt.",
+      "edit": "To add a route, create a scene with a new id, start set to false and the same parentEncounter. Add its matching text file, then point an advanceEncounter effect at that id. End every terminal route with endEncounter.",
+      "fieldPaths": {
+        "start": "encounterData.start",
+        "generation": "encounterData.generation",
+        "parentEncounter": "encounterData.parentEncounter",
+        "requirements": "encounterData.requirements",
+        "requirements[].daytime": "daytime",
+        "requirements[].terrain": "terrain",
+        "requirements[].themeTagsEnabled": "encounterData.requirements[].themeTagsEnabled",
+        "requirements[].partySize": "partySize",
+        "requirements[].partySize.is": "is",
+        "requirements[].partySize.amount": "amount",
+        "effects": "encounterData.effects",
+        "effects[].changeLust": "changeLust",
+        "effects[].changeLust.position": "position",
+        "effects[].changeLust.minQuantity": "minQuantity",
+        "effects[].changeLust.maxQuantity": "maxQuantity",
+        "effects[].changeLust.fullParty": "fullParty",
+        "pickMembers": "pickMembers",
+        "pickMembers[].position": "pickMembers.position",
+        "title": "title",
+        "Graphic": "encounterData.Graphic",
+        "tags": "encounterData.tags",
+        "choices": "encounterData.choices",
+        "choices[].choiceText": "encounterData.choices[].choiceText",
+        "choices[].outcomes": "encounterData.choices[].outcomes",
+        "choices[].outcomes[].effects": "encounterData.choices[].outcomes[].effects",
+        "choices[].outcomes[].effects[].advanceEncounter": "encounterData.choices[].outcomes[].effects[].advanceEncounter",
+        "choices[].requirements": "encounterData.choices[].requirements",
+        "choices[].requirements[].playerForm": "playerForm",
+        "id": "encounterData.id",
+        "effects[].addHistory": "encounterData.effects[].addHistory",
+        "effects[].addHistory.position": "position",
+        "effects[].addHistory.history": "encounterData.effects[].addHistory.history",
+        "effects[].changeMorale": "changeMorale",
+        "effects[].changeMorale.fullParty": "fullParty",
+        "effects[].changeMorale.minQuantity": "minQuantity",
+        "effects[].changeMorale.maxQuantity": "maxQuantity",
+        "effects[].giveDivineInfluence": "encounterData.effects[].giveDivineInfluence",
+        "effects[].giveDivineInfluence.name": "encounterData.effects[].giveDivineInfluence.name",
+        "effects[].giveDivineInfluence.minQuantity": "minQuantity",
+        "effects[].giveDivineInfluence.maxQuantity": "maxQuantity",
+        "choices[].outcomes[].weight": "encounterData.choices[].outcomes[].weight",
+        "choices[].outcomes[].effects[].endEncounter": "encounterData.choices[].outcomes[].effects[].endEncounter",
+        "choices[].outcomes[].modifyByDifficulty": "encounterData.choices[].outcomes[].modifyByDifficulty",
+        "effects[].giveAffliction": "encounterData.effects[].giveAffliction",
+        "effects[].giveAffliction.name": "encounterData.effects[].giveAffliction.name",
+        "effects[].giveAffliction.position": "position",
+        "effects[].feedParty": "encounterData.effects[].feedParty",
+        "effects[].feedParty.quantity": "encounterData.effects[].feedParty.quantity",
+        "effects[].removePerson": "removePerson",
+        "effects[].removePerson.fate": "fate",
+        "effects[].removePerson.position": "position",
+        "effects[].startPlayerTf": "encounterData.effects[].startPlayerTf",
+        "effects[].startPlayerTf.sequence": "encounterData.effects[].startPlayerTf.sequence"
+      }
     },
     {
       "group": "Files",
@@ -1013,12 +1097,6 @@
       "title": "endgameData",
       "summary": "Select ending text by result and player conditions.",
       "source": "sampleMod/endgameData/endGameDefinitions.json",
-      "steps": [
-        [
-          "What to edit",
-          "All three records check playerForm modBot. The win uses winOrLose = win. The loss with no charges also checks for at least two members. The empty-party loss requires positive charges. Match each id to its ending text."
-        ]
-      ],
       "assets": [
         "sampleMod/endgameText/modBot_noPartyMembers.txt",
         "sampleMod/endgameText/modBot_noRiftCharges.txt",
@@ -1087,7 +1165,23 @@
           "priorityForForm": "modBot",
           "id": "modBot_noPartyMembers"
         }
-      ]
+      ],
+      "structure": "Three possible endings share the modBot form. Each record pairs a win or loss with conditions and a text file. Two separate loss records distinguish depleted charges from an empty party.",
+      "edit": "To change a loss condition, first locate the correct id. Compare both loss records afterwards for gaps or overlap. For example, neither sample loss covers zero charges and exactly one member.",
+      "fieldPaths": {
+        "name": "endgameData.name",
+        "winOrLose": "endgameData.winOrLose",
+        "requirements": "requirements",
+        "requirements[].playerForm": "playerForm",
+        "priorityForForm": "endgameData.priorityForForm",
+        "id": "endgameData.id",
+        "requirements[].riftCharges": "endgameData.requirements[].riftCharges",
+        "requirements[].riftCharges.is": "is",
+        "requirements[].riftCharges.amount": "amount",
+        "requirements[].partySize": "partySize",
+        "requirements[].partySize.is": "is",
+        "requirements[].partySize.amount": "amount"
+      }
     },
     {
       "group": "Files",
@@ -1095,12 +1189,6 @@
       "title": "experimentalTreatmentData",
       "summary": "Define treatment events and the effects they apply.",
       "source": "sampleMod/experimentalTreatmentData/experimentalTreatmentDefinitions.json",
-      "steps": [
-        [
-          "What to edit",
-          "The treatment requires at least two members. It changes health by 50–70 for the party and applies −15 money multiplied by party size. Change the range and cost separately. Preserve the capital M in MultiplyByPartySize."
-        ]
-      ],
       "assets": [
         "sampleMod/experimentalTreatmentText/moddedTreatment.txt"
       ],
@@ -1141,7 +1229,27 @@
             }
           ]
         }
-      ]
+      ],
+      "structure": "One event checks party eligibility, selects a member, then applies a group health change and a separate money change. Its story is in experimentalTreatmentText/moddedTreatment.txt.",
+      "edit": "For a flat charge of 15, retain quantity −15 and set MultiplyByPartySize to false. Compare a two-person party with a larger one and check the total cost.",
+      "fieldPaths": {
+        "id": "experimentalTreatmentData.id",
+        "title": "title",
+        "requirements": "requirements",
+        "requirements[].partyHas": "partyHas",
+        "requirements[].partyHas.is": "is",
+        "requirements[].partyHas.amount": "amount",
+        "pickMembers": "pickMembers",
+        "pickMembers[].position": "pickMembers.position",
+        "effects": "effects",
+        "effects[].changeHealth": "experimentalTreatmentData.effects[].changeHealth",
+        "effects[].changeHealth.fullParty": "fullParty",
+        "effects[].changeHealth.minQuantity": "minQuantity",
+        "effects[].changeHealth.maxQuantity": "maxQuantity",
+        "effects[].addMoney": "experimentalTreatmentData.effects[].addMoney",
+        "effects[].addMoney.quantity": "experimentalTreatmentData.effects[].addMoney.quantity",
+        "effects[].addMoney.MultiplyByPartySize": "experimentalTreatmentData.effects[].addMoney.MultiplyByPartySize"
+      }
     },
     {
       "group": "Files",
@@ -1149,12 +1257,6 @@
       "title": "fateData",
       "summary": "Connect a fate to its epilogue and artwork.",
       "source": "sampleMod/fateData/fateDefinitions.json",
-      "steps": [
-        [
-          "What to edit",
-          "removePerson refers to Id moddedFate1. Text supplies the short description. FateEpilogue names moddedFateText.txt without the extension. The image key awoo_alt matches the encounter art and thumbnail."
-        ]
-      ],
       "assets": [
         "sampleMod/fateText/moddedFateText.txt"
       ],
@@ -1169,7 +1271,15 @@
           "image": "awoo_alt",
           "Id": "moddedFate1"
         }
-      ]
+      ],
+      "structure": "A fate describes what became of a departed party member. The sample links one record to a short description, a longer epilogue and artwork.",
+      "edit": "To tell a different story for the same departure, edit Text and fateText/moddedFateText.txt. To create a distinct fate, duplicate the record and give it a new Id and epilogue stem.",
+      "fieldPaths": {
+        "Text": "fateData.Text",
+        "FateEpilogue": "fateData.FateEpilogue",
+        "image": "fateData.image",
+        "Id": "fateData.Id"
+      }
     },
     {
       "group": "Files",
@@ -1177,12 +1287,6 @@
       "title": "foodData",
       "summary": "Describe food, spoilage, value and meter changes.",
       "source": "sampleMod/foodData/foodDefinitions.json",
-      "steps": [
-        [
-          "What to edit",
-          "The sample food uses FoodGroup other, Value 4 and HoursUntilSpoilage 99999. Its gains are +50 health, +50 morale and −50 lust. Preserve the sample spelling Purchaseable."
-        ]
-      ],
       "assets": [],
       "links": [
         "feedParty"
@@ -1200,7 +1304,21 @@
           "LustGain": -50,
           "Id": "moddedAmbrosiaOfTheGods"
         }
-      ]
+      ],
+      "structure": "Each record describes one food. The sample keeps the name, description, storage properties, purchase information and three meter changes together. There is no separate food text file in sampleMod.",
+      "edit": "To change the food’s benefits, edit the three gain fields independently. For example, set LustGain to 0 to remove the reduction and leave the other two gains unchanged.",
+      "fieldPaths": {
+        "Name": "Name",
+        "Description": "Description",
+        "HoursUntilSpoilage": "foodData.HoursUntilSpoilage",
+        "FoodGroup": "foodData.FoodGroup",
+        "Value": "Value",
+        "Purchaseable": "Purchaseable",
+        "HealthGain": "foodData.HealthGain",
+        "MoraleGain": "foodData.MoraleGain",
+        "LustGain": "foodData.LustGain",
+        "Id": "foodData.Id"
+      }
     },
     {
       "group": "Files",
@@ -1208,12 +1326,6 @@
       "title": "instinctsKickInData",
       "summary": "Group instinct events under an ID.",
       "source": "sampleMod/instinctsKickInData/instinctsKickInDefinitions.json",
-      "steps": [
-        [
-          "What to edit",
-          "The outer id matches the final form modBot and its text subfolder. The event filename modBotInstincts matches the text stem. The effect adds 5 lust to the whole party."
-        ]
-      ],
       "assets": [
         "sampleMod/instinctsKickInText/modBot/modBotInstincts.txt"
       ],
@@ -1241,7 +1353,21 @@
           ],
           "id": "modBot"
         }
-      ]
+      ],
+      "structure": "The outer record identifies a form. Its events array holds the entries associated with that form. Each entry can have its own story, tests, selected members and consequences.",
+      "edit": "To add another entry for modBot, copy the event object inside events. Give it a distinct filename and title, add the matching text file under the modBot folder and adjust its effects.",
+      "fieldPaths": {
+        "events": "instinctsKickInData.events",
+        "events[].title": "title",
+        "events[].filename": "instinctsKickInData.events[].filename",
+        "events[].requirements": "requirements",
+        "events[].pickMembers": "pickMembers",
+        "events[].effects": "effects",
+        "events[].effects[].changeLust": "changeLust",
+        "events[].effects[].changeLust.fullParty": "fullParty",
+        "events[].effects[].changeLust.quantity": "quantity",
+        "id": "instinctsKickInData.id"
+      }
     },
     {
       "group": "Files",
@@ -1249,12 +1375,6 @@
       "title": "itemData",
       "summary": "Define an item, its graphic, value and treatment properties.",
       "source": "sampleMod/itemData/itemDefinitions.json",
-      "steps": [
-        [
-          "What to edit",
-          "The potion Id matches the reward in scavengingData. Its Graphic matches both image files. Edit Name and NamePlural together. TreasureMagnetCanFindInTerrains lists normal, jungle, desert and snow."
-        ]
-      ],
       "assets": [
         "sampleMod/itemImages/moddedPotionOfAntiAffliction.png",
         "sampleMod/itemImages/thumb/moddedPotionOfAntiAffliction.png"
@@ -1282,7 +1402,22 @@
           "Id": "moddedPotionOfAntiAffliction",
           "Graphic": "moddedPotionOfAntiAffliction"
         }
-      ]
+      ],
+      "structure": "One potion record combines shop labels, treatment properties, terrain eligibility and artwork. Its Id is the reward key used by the sample scavenging event.",
+      "edit": "To rename the potion, change both names. To replace the picture, change Graphic and provide matching art and a thumbnail. Keep Id stable unless you also update the reward.",
+      "fieldPaths": {
+        "Name": "Name",
+        "NamePlural": "itemData.NamePlural",
+        "Type": "itemData.Type",
+        "PotionLevel": "itemData.PotionLevel",
+        "Description": "Description",
+        "Value": "Value",
+        "Purchaseable": "Purchaseable",
+        "TreatmentPower": "itemData.TreatmentPower",
+        "TreasureMagnetCanFindInTerrains": "itemData.TreasureMagnetCanFindInTerrains",
+        "Id": "itemData.Id",
+        "Graphic": "itemData.Graphic"
+      }
     },
     {
       "group": "Files",
@@ -1290,12 +1425,6 @@
       "title": "playerFormData",
       "summary": "Connect a form to its species, sex, food use and graphic.",
       "source": "sampleMod/playerFormData/playerFormDefinitions.json",
-      "steps": [
-        [
-          "What to edit",
-          "Two intermediate forms use species elf and consume 0.5 then 0.25 food per meal. The final modBot uses species modBot and 0.0. Change graphic for appearance and keep id aligned with the sequence."
-        ]
-      ],
       "assets": [
         "sampleMod/playerFormImages/male_elf_to_modBot_1.png",
         "sampleMod/playerFormImages/male_elf_to_modBot_2.png",
@@ -1331,7 +1460,17 @@
           "foodEatenPerMeal": 0.0,
           "id": "modBot"
         }
-      ]
+      ],
+      "structure": "Three form records define the appearance, species, sex and food use of two intermediate stages and the final Mod Bot. Progression order belongs in playerSequenceData.",
+      "edit": "To change only the final appearance, find id modBot, replace its graphic filename and add the matching PNG. Leave species and id alone so the existing endings and instinct events still refer to this form.",
+      "fieldPaths": {
+        "name": "playerFormData.name",
+        "graphic": "playerFormData.graphic",
+        "species": "playerFormData.species",
+        "sex": "playerFormData.sex",
+        "foodEatenPerMeal": "playerFormData.foodEatenPerMeal",
+        "id": "playerFormData.id"
+      }
     },
     {
       "group": "Files",
@@ -1339,12 +1478,6 @@
       "title": "playerSequenceData",
       "summary": "List successive player forms and the conditions for each stage.",
       "source": "sampleMod/playerSequenceData/playerSequenceDefinitions.json",
-      "steps": [
-        [
-          "What to edit",
-          "startingForm is default_male. Each sequenceForms entry names a player form and checks daytime. Text sits under the sequence ID and uses each form ID as its filename stem."
-        ]
-      ],
       "assets": [
         "sampleMod/playerSequenceText/defaultMaleElfToModBot/male_elf_to_modBot_1.txt",
         "sampleMod/playerSequenceText/defaultMaleElfToModBot/male_elf_to_modBot_2.txt",
@@ -1392,7 +1525,19 @@
           ],
           "id": "defaultMaleElfToModBot"
         }
-      ]
+      ],
+      "structure": "A sequence connects a starting player form to an ordered list of transformations. The encounter starts the sequence by ID. Each step points to a separate form definition and story text.",
+      "edit": "To insert a step, define its form first, then insert a step object at the desired position. Add a matching text file inside playerSequenceText/defaultMaleElfToModBot/. Check that the last step still leads to the intended ending.",
+      "fieldPaths": {
+        "startingForm": "playerSequenceData.startingForm",
+        "sequenceForms": "playerSequenceData.sequenceForms",
+        "sequenceForms[].form": "playerSequenceData.sequenceForms[].form",
+        "sequenceForms[].requirements": "playerSequenceData.sequenceForms[].requirements",
+        "sequenceForms[].requirements[].daytime": "daytime",
+        "sequenceForms[].pickMembers": "pickMembers",
+        "sequenceForms[].effects": "effects",
+        "id": "playerSequenceData.id"
+      }
     },
     {
       "group": "Files",
@@ -1400,12 +1545,6 @@
       "title": "scavengingData",
       "summary": "Define a scavenging event, text file and yield change.",
       "source": "sampleMod/scavengingData/scavengeDefinitions.json",
-      "steps": [
-        [
-          "What to edit",
-          "The event on normal terrain gives one moddedPotionOfAntiAffliction. The file field includes .txt. Use the item Id for the reward. The sample has unquoted keys here, so the copyable version uses strict JSON."
-        ]
-      ],
       "assets": [
         "sampleMod/scavengingText/moddedScavenge.txt"
       ],
@@ -1434,7 +1573,22 @@
           ],
           "id": "moddedScavenge"
         }
-      ]
+      ],
+      "structure": "A single entry connects a terrain check to an event text file, a reduction in local yield and an item reward. The original uses unquoted keys inside the reward. The example below uses strict JSON.",
+      "edit": "To change the reward, edit giveItem.name and quantity. Changing yieldDrop affects the remaining yield, not the probability of winning that item.",
+      "fieldPaths": {
+        "file": "scavengingData.file",
+        "title": "title",
+        "yieldDrop": "scavengingData.yieldDrop",
+        "requirements": "requirements",
+        "requirements[].terrain": "terrain",
+        "pickMembers": "pickMembers",
+        "effects": "effects",
+        "effects[].giveItem": "scavengingData.effects[].giveItem",
+        "effects[].giveItem.name": "scavengingData.effects[].giveItem.name",
+        "effects[].giveItem.quantity": "scavengingData.effects[].giveItem.quantity",
+        "id": "scavengingData.id"
+      }
     },
     {
       "group": "Files",
@@ -1442,12 +1596,6 @@
       "title": "speciesData",
       "summary": "Register a species ID and display name.",
       "source": "sampleMod/speciesData/speciesDefinitions.json",
-      "steps": [
-        [
-          "What to edit",
-          "The final player form references Id modBot. Name is the display name “mod bot”. Keep the ID stable when changing the display name."
-        ]
-      ],
       "assets": [],
       "links": [
         "playerFormData",
@@ -1458,7 +1606,13 @@
           "Id": "modBot",
           "Name": "mod bot"
         }
-      ]
+      ],
+      "structure": "The sample registers a single species with two fields. The player form refers to this record by Id. A species record alone supplies neither a portrait nor a transformation sequence.",
+      "edit": "For a different display name, edit Name only. For another species, add a new object to the array with its own Id, then set species on the relevant player form to that exact value.",
+      "fieldPaths": {
+        "Id": "speciesData.Id",
+        "Name": "speciesData.Name"
+      }
     },
     {
       "group": "Requirements",
@@ -2408,5 +2562,127 @@
       },
       "array": "effects"
     }
-  ]
+  ],
+  "fieldNotes": {
+    "afflictionData.name": "The condition’s display title. The id below is its reference key.",
+    "afflictionData.stages": "Ordered list of progression steps. Keep each step’s name paired with its own text file. The sample uses five stages, which alone does not establish a required count.",
+    "afflictionData.stages[].name": "Filename stem for this stage’s prose, including the two-digit suffix. For example, modded_affliction_05 maps to modded_affliction_05.txt.",
+    "requirements": "Conditions checked together for this entry. An empty list adds no checks here. Each object describes a test, not a change to the party.",
+    "pickMembers": "Select party members for use by this event. The entries assign event positions. An empty list requests no new selections.",
+    "effects": "Actions attached to this entry. An empty list adds no actions here. Keep each operation in its own object as in the sample.",
+    "afflictionData.stages[].Graphic": "Stage illustration. The fifth stage references encounterImages/awoo_alt.png. The other four stages omit this field.",
+    "removePerson": "Remove the selected member from the party and associate a fate with their departure. Changing the prose alone does not remove anyone.",
+    "position": "Target the member in this event slot. Establish who occupies it before using the effect. Zero means the first slot.",
+    "fate": "Look up the Id in fateData/fateDefinitions.json. The fate record supplies the description, epilogue reference and image.",
+    "changeMorale": "Change morale for the specified target. Positive values raise morale and negative values lower it.",
+    "fullParty": "Apply this particular change to the entire party. The sample uses this instead of a position on the same change.",
+    "quantity": "Fixed amount for this operation. Keep the sign. A negative change subtracts from the relevant total.",
+    "afflictionData.worsenRate": "Base worsening chance in percentage points. The game adds a trait adjustment and multiplies by difficulty. Its UI describes an hourly chance, so 2 is not a fixed two-hour timer.",
+    "afflictionData.recoveryRate": "Base recovery in percentage points before bonuses. The game displays a percentage and accounts for factors including treatment. The sample value 0.025 is not 2.5%.",
+    "afflictionData.id": "Condition key and text subfolder name. Use this value in giveAffliction.name when targeting this particular affliction.",
+    "cursedArtifactData.Id": "Identifier for the whole artefact. Stage and event IDs below have different roles.",
+    "Name": "Display name. Edit this to change the visible wording while retaining the internal Id used by other files.",
+    "cursedArtifactData.LongDescription": "The sample uses this longer description for the artefact’s origin or backstory.",
+    "cursedArtifactData.Description": "The sample uses this shorter description for its current appearance.",
+    "Value": "Numeric value assigned to this definition. This is separate from its effects. The sample does not establish the final shop price.",
+    "cursedArtifactData.Graphic": "Filename stem of the illustration in cursedArtifactImages. Leave the .png extension off this field as in the sample.",
+    "cursedArtifactData.PowerStages": "Ordered stage definitions. The validator checks for at least four. The sample’s thresholds after the first stage are 5, 10 and 20.",
+    "cursedArtifactData.PowerStages[].Id": "Stage identifier such as stage2. Use a distinct one for each stage within the artefact.",
+    "cursedArtifactData.PowerStages[].CursedArtifactEvents": "Events associated with this stage. Keep each event’s conditions and effects inside its own object.",
+    "cursedArtifactData.PowerStages[].CursedArtifactEvents[].Id": "Event ID and filename stem under cursedArtifactText. A new event needs its own matching .txt file.",
+    "cursedArtifactData.PowerStages[].CursedArtifactEvents[].PowerGain": "Power this event adds. The four example gains are 1, 2, 3 and 10. A gain can be present even when effects is empty.",
+    "cursedArtifactData.PowerStages[].CursedArtifactEvents[].Title": "Event heading. The validator checks for a non-empty title. The body of the event lives in its text file.",
+    "partyHas": "Count members meeting the filter. These sample objects specify only a comparison and a count, with no profession or trait filter.",
+    "is": "Comparison operator written as a string. The sample uses >= for at least, <= for at most, > for more than and = for exactly.",
+    "amount": "Numeric threshold for the comparison. For example, >= with amount 2 includes a party of exactly two.",
+    "daytime": "With true, require daylight. The check applies at this location in the file and does not set the time of day.",
+    "pickMembers.position": "Assign a selected person to this event slot. Slot 0 corresponds to $P1$ in story text. The slot number is not a permanent party ID.",
+    "cursedArtifactData.PowerStages[].StartsAtPowerLevel": "Power threshold for entering this stage. The first stage omits this field. Keep later thresholds in ascending order.",
+    "encounterData.start": "True marks an opening scene. The seven continuations use false and are reached by following a choice.",
+    "encounterData.generation": "Only the opening record supplies 6. Its gameplay meaning is unverified. Preserve it when copying the sample and use weight for outcome odds.",
+    "encounterData.parentEncounter": "Groups the scenes under the opening ID. The sample repeats moddedEncounter even on the opener. This is not a pointer to the immediately preceding scene.",
+    "encounterData.requirements": "Gate entry into this scene. The opening combines daylight, terrain, an enabled theme and a minimum party size. All four must pass.",
+    "terrain": "Restrict eligibility to the named terrain. The sample uses normal. This value describes the terrain, not the game difficulty.",
+    "encounterData.requirements[].themeTagsEnabled": "A list of theme names that must be enabled. Preserve the exact theme label. This is an active condition inside requirements.",
+    "partySize": "Compare the number of travelling party members against is and amount. Changing this condition does not add or remove anyone.",
+    "encounterData.effects": "Run when this scene starts, before a choice is resolved. To make a change depend on a rolled result, place it in that outcome’s effects instead.",
+    "changeLust": "Change lust for the indicated target. A position selects one person. A separate fullParty effect can affect the group in the same scene.",
+    "minQuantity": "Lower end of the amount range. Pair with maxQuantity. For a loss, −12 is lower than −4.",
+    "maxQuantity": "Upper end of the amount range. Keep this at least as large as minQuantity. Both ends can be negative.",
+    "title": "Heading for the event. Its visible wording can change independently of its internal ID and text filename.",
+    "encounterData.Graphic": "Image stem in encounterImages. The opening uses awoo_alt.png. Changing this key selects a different file without changing the fate or affliction artwork.",
+    "encounterData.tags": "Theme labels attached to the scene. The sample repeats the theme separately in themeTagsEnabled to check the player’s settings.",
+    "encounterData.choices": "Buttons available from this scene. Add another choice for a player decision. Add outcomes to an existing choice for a random result.",
+    "encounterData.choices[].choiceText": "Button wording. Keep it distinct within this scene. The sample uses $P1$ and $PARTY$ here as well as in the story text.",
+    "encounterData.choices[].outcomes": "Possible results of the chosen button. The game picks one result. A single result makes that branch deterministic once the choice is made.",
+    "encounterData.choices[].outcomes[].effects": "Actions for the winning result only. The sample either advances to another scene or ends the encounter.",
+    "encounterData.choices[].outcomes[].effects[].advanceEncounter": "Destination scene id. Despite the name, this field contains a string, not a boolean. Verify that the destination record and its matching text file exist.",
+    "encounterData.choices[].requirements": "Gate just this button. The self-transformation option checks for default_male. Moving this condition to the scene would restrict all routes.",
+    "playerForm": "Match a player form ID, including its exact spelling. This checks the guide’s form, not a selected party member.",
+    "encounterData.id": "Unique scene key and text filename stem. If you rename a scene, update incoming advanceEncounter links and the file. For an opener, also check parentEncounter and the text folder.",
+    "encounterData.effects[].addHistory": "Record an event in the selected member’s history. The sample adds this on entry to the second scene.",
+    "encounterData.effects[].addHistory.history": "Text written to the member’s history. This is independent of the prose in the scene’s .txt file.",
+    "encounterData.effects[].giveDivineInfluence": "Apply a named divine influence using the specified range. The kick-out scene uses a range of 20 to 32.",
+    "encounterData.effects[].giveDivineInfluence.name": "Influence identifier. The sample references marazansDispleasure without defining it locally. Verify any replacement independently.",
+    "encounterData.choices[].outcomes[].weight": "Relative share of this button’s roll. With no modifiers, weights 3 and 1 give 75% and 25%. A zero weight is treated as 1 by this build.",
+    "encounterData.choices[].outcomes[].effects[].endEncounter": "True closes the current encounter and returns control to the game. It does not end the whole journey.",
+    "encounterData.choices[].outcomes[].modifyByDifficulty": "True scales only this outcome’s weight by the difficulty multiplier. The sample scales the follow-up and leaves the ending unscaled.",
+    "encounterData.effects[].giveAffliction": "Apply an affliction to the person at position. Two follow-up scenes use this effect.",
+    "encounterData.effects[].giveAffliction.name": "Affliction identifier. The sample refers to newAwooo here, whereas the separate sample definition uses modded_affliction. Do not assume they are the same.",
+    "encounterData.effects[].feedParty": "Feed the party when the stay scene starts. The sample passes quantity 1. This is separate from adding a specific food to storage.",
+    "encounterData.effects[].feedParty.quantity": "Amount passed to the feeding action. The sample uses 1 without naming a food type. The exact unit needs an in-game check.",
+    "encounterData.effects[].startPlayerTf": "Begin a transformation sequence for the player character. This operates on the guide rather than a party position.",
+    "encounterData.effects[].startPlayerTf.sequence": "Match the id from playerSequenceData. Use defaultMaleElfToModBot here, not the final form ID modBot.",
+    "endgameData.name": "Readable name of this ending. Edit its associated text file to change the epilogue itself.",
+    "endgameData.winOrLose": "Which result this ending describes. The sample uses win and lose in lower case. It does not cause that result on its own.",
+    "endgameData.priorityForForm": "Form ID used to prioritise an ending for that form. The validator checks that the form exists. The separate playerForm requirement controls eligibility.",
+    "endgameData.id": "Ending key and filename stem in endgameText. Each of the three outcomes has its own .txt file.",
+    "endgameData.requirements[].riftCharges": "Compare remaining rift charges. The two losses use <= 0 and > 0 respectively. Read this together with partySize.",
+    "experimentalTreatmentData.id": "Treatment key. The text file under experimentalTreatmentText uses this ID followed by .txt.",
+    "experimentalTreatmentData.effects[].changeHealth": "Adjust health for the specified targets. The sample gives the entire party a change between 50 and 70 even though it selects just one event member.",
+    "experimentalTreatmentData.effects[].addMoney": "Change the party’s money. Negative values charge the party. The health effect is independent of this amount.",
+    "experimentalTreatmentData.effects[].addMoney.quantity": "Base money change before multiplication. With −15 and three members the sample charges 45.",
+    "experimentalTreatmentData.effects[].addMoney.MultiplyByPartySize": "True multiplies the money change by party size. Preserve the initial capital M.",
+    "fateData.Text": "Short description of the member’s fate. Unlike FateEpilogue, this field contains the actual words.",
+    "fateData.FateEpilogue": "Filename stem in fateText. The sample uses moddedFateText.txt even though the fate ID is moddedFate1.",
+    "fateData.image": "Image stem shared with encounterImages and its thumb subfolder. Keep the lower-case spelling of image.",
+    "fateData.Id": "Key referenced by removePerson.fate in both the sample encounter and the last affliction stage.",
+    "Description": "Descriptive text for this entry. Mechanical changes belong in the other fields, even when the description mentions them.",
+    "foodData.HoursUntilSpoilage": "Base shelf life in hours. The sample uses 99999, a large finite number. Do not treat it as proof of a never-spoil setting.",
+    "foodData.FoodGroup": "Category of the food. The sample uses other. It does not enumerate all supported groups.",
+    "Purchaseable": "Whether this definition is eligible for purchase. Keep the exact spelling and use a JSON boolean without quotes.",
+    "foodData.HealthGain": "Change to health associated with eating this food. The sample uses a positive 50.",
+    "foodData.MoraleGain": "Change to morale associated with eating this food. Its value is independent of HealthGain.",
+    "foodData.LustGain": "Change to lust associated with eating this food. The sample uses −50, a decrease despite the word Gain.",
+    "foodData.Id": "Identifier for this food. Keep it distinct from the display name. The sample’s feedParty effect does not specify this ID.",
+    "instinctsKickInData.events": "List of instinct events for this form. The sample shows one event. The list alone does not specify its frequency.",
+    "instinctsKickInData.events[].filename": "Story filename without .txt, inside the outer id folder. This resolves to instinctsKickInText/modBot/modBotInstincts.txt.",
+    "instinctsKickInData.id": "The outer key matches the player form modBot and names its subfolder in instinctsKickInText.",
+    "itemData.NamePlural": "Label for multiple copies. Keep it consistent with the singular Name.",
+    "itemData.Type": "Item category. The example uses potion. A new label alone does not implement a new kind of item.",
+    "itemData.PotionLevel": "Numeric potion level in the definition. The sample sets 0. Its exact gameplay effect is unverified. TreatmentPower is a separate field.",
+    "itemData.TreatmentPower": "Strength used in treatment and recovery calculations. The sample supplies 1.0. This is not a guaranteed cure.",
+    "itemData.TreasureMagnetCanFindInTerrains": "Terrain names associated with treasure magnet discovery. Removing a terrain here does not edit the separate scavenging event’s requirements.",
+    "itemData.Id": "Item lookup key. The giveItem.name value in scavengingData matches this, even if the shop label changes.",
+    "itemData.Graphic": "Image stem shared by itemImages and itemImages/thumb. Provide both PNG files when changing to a new stem.",
+    "playerFormData.name": "Visible label for this form. Two stages can share a label while still having distinct IDs and portraits.",
+    "playerFormData.graphic": "Filename under playerFormImages. In these records the field is lower case and includes .png.",
+    "playerFormData.species": "Species ID checked by the form validator. The first two forms reference elf. The last references modBot from speciesData.",
+    "playerFormData.sex": "Sex assigned to this form. The sample uses male for the intermediate forms and female for modBot. This field describes the player form.",
+    "playerFormData.foodEatenPerMeal": "Food requirement per meal. The sample progresses from 0.5 to 0.25 to 0. The validator checks for a non-negative value.",
+    "playerFormData.id": "Form key used by sequenceForms[].form and playerForm checks. The final modBot key also appears in instinctsKickInData and endgameData.",
+    "playerSequenceData.startingForm": "Form at the start of this sequence. The sample uses default_male, which also appears in the encounter choice’s playerForm check.",
+    "playerSequenceData.sequenceForms": "Ordered steps in the transformation. The sample lists two intermediate forms and then modBot. The array does not specify a fixed time between steps.",
+    "playerSequenceData.sequenceForms[].form": "Target id in playerFormData. Also the filename stem for this step’s text inside the sequence folder.",
+    "playerSequenceData.sequenceForms[].requirements": "Conditions for this step. Each sample step checks daylight. The first check alone does not set the rules for later steps.",
+    "playerSequenceData.id": "Sequence key referenced by startPlayerTf.sequence. Also the name of the subfolder in playerSequenceText.",
+    "scavengingData.file": "Filename in scavengingText, including .txt. This explicit field identifies the text for the event.",
+    "scavengingData.yieldDrop": "Amount subtracted from yield when this event starts. The sample subtracts 0.15. The validator checks for a non-negative value.",
+    "scavengingData.effects[].giveItem": "Award an inventory item. The sample gives one potion without selecting an individual party member.",
+    "scavengingData.effects[].giveItem.name": "Match the Id in itemData, not Name, NamePlural or the image filename.",
+    "scavengingData.effects[].giveItem.quantity": "Number of copies awarded by the effect. Change 1 to 2 to give two potions.",
+    "scavengingData.id": "Event key recorded by the game when the scavenging event is seen. Keep it distinct from the reward ID.",
+    "speciesData.Id": "Species lookup key. The sample uses modBot. A form may use a different id of its own while referring to this species.",
+    "speciesData.Name": "Readable species label. The sample uses “mod bot” with a space. Keep the form’s species reference set to the Id rather than this label."
+  }
 }
