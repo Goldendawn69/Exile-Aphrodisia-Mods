@@ -152,7 +152,8 @@
         "trouble",
         "encounterData",
         "routes",
-        "words"
+        "words",
+        "auto-dev-mode"
       ]
     },
     {
@@ -1020,6 +1021,55 @@
         "riftCharges",
         "partySize",
         "playerForm"
+      ]
+    },
+    {
+      "group": "Code mods",
+      "id": "auto-dev-mode",
+      "title": "AutoDevMode",
+      "summary": "Turn on developer mode every time the game starts. You can still switch it off in Gameplay settings until your next launch.",
+      "status": "Player tested",
+      "steps": [
+        [
+          "Find your Steam folder",
+          "Close the game. In Steam, right-click The Exile of Aphrodisia (2023) and choose Manage → Browse local files. You should see the game EXE and UnityPlayer.dll. Go up one level so you can drag the game folder in the next step."
+        ],
+        [
+          "Check which version you need",
+          "Extract AutoDevMode.zip outside the game. Keep AutoDevMode.cs and Check-and-build.cmd together. Drag the whole game folder onto Check-and-build.cmd. Read the first line for win_x64 or win_x86. If it says the plugin is built or already exists, skip to step 5."
+        ],
+        [
+          "Install BepInEx once",
+          "If the loader is missing, download the matching Windows ZIP from the BepInEx release above. Extract its contents beside the game EXE. If you already have another loader, check before overwriting files. Launch through Steam, wait for the title screen and quit. Look for this file inside the game folder.",
+          "BepInEx\\config\\BepInEx.cfg"
+        ],
+        [
+          "Build the plugin",
+          "Drag the game folder onto Check-and-build.cmd again. The script uses the Windows .NET Framework C# compiler and your installed game libraries. It leaves the original game files intact and creates this file.",
+          "BepInEx\\plugins\\Aphrodisia.AutoDevMode.dll"
+        ],
+        [
+          "Check developer mode",
+          "Launch through Steam. Open Settings → Gameplay and check that developer mode is already ticked. Start a test game and look for the cheat panel. If it’s missing, open BepInEx\\LogOutput.log and search for this message.",
+          "Developer mode enabled for this session."
+        ],
+        [
+          "How the switch works",
+          "Open AutoDevMode.cs in the extracted folder. BepInEx loads the plugin and Unity calls Awake() once. This line sets the game’s developer mode flag. It runs once so your changes in Gameplay settings still work during that session.",
+          "Assets.RW.Scripts.Constants.DEBUG_MODE = true;"
+        ],
+        [
+          "If the game opens in a tiny window",
+          "Quit and launch from your Steam library. In the reported test, opening the EXE directly kept bringing back a tiny window. Launching through Steam restored the normal size. We haven’t established the cause."
+        ],
+        [
+          "Remove or update the plugin",
+          "Close the game. Move Aphrodisia.AutoDevMode.dll out of BepInEx’s plugins folder and restart to return to the usual behaviour. To update, move the old DLL out first and repeat step 4 with the new files. The script skips an existing plugin. Other BepInEx plugins can stay in place."
+        ]
+      ],
+      "links": [
+        "first-event",
+        "trouble"
       ]
     },
     {
