@@ -28,9 +28,9 @@ function linkSteam(parent, text = 'Steam ' + data.version) {
   }
 }
 
-function code(text) {
-  const copy = add(main, 'button', 'Copy', 'copy');
-  const block = add(main, 'pre', text);
+function code(text, parent = main) {
+  const copy = add(parent, 'button', 'Copy', 'copy');
+  const block = add(parent, 'pre', text);
   copy.onclick = async () => {
     try {
       await navigator.clipboard.writeText(text);
@@ -41,6 +41,69 @@ function code(text) {
     }
     setTimeout(() => copy.textContent = 'Copy', 2000);
   };
+}
+
+// Both sample rolls have one ending followed by one difficulty-sensitive continuation.
+function rollEditor(roll) {
+  add(main, 'h2', 'Try the sample roll');
+  add(main, 'p', 'Choose a scene and adjust the two weights. Copy the whole choice back into that scene’s choices array. Difficulty previews a game setting and stays out of the JSON.');
+  const panel = add(main,'div','','note');
+  function select(label, items) {
+    const box = add(add(panel,'label',label + ' '),'select','');
+    box.style.maxWidth = '100%';
+    for (const name of items) add(box,'option',name);
+    add(panel,'br','');
+    return box;
+  }
+  const scene = select('Scene', Object.keys(roll.choices));
+  const level = select('Difficulty', Object.keys(roll.difficulty));
+  level.value = 'Normal';
+  function weight(label) {
+    const line = add(panel,'label',label + ' ');
+    const field = add(line,'input','');
+    Object.assign(field,{type:'number',min:'0',max:'100000',step:'any',value:'1'});
+    field.style.cssText = 'width:8em;padding:5px;margin:5px 0';
+    add(panel,'br','');
+    return field;
+  }
+  const end = weight('End weight');
+  const follow = weight('Follow-up weight');
+  const scale = add(add(panel,'label','Scale the follow-up with difficulty '),'input','');
+  scale.type = 'checkbox';
+  scale.style.width = 'auto';
+  scale.checked = true;
+  const odds = add(panel,'p','');
+  odds.setAttribute('aria-live','polite');
+  const preview = add(main,'div','');
+  const reset = add(panel,'button','Restore sample');
+  reset.onclick = () => {
+    end.value = follow.value = '1';
+    scale.checked = true;
+    level.value = 'Normal';
+    update();
+  };
+  function update() {
+    preview.replaceChildren();
+    if ([end,follow].some(field => !field.value || !field.validity.valid)) {
+      odds.textContent = 'Enter weights from 0 to 100000 for this preview.';
+      return;
+    }
+    const choice = structuredClone(roll.choices[scene.value]);
+    const [a,b] = choice.outcomes;
+    a.weight = Number(end.value);
+    b.weight = Number(follow.value);
+    b.modifyByDifficulty = scale.checked;
+    const multiplier = scale.checked ? roll.difficulty[level.value] : 1;
+    const x = a.weight || 1;
+    const y = (b.weight || 1) * multiplier;
+    const chance = w => (100*w/(x+y)).toFixed(2) + '%';
+    odds.textContent = 'End ' + chance(x) + ' · Follow-up ' + chance(y) +
+      ' (×' + multiplier + '). ' + (!a.weight || !b.weight ? 'Zero counts as one.' : '');
+    code(JSON.stringify(choice,null,2),preview);
+  }
+  panel.oninput = update;
+  update();
+  add(main,'p','Calculation checked against Steam build 1.0.3.2, EncounterManager.RollForOutcome and DifficultyEnum. Each chance is its adjusted weight divided by the total. Neither sample choice uses skill bonuses.');
 }
 
 function list() {
@@ -62,6 +125,7 @@ function list() {
   for (const e of matches) {
     const link = add(results, 'a', e.title);
     link.href = '#' + e.id;
+    if (query) link.title = e.group;
     if (e === active) link.setAttribute('aria-current', 'page');
     link.onclick = () => { if (e === active) focusArticle(); };
   }
@@ -92,6 +156,16 @@ function show(move = false) {
     linkSteam(add(main, 'p', ''), step[1]);
     if (step[2]) code(step[2]);
   }
+  if (e.roll) rollEditor(e.roll);
+  if (e.assets?.length) {
+    add(main,'h2',e.imageSizes ? 'Sample PNG sizes in pixels' : 'Related sample files');
+    for (const path of e.assets) {
+      const size = e.imageSizes?.[path];
+      const row = add(main,'div','');
+      if (size) add(row,'b',size.join(' × '));
+      add(row,'a',path.replace('sampleMod/','')).href = repo + data.sampleCommit + '/' + path;
+    }
+  }
   if (e.fields) {
     add(main, 'h2', 'Fields in the first sample record');
     add(main, 'p', e.fields.join(' · '));
@@ -99,14 +173,15 @@ function show(move = false) {
     if (e.folders.length) add(main, 'p', 'Text folder — ' + e.folders.join(', '));
   }
   if (e.example) {
-    const key = {Effects:'effects', Requirements:'requirements'}[group];
-    add(main, 'h2', key ? 'Inside the ' + key + ' array' : 'Example JSON');
+    const key = e.array || {Effects:'effects', Requirements:'requirements'}[group];
+    add(main, 'h2', key ? 'Inside the ' + key + ' array' : group === 'Files' ? 'Sample file · normalised JSON' : 'Example JSON');
     if (key) add(main,'p', e.status === 'Sample'
       ? 'Based on sampleMod. Adapt IDs and targets to your event.'
       : 'Inferred from the game parser. Replace any angle-bracket placeholders before testing.', 'note');
     code(JSON.stringify(e.example,null,2));
   }
   const foot = add(main,'footer','');
+  if (e.links?.length) add(foot,'div','Continue reading','label');
   for (const id of e.links || []) {
     const related = data.entries.find(item => item.id === id);
     add(foot,'a','→ ' + related.title).href = '#' + id;
