@@ -223,7 +223,7 @@ function workshopZip(files) {
     return h;
   }
   for (const [path,bytes] of files) {
-    const name = new TextEncoder().encode('ClockworkLantern/'+path);
+    const name = new TextEncoder().encode('EmberLantern/'+path);
     let crc = -1;
     for (const byte of bytes) {
       crc ^= byte;
@@ -254,7 +254,91 @@ function workshopZip(files) {
   return new Blob([...local,...directory,end],{type:'application/zip'});
 }
 
+// Transparent stage markers keep the workshop self-contained, even offline.
+function flameMarker(n) {
+  const canvas = document.createElement('canvas');
+  canvas.width = 237;
+  canvas.height = 561;
+  canvas.setAttribute('aria-label','Lantern stage '+n);
+  const ctx = canvas.getContext('2d');
+  ctx.translate(118,280);
+  ctx.strokeStyle = '#593830';
+  ctx.lineWidth = 12;
+  ctx.beginPath();
+  ctx.ellipse(0,-175,51,82,0,0,Math.PI*2);
+  ctx.stroke();
+  const shape = (path,colour) => {
+    ctx.fillStyle = colour;
+    ctx.fill(new Path2D(path));
+  };
+  shape('M-86 -130 L-64 163 H64 L86 -130Z','#18243b');
+  shape('M-108 -121 L-48 -191 H48 L108 -121Z M-100 196 L-73 147 H73 L100 196Z','#593830');
+  shape('M-99 -120 H99 L89 -104 H-89Z M-78 146 H78 V160 H-78Z','#dda051');
+  const glow = ctx.createRadialGradient(0,55,8,0,55,110);
+  glow.addColorStop(0,'#ff9e26');
+  glow.addColorStop(1,'#ff451000');
+  shape('M-79 -104 H79 L58 145 H-58Z',glow);
+  ctx.save();
+  ctx.translate(0,118);
+  ctx.scale(.35+n*.1,.18+n*.13);
+  const flame='M0 0 C-70 -8 -72 -72 -54 -111 Q-48 -84 -32 -81 C-52 -146 22 -171 -7 -224 Q60 -171 34 -96 Q54 -110 53 -132 C91 -44 45 -5 0 0Z';
+  for (const colour of ['#f74e22','#ffae32','#fff4b5']) {
+    shape(flame,colour);
+    ctx.scale(.69,.69);
+  }
+  ctx.restore();
+  for(let i=0;i<6;i++){
+    ctx.fillStyle=i<n?'#ffdb82':'#301e23';
+    ctx.beginPath();
+    ctx.arc(i*22-55,178,6,0,Math.PI*2);
+    ctx.fill();
+  }
+  return canvas;
+}
+
+function markerBlob(canvas) {
+  return new Promise((resolve,reject)=>canvas.toBlob(blob=>blob?resolve(blob):reject(Error('PNG export failed')),'image/png'));
+}
+
+function readingPreview(intro,files) {
+  const box = add(intro,'details','', 'reading');
+  add(box,'summary','Read the story so far');
+  add(box,'p','Choose a passage or read in order. This previews the writing only. Rowan stands in for a selected human.');
+  const picker = add(box,'select');
+  picker.setAttribute('aria-label','Story passage');
+  const scenes = [];
+  function passage(label,path) {
+    add(picker,'option',label);
+    scenes.push(files[path]);
+  }
+  const bridge = 'encounterText/gdEmber/gdEmber';
+  passage('The bridge',bridge+'.txt');
+  passage('Warm the glass',bridge+'_lit.txt');
+  for (const [i,form] of (files['playerFormData/playerFormDefinitions.json'] || []).entries())
+    passage('Stage '+(i+1)+' · '+form.name,'playerSequenceText/gdKindle/'+form.id+'.txt');
+  if (files['instinctsKickInData/instinctsKickInDefinitions.json'])
+    passage('Optional · One more to count','instinctsKickInText/gdFlameGirl/gdTaps.txt');
+  for (const end of files['endgameData/endGameDefinitions.json'] || [])
+    passage(end.winOrLose+' · '+end.name,'endgameText/'+end.id+'.txt');
+  if (files[bridge+'_cold.txt']) passage('Alternate roll · The frog',bridge+'_cold.txt');
+  const prose = add(box,'article');
+  prose.setAttribute('aria-live','polite');
+  const back = add(box,'button','Previous');
+  const next = add(box,'button','Next passage');
+  function read(i) {
+    picker.selectedIndex = i;
+    prose.textContent = scenes[i].replaceAll('$P1$','Rowan');
+    back.disabled = i===0;
+    next.disabled = i===scenes.length-1;
+  }
+  picker.onchange = ()=>read(picker.selectedIndex);
+  back.onclick = ()=>read(picker.selectedIndex-1);
+  next.onclick = ()=>read(picker.selectedIndex+1);
+  read(0);
+}
+
 async function lessonBytes(path,value) {
+  if (value.flameStage) return new Uint8Array(await (await markerBlob(flameMarker(value.flameStage))).arrayBuffer());
   if (!value.asset) return new TextEncoder().encode(fileText(value));
   if (!/^playerFormImages\/[\w-]+\.png$/.test(path) || value.asset !== 'sampleMod/'+path) {
     throw Error('Unexpected image path');
@@ -270,18 +354,19 @@ function renderLesson(e) {
   const files = lessonFiles(e.lesson);
   const lessons = data.entries.filter(x => x.lesson);
   const intro = add(main,'section','','lesson-intro');
-  add(intro,'div','The Clockwork Lantern','label');
+  add(intro,'div','The Ember Lantern','label');
   const links = add(intro,'div','','lesson-links');
   for (const item of lessons) {
     const a = add(links,'a',item.lesson+'. '+item.title);
     a.href = '#'+item.id;
     if (item === e) a.setAttribute('aria-current','step');
   }
+  if (files['encounterText/gdEmber/gdEmber.txt']) readingPreview(intro,files);
   const download = add(intro,'button','Download lesson '+e.lesson+' · ZIP');
   const manifest = add(intro,'details','','manifest');
   add(manifest,'summary','Check your folder · '+Object.keys(files).length+' files');
-  add(manifest,'pre',Object.keys(files).sort().map(p=>'ClockworkLantern/'+p).join('\n'));
-  add(intro,'p','Follow the steps below or use the finished example. Extract the ZIP outside mods, then copy its ClockworkLantern folder into mods. Back up your edits first. Keep one active copy. These examples have not been tested in the game.');
+  add(manifest,'pre',Object.keys(files).sort().map(p=>'EmberLantern/'+p).join('\n'));
+  add(intro,'p','Follow the steps below or use the finished example. Extract the ZIP outside mods, then copy its EmberLantern folder into mods. Back up your edits first. Keep one active copy. These examples have not been tested in the game.');
   const message = add(intro,'div','');
   message.setAttribute('role','status');
   download.onclick = async () => {
@@ -290,10 +375,10 @@ function renderLesson(e) {
     try {
       const contents = await Promise.all(Object.entries(files).map(async ([path,value]) =>
         [path,await lessonBytes(path,value)]));
-      saveFile('ClockworkLantern-'+e.lesson+'.zip',workshopZip(contents));
+      saveFile('EmberLantern-'+e.lesson+'.zip',workshopZip(contents));
       message.textContent = 'ZIP prepared with '+contents.length+' files.';
     } catch {
-      message.textContent = 'Could not include the portraits. Open this lesson on GitHub Pages or copy the PNGs from sampleMod as shown in lesson 2. No partial ZIP was created.';
+      message.textContent = 'Could not prepare the download. Try saving the individual files below. No partial ZIP was created.';
     } finally {
       download.disabled = false;
     }
@@ -309,9 +394,13 @@ function renderLesson(e) {
       const value = files[path];
       const box = add(block,'div','','lesson-file');
       const op = previous[path] ? 'Replace' : value.asset ? 'Copy' : 'Create';
-      add(box,'div',op+' inside ClockworkLantern','label');
+      add(box,'div',op+' inside EmberLantern','label');
       add(box,'code',path,'field-path');
-      if (value.asset) {
+      if (value.flameStage) {
+        const marker = flameMarker(value.flameStage);
+        box.append(marker);
+        add(box,'button','Save PNG').onclick = async ()=>saveFile(path.split('/').pop(),await markerBlob(marker));
+      } else if (value.asset) {
         add(box,'a','Open sample PNG ↗').href = repo + data.sampleCommit + '/' + value.asset;
       } else {
         const save = add(box,'button','Save file');
